@@ -314,7 +314,9 @@ function curQ(){
   return session.items[session.idx];
 }
 function totalQ(){ return session.mode==="lesson" ? session.lesson.questions.length : session.items.length; }
-function quitSession(){ if(confirm(t("Leave this lesson? Progress in it will be lost.","এই পাঠ ছেড়ে যাবেন? এখানকার অগ্রগতি হারিয়ে যাবে।"))){ session=null; render(); } }
+function quitSession(){ session.confirmQuit=true; render(); }
+function reallyQuit(){ session=null; render(); }
+function staySession(){ session.confirmQuit=false; render(); }
 function renderSession(){
   if(session.stage==="learn"){
     const l=session.lesson;
@@ -333,6 +335,7 @@ function renderSession(){
   let h = `<div class="ltop"><button class="xbtn" onclick="quitSession()">✕</button>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${session.hearts===Infinity?"":`<span class="hearts">♥ ${num(session.hearts)}</span>`}</div>
+    ${session.confirmQuit?`<div class="quitbar"><span>${t("Leave this lesson? Progress in it will be lost.","এই পাঠ ছেড়ে যাবেন? এখানকার অগ্রগতি হারিয়ে যাবে।")}</span><button class="qbtn leave" onclick="reallyQuit()">${t("Leave","ছেড়ে যান")}</button><button class="qbtn" onclick="staySession()">${t("Stay","থাকুন")}</button></div>`:""}
     <p class="qmeta">${session.mode==="final"?t("Final Quiz","ফাইনাল কুইজ"):session.mode==="daily"?t("Daily Challenge","দৈনিক চ্যালেঞ্জ"):esc(session.lesson.title[L()])} · ${t("Question","প্রশ্ন")} ${num(session.idx+1)}/${num(totalQ())}</p>`;
   if(q.zone==="amber") h+=`<span class="amberbadge">${t("Scholars differ — attributed view","আলেমদের মতভেদ আছে — মতটির সূত্র উল্লেখ করা হয়েছে")}</span>`;
   h += `<div class="qtext">${esc(q.q[L()])}</div>`;
