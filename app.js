@@ -106,7 +106,7 @@ function pathHTML(){
   const dc = doneCount(), total = lessons().length;
   let h = `<div class="hero">${LANTERN}<div>
     <h1>${t("Assalamu alaikum! Noor is ready to guide you.","আসসালামু আলাইকুম! নূর আপনাকে পথ দেখাতে প্রস্তুত।")}</h1>
-    <p>${t(`Walk the path through ${num(total)} lessons in ${num(9)} units. Every answer comes with its reference from the Quran or hadith.`,"৯টি ইউনিটে ৫১টি পাঠের পথ ধরে এগিয়ে যান। প্রতিটি উত্তরের সঙ্গে থাকবে কুরআন বা হাদিসের তথ্যসূত্র।")}</p>
+    <p>${t(`Walk the path through ${num(total)} lessons in ${num(BANK.units.length)} units. Every answer comes with its reference from the Quran or hadith.`,"১০টি ইউনিটে ৫৯টি পাঠের পথ ধরে এগিয়ে যান। প্রতিটি উত্তরের সঙ্গে থাকবে কুরআন বা হাদিসের তথ্যসূত্র।")}</p>
     <p style="margin-top:6px"><b>${num(dc)}/${num(total)}</b> ${t("lessons complete","পাঠ সম্পন্ন")}</p></div></div>
     <p class="note">${t("A beginner learning game. For deeper study, learn from qualified teachers and books.","এটি নতুনদের শেখার খেলা। গভীর পড়াশোনার জন্য যোগ্য শিক্ষক ও বই থেকে শিখুন।")}</p>`;
   BANK.units.forEach(u=>{
@@ -163,7 +163,7 @@ function progressHTML(){
 }
 function aboutHTML(){
   return `<div class="card"><h2>${t("Sources and method","তথ্যসূত্র ও পদ্ধতি")}</h2>
-  <p>${t("Our Deen's lessons are organised from the categories of two well-known Q&A libraries — IslamQA.info (English and Bengali) and IslamQA.org (four schools of thought). Every question and explanation here is written in original words and grounded in the Quran or hadith reference shown with the answer; the source link under each answer takes you to the fuller discussion.","Our Deen-এর পাঠগুলো দুটি পরিচিত প্রশ্নোত্তর গ্রন্থাগারের ক্যাটাগরি অনুযায়ী সাজানো — IslamQA.info (ইংরেজি ও বাংলা) এবং IslamQA.org (চার মাযহাব)। এখানকার প্রতিটি প্রশ্ন ও ব্যাখ্যা নিজের ভাষায় লেখা এবং উত্তরের সঙ্গে দেওয়া কুরআন বা হাদিসের তথ্যসূত্রের উপর ভিত্তি করে; উত্তরের নিচের লিংক আপনাকে বিস্তারিত আলোচনায় নিয়ে যাবে।")}</p>
+  <p>${t("Our Deen's lessons are organised from the categories of two well-known Q&A libraries — IslamQA.info (English, Bengali and Arabic) and IslamQA.org (four schools of thought). Unit 10 is sourced from the Arabic edition, with an Arabic source link on its answers. Every question and explanation here is written in original words and grounded in the Quran or hadith reference shown with the answer; the source link under each answer takes you to the fuller discussion.","Our Deen-এর পাঠগুলো দুটি পরিচিত প্রশ্নোত্তর গ্রন্থাগারের ক্যাটাগরি অনুযায়ী সাজানো — IslamQA.info (ইংরেজি, বাংলা ও আরবি) এবং IslamQA.org (চার মাযহাব)। ১০ নম্বর ইউনিট আরবি সংস্করণ থেকে নেওয়া, এর উত্তরগুলোতে আরবি সূত্রের লিংক আছে। এখানকার প্রতিটি প্রশ্ন ও ব্যাখ্যা নিজের ভাষায় লেখা এবং উত্তরের সঙ্গে দেওয়া কুরআন বা হাদিসের তথ্যসূত্রের উপর ভিত্তি করে; উত্তরের নিচের লিংক আপনাকে বিস্তারিত আলোচনায় নিয়ে যাবে।")}</p>
   <p>${t("Where the schools of thought differ — for example on raising the hands in prayer or Zakat al-Fitr in cash — the question names the school or source it follows and links the other view too. Those questions carry a 'Scholars differ' badge. Topics that need a personal fatwa are left out of the game.","যেখানে মাযহাবগুলোর মধ্যে মতভেদ আছে — যেমন নামাযে হাত তোলা বা নগদ অর্থে ফিতরা — সেখানে প্রশ্নে কোন মাযহাব বা সূত্র অনুসরণ করা হয়েছে তা বলা আছে এবং অন্য মতের লিংকও দেওয়া আছে। এসব প্রশ্নে ‘আলেমদের মতভেদ আছে’ ব্যাজ থাকে। ব্যক্তিগত ফতোয়া প্রয়োজন এমন বিষয় খেলায় রাখা হয়নি।")}</p>
   <p class="src">${ICON.book} <a href="https://islamqa.info/en" target="_blank" rel="noopener">IslamQA.info (English)</a> · <a href="https://islamqa.info/bn" target="_blank" rel="noopener">IslamQA.info (বাংলা)</a> · <a href="https://islamqa.org/" target="_blank" rel="noopener">IslamQA.org</a></p>
   <p><b>${t("Please note:","অনুগ্রহ করে লক্ষ করুন:")}</b> ${t("this game is for learning, not a fatwa. For rulings about your own situation, ask qualified scholars. May Allah accept your learning.","এই খেলা শেখার জন্য, ফতোয়া নয়। নিজের পরিস্থিতির বিধান জানতে যোগ্য আলেমদের জিজ্ঞাসা করুন। আল্লাহ আপনার শিক্ষা কবুল করুন।")}</p></div>`;
@@ -275,7 +275,7 @@ function feedbackHTML(q){
   if(!ok) h+=`<p><b>${t("Correct answer:","সঠিক উত্তর:")}</b> ${esc(correctText(q))}</p>`;
   h+=`<p>${esc(q.explain[L()])}</p>
     <p class="refline">${ICON.book} ${t("Reference:","তথ্যসূত্র:")} ${esc(q.ref[L()])}</p>
-    <p class="srcline">${t("Source:","সূত্র:")} <a href="${esc(q.src)}" target="_blank" rel="noopener">${t("Read more","আরও পড়ুন")}</a>${q.src2?` · <a href="${esc(q.src2)}" target="_blank" rel="noopener">${t("See the other view","অন্য মতটি দেখুন")}</a>`:""}</p>
+    <p class="srcline">${t("Source:","সূত্র:")} <a href="${esc(q.src)}" target="_blank" rel="noopener">${t("Read more","আরও পড়ুন")}</a>${q.srcAr&&q.srcAr!==q.src?` · <a href="${esc(q.srcAr)}" target="_blank" rel="noopener">${t("Arabic source","আরবি সূত্র")}</a>`:""}${q.src2?` · <a href="${esc(q.src2)}" target="_blank" rel="noopener">${t("See the other view","অন্য মতটি দেখুন")}</a>`:""}</p>
     <button class="btn ${ok?"":"gold"}" onclick="nextQ()">${t("Continue","চালিয়ে যান")}</button></div></div>`;
   return h;
 }
@@ -345,7 +345,7 @@ function renderDone(){
       <h2>${t("Our Deen Champion","Our Deen Champion")}</h2>
       <p>${t("This certificate honours","এই সনদ প্রদান করা হচ্ছে")}</p>
       <div class="name">${esc(S.name||t("A seeker of knowledge","জ্ঞান অন্বেষী"))}</div>
-      <p>${t(`for completing all ${num(51)} lessons and scoring ${num(session.correct)}/20 in the Final Quiz.`,`সব ${num(51)}টি পাঠ সম্পন্ন করে ফাইনাল কুইজে ${num(session.correct)}/২০ পাওয়ার জন্য।`)}</p>
+      <p>${t(`for completing all ${num(lessons().length)} lessons and scoring ${num(session.correct)}/20 in the Final Quiz.`,`সব ${num(lessons().length)}টি পাঠ সম্পন্ন করে ফাইনাল কুইজে ${num(session.correct)}/২০ পাওয়ার জন্য।`)}</p>
       <p class="small">${t("May Allah bless your learning and keep you firm.","আল্লাহ আপনার শিক্ষায় বরকত দিন এবং আপনাকে অবিচল রাখুন।")}</p></div>
       <input class="namein" id="certname" placeholder="${t("Your name for the certificate","সনদের জন্য আপনার নাম")}" value="${esc(S.name)}">
       <div class="btnrow"><button class="btn gold" onclick="saveName()">${t("Save name","নাম সংরক্ষণ করুন")}</button>
@@ -374,7 +374,7 @@ function mistakesHTML(){
     session.mistakes.map(q=>`<div class="mistake"><p><b>${esc(q.q[L()])}</b></p>
       <p>${t("Correct answer:","সঠিক উত্তর:")} <b>${esc(correctText(q))}</b></p>
       <p>${esc(q.explain[L()])}</p>
-      <p class="refline">${ICON.book} ${t("Reference:","তথ্যসূত্র:")} ${esc(q.ref[L()])} · <a href="${esc(q.src)}" target="_blank" rel="noopener">${t("Read more","আরও পড়ুন")}</a></p></div>`).join("")+`</div>`;
+      <p class="refline">${ICON.book} ${t("Reference:","তথ্যসূত্র:")} ${esc(q.ref[L()])} · <a href="${esc(q.src)}" target="_blank" rel="noopener">${t("Read more","আরও পড়ুন")}</a>${q.srcAr&&q.srcAr!==q.src?` · <a href="${esc(q.srcAr)}" target="_blank" rel="noopener">${t("Arabic source","আরবি সূত্র")}</a>`:""}</p></div>`).join("")+`</div>`;
 }
 function renderFailed(){
   app.innerHTML = headerHTML()+`<div class="card center"><h2>${t("Out of hearts","হৃদয় শেষ")}</h2>
@@ -386,7 +386,7 @@ function renderFailed(){
 }
 function saveName(){ const v=document.getElementById("certname").value.trim(); S.name=v; save(); render(); }
 function shareCert(){
-  const text = `Alhamdulillah! I completed all 51 lessons of Our Deen and scored ${session.correct}/20 in the Final Quiz — Our Deen Champion! Learn Islam step by step: https://mdtowfiqul.github.io/our-deen/`;
+  const text = `Alhamdulillah! I completed all ${lessons().length} lessons of Our Deen and scored ${session.correct}/20 in the Final Quiz — Our Deen Champion! Learn Islam step by step: https://mdtowfiqul.github.io/our-deen/`;
   if(navigator.share){ navigator.share({title:"Our Deen Champion", text}).catch(()=>{}); }
   else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>alert(t("Copied! Paste it anywhere to share.","কপি হয়েছে! যেকোনো জায়গায় পেস্ট করে শেয়ার করুন।"))); }
 }

@@ -3,8 +3,8 @@
   "en": "Our Deen",
   "bn": "Our Deen"
  },
- "version": 2,
- "note": "Extensive bilingual question bank for Our Deen, based on islamqa.info (EN/BN) and islamqa.org category research (2026-12-19). All questions and explanations are original wording grounded in Quran and hadith references; IslamQA pages are linked as sources for deeper reading, not copied. Green = widely agreed basics. Amber = scholars differ; the stem attributes the view and src/src2 link both sides. Red-zone topics (divorce rulings, hudud, politics, polemics, detailed finance) are excluded. Education only, not fatwa.",
+ "version": 3,
+ "note": "Extensive bilingual question bank for Our Deen, based on islamqa.info (EN/BN/AR) and islamqa.org category research (2026-12-19). All questions and explanations are original wording grounded in Quran and hadith references; IslamQA pages are linked as sources for deeper reading, not copied or translated. Unit 10 is sourced from the Arabic edition (srcAr links; src is the English counterpart where the same answer exists in English). Green = widely agreed basics. Amber = scholars differ; the stem attributes the view and src/src2 link both sides. Red-zone topics (divorce rulings, hudud, politics, polemics, detailed finance) are excluded. Education only, not fatwa.",
  "units": [
   {
    "id": 1,
@@ -67,6 +67,13 @@
    "title": {
     "en": "Knowledge, Madhabs and Growing Safely",
     "bn": "জ্ঞান, মাযহাব ও নিরাপদে এগিয়ে যাওয়া"
+   }
+  },
+  {
+   "id": 10,
+   "title": {
+    "en": "Deeper Roots",
+    "bn": "গভীর ভিত্তি"
    }
   }
  ],
@@ -14115,6 +14122,2273 @@
       "bn": "কুরআন ৪৯:৬"
      },
      "src": "https://islamqa.info/en/answers/126978",
+     "zone": "green"
+    }
+   ]
+  },
+  {
+   "id": "10.1",
+   "learn": {
+    "bn": "আল্লাহর রয়েছে সবচেয়ে সুন্দর নামসমূহ, এবং তিনি আমাদের তাঁর নাম ধরে ডাকতে বলেছেন (কুরআন ৭:১৮০)। আর-রাহমান হলেন তিনি যাঁর দয়া সব সৃষ্টিকে ঘিরে আছে, আর-রাহীম তাঁর মুমিন বান্দাদের প্রতি দয়ালু, আল-মালিক সবকিছুর প্রকৃত রাজা, আল-কুদ্দূস সম্পূর্ণ পবিত্র ও সব ত্রুটি থেকে মুক্ত, আস-সালাম সব ত্রুটি থেকে মুক্ত ও নিরাপত্তা দানকারী, আল-গাফূর বারবার ক্ষমা করেন, আর-রাযযাক প্রতিটি প্রাণীকে রিযিক দেন, আল-হাকীম প্রজ্ঞায় পরিপূর্ণ, আর আল-লাতীফ বান্দাদের প্রতি কোমল ও সূক্ষ্মতম বিষয়েও অবগত। নবী ﷺ শিখিয়েছেন আল্লাহর নিরানব্বইটি নাম আছে; সেগুলো শেখা মানে মুখস্থ করা, অর্থ বোঝা, অর্থ অনুযায়ী আমল করা এবং প্রয়োজনের উপযোগী নাম ধরে ডাকা — যেমন ক্ষমা চাইতে আল-গাফূর নামে ডাকা।",
+    "en": "Allah has the most beautiful names, and He tells us to call upon Him by them (Quran 7:180). Ar-Rahman is the One whose mercy embraces all creation, Ar-Raheem is merciful to His believing servants, Al-Malik is the true King of everything, Al-Quddus is utterly pure and free of every flaw, As-Salam is free of all defect and the giver of safety, Al-Ghafoor forgives again and again, Ar-Razzaq provides sustenance to every creature, Al-Hakeem is perfect in wisdom, and Al-Lateef is gentle with His servants and aware of the subtlest matters. The Prophet ﷺ taught that Allah has ninety-nine names; learning them means memorising them, understanding their meanings, acting on what they require, and calling upon Allah by the name that fits your need — for example, asking Al-Ghafoor for forgiveness."
+   },
+   "questions": [
+    {
+     "answer": 2,
+     "explain": {
+      "bn": "আল্লাহ বলেন সবচেয়ে সুন্দর নামসমূহ তাঁরই, এবং তিনি তাঁর নাম ধরে ডাকতে নির্দেশ দিয়েছেন; প্রয়োজনের উপযোগী নাম বেছে নিতে হয়।",
+      "en": "Allah says the most beautiful names belong to Him and commands us to call on Him by them, choosing the name that fits the need."
+     },
+     "options": {
+      "bn": [
+       "ফেরেশতাদের নাম",
+       "নবীদের নাম",
+       "তাঁর সবচেয়ে সুন্দর নামসমূহ",
+       "সূরাগুলোর নাম"
+      ],
+      "en": [
+       "The names of the angels",
+       "The names of the prophets",
+       "His most beautiful names",
+       "The names of the surahs"
+      ]
+     },
+     "q": {
+      "bn": "কুরআন ৭:১৮০-এ আল্লাহ মুমিনদের কী ধরে তাঁকে ডাকতে বলেছেন?",
+      "en": "In Quran 7:180, Allah tells the believers to call upon Him by what?"
+     },
+     "ref": {
+      "bn": "কুরআন ৭:১৮০",
+      "en": "Quran 7:180"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 2,
+     "explain": {
+      "bn": "আল্লাহ সব প্রাণীর রিযিকদাতা, তাই মুমিন শুধু তাঁর কাছেই রিযিক চায় এবং তাঁর উপরই ভরসা করে।",
+      "en": "Allah is the Provider of all creatures, so the believer seeks provision from Him alone and trusts Him for it."
+     },
+     "options": {
+      "bn": [
+       "তিনি কাউকেই ক্ষমা করেন না",
+       "তাঁর খাবার ও বিশ্রামের প্রয়োজন",
+       "তিনি একাই প্রতিটি প্রাণীকে রিযিক দেন",
+       "তিনি শুধু রাজাদের রিযিক দেন"
+      ],
+      "en": [
+       "He never forgives anyone",
+       "He needs food and rest",
+       "He alone provides sustenance to every creature",
+       "He provides only for kings"
+      ]
+     },
+     "q": {
+      "bn": "আর-রাযযাক নামটি আল্লাহ সম্পর্কে আমাদের কী শেখায়?",
+      "en": "What does the name Ar-Razzaq teach us about Allah?"
+     },
+     "ref": {
+      "bn": "কুরআন ৫১:৫৮",
+      "en": "Quran 51:58"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "আল-কুদ্দূস হলেন তিনি যিনি পবিত্র এবং সব ত্রুটির ঊর্ধ্বে, যেমন সূরা হাশরে আল-মালিক ও আস-সালামের সঙ্গে উল্লেখ আছে।",
+      "en": "Al-Quddus is the One who is pure and exalted above every defect, as mentioned with Al-Malik and As-Salam in Surah Al-Hashr."
+     },
+     "options": {
+      "bn": [
+       "আল-মালিক",
+       "আল-কুদ্দূস",
+       "আর-রাযযাক",
+       "আল-লাতীফ"
+      ],
+      "en": [
+       "Al-Malik",
+       "Al-Quddus",
+       "Ar-Razzaq",
+       "Al-Lateef"
+      ]
+     },
+     "q": {
+      "bn": "আল্লাহর কোন নামের অর্থ সম্পূর্ণ পবিত্র, সব ত্রুটি থেকে মুক্ত?",
+      "en": "Which name of Allah means the Utterly Pure, free of every flaw?"
+     },
+     "ref": {
+      "bn": "কুরআন ৫৯:২৩",
+      "en": "Quran 59:23"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 2,
+     "explain": {
+      "bn": "প্রয়োজনের সঙ্গে মিলিয়ে নাম ধরে ডাকা তাঁর নাম শেখার অংশ: ক্ষমার জন্য আমরা আল-গাফূর নামে ডাকি।",
+      "en": "Calling Allah by the name that matches the need is part of learning His names: for forgiveness, we call on Al-Ghafoor."
+     },
+     "options": {
+      "bn": [
+       "আল-মালিক, রাজা",
+       "আর-রাযযাক, রিযিকদাতা",
+       "আল-গাফূর, বারবার ক্ষমাকারী",
+       "আল-কুদ্দূস, পবিত্র"
+      ],
+      "en": [
+       "Al-Malik, the King",
+       "Ar-Razzaq, the Provider",
+       "Al-Ghafoor, the Oft-Forgiving",
+       "Al-Quddus, the Pure"
+      ]
+     },
+     "q": {
+      "bn": "আল্লাহর কাছে গুনাহের ক্ষমা চাইলে কোন নামটি আপনার চাওয়ার সঙ্গে সবচেয়ে মানানসই?",
+      "en": "When you ask Allah to forgive your sins, which name fits your request best?"
+     },
+     "ref": {
+      "bn": "কুরআন ২:১৭৩; কুরআন ৭:১৮০",
+      "en": "Quran 2:173; Quran 7:180"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": false,
+     "explain": {
+      "bn": "নিরানব্বই নামের হাদিসটি সহীহ, কিন্তু নামের তালিকা দেওয়া বর্ণনাগুলোতে পার্থক্য আছে এবং সেগুলোর সহীহ হওয়া নিয়ে আলেমদের মতভেদ আছে; নামগুলো কুরআন ও সুন্নাহ থেকে সংগ্রহ করা হয়। সেগুলো শেখা মানে মুখস্থ করা, বোঝা, আমল করা ও নাম ধরে ডাকা।",
+      "en": "The hadith about ninety-nine names is authentic, but the narrations that list the names differ and scholars differed over their authenticity; the names are gathered from the Quran and Sunnah. Learning them means memorising, understanding, acting, and calling upon Allah by them."
+     },
+     "q": {
+      "bn": "IslamQA.info অনুযায়ী, সব আলেম একটি মাত্র বর্ণনায় নিরানব্বইটি নামের একটি নির্দিষ্ট তালিকার বিষয়ে একমত।",
+      "en": "According to IslamQA.info, all scholars agree on one exact list that names all ninety-nine names in a single narration."
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, শর্তসমূহের অধ্যায়; সহীহ মুসলিম, যিকিরের অধ্যায়",
+      "en": "Sahih al-Bukhari, Book of Conditions; Sahih Muslim, Book of Remembrance"
+     },
+     "src": "https://islamqa.info/ar/answers/217880",
+     "src2": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/217880",
+     "type": "tf",
+     "zone": "amber"
+    },
+    {
+     "answer": 2,
+     "explain": {
+      "bn": "আল-মালিক প্রকৃত সার্বভৌম রাজা যাঁর রাজত্ব কখনো শেষ হয় না; কুরআন তাঁকে আল-মালিকুল হাক্ক, প্রকৃত রাজা বলেছে।",
+      "en": "Al-Malik is the true Sovereign whose kingdom never ends; the Quran calls Him Al-Malik Al-Haqq, the True King."
+     },
+     "options": {
+      "bn": [
+       "লাতীফ",
+       "রাযযাক",
+       "মালিক",
+       "হাকীম"
+      ],
+      "en": [
+       "Lateef",
+       "Razzaq",
+       "Malik",
+       "Hakeem"
+      ]
+     },
+     "q": {
+      "bn": "পূর্ণ করুন: আল্লাহ সবকিছুর প্রকৃত রাজা; তিনি আল-____।",
+      "en": "Complete: Allah is the true King of everything; He is Al-____."
+     },
+     "ref": {
+      "bn": "কুরআন ২০:১১৪; কুরআন ৫৯:২৩",
+      "en": "Quran 20:114; Quran 59:23"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "fill",
+     "zone": "green"
+    },
+    {
+     "explain": {
+      "bn": "আর-রাহমানের দয়া সব সৃষ্টির কাছে পৌঁছে, আস-সালাম সব ত্রুটি থেকে মুক্ত ও বান্দাদের নিরাপদ রাখেন, আর আল-হাকীম সবকিছু পরিপূর্ণ প্রজ্ঞায় স্থাপন করেন।",
+      "en": "Ar-Rahman's mercy reaches all creation, As-Salam is free of every flaw and keeps His servants safe, and Al-Hakeem places everything with perfect wisdom."
+     },
+     "pairs": {
+      "bn": [
+       [
+        "আর-রাহমান",
+        "সব সৃষ্টিকে ঘিরে থাকা বিশাল দয়া"
+       ],
+       [
+        "আস-সালাম",
+        "সব ত্রুটি থেকে মুক্ত, নিরাপত্তা দানকারী"
+       ],
+       [
+        "আল-হাকীম",
+        "প্রজ্ঞায় পরিপূর্ণ"
+       ]
+      ],
+      "en": [
+       [
+        "Ar-Rahman",
+        "Vast mercy embracing all creation"
+       ],
+       [
+        "As-Salam",
+        "Free of all defect, giver of safety"
+       ],
+       [
+        "Al-Hakeem",
+        "Perfect in wisdom"
+       ]
+      ]
+     },
+     "q": {
+      "bn": "আল্লাহর প্রতিটি নামের সঙ্গে তার অর্থ মেলান (আল্লাহর নাম)।",
+      "en": "Match each name of Allah with its meaning (Names of Allah)."
+     },
+     "ref": {
+      "bn": "কুরআন ৫৯:২২-২৪; কুরআন ১:৩",
+      "en": "Quran 59:22-24; Quran 1:3"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "match",
+     "zone": "green"
+    },
+    {
+     "explain": {
+      "bn": "নামগুলো আয়ত্ত করা মানে মুখস্থ করা, অর্থ জানা, অর্থ অনুযায়ী আল্লাহর ইবাদত করা এবং নাম ধরে তাঁকে ডাকা।",
+      "en": "Learning the names by heart includes memorising them, knowing their meanings, worshipping Allah according to what they imply, and calling on Him by them."
+     },
+     "items": {
+      "bn": [
+       "নামগুলো মুখস্থ করা",
+       "অর্থগুলো বোঝা",
+       "অর্থ অনুযায়ী আমল করা",
+       "নাম ধরে আল্লাহকে ডাকা"
+      ],
+      "en": [
+       "Memorise the names",
+       "Understand their meanings",
+       "Act upon what they require",
+       "Call upon Allah by them"
+      ]
+     },
+     "q": {
+      "bn": "আল্লাহর নাম শেখার ধাপগুলো ক্রম অনুযায়ী সাজান।",
+      "en": "Put the steps of learning Allah's names in order."
+     },
+     "ref": {
+      "bn": "কুরআন ৭:১৮০; সহীহ বুখারী, শর্তসমূহের অধ্যায়; সহীহ মুসলিম, যিকিরের অধ্যায়",
+      "en": "Quran 7:180; Sahih al-Bukhari, Book of Conditions; Sahih Muslim, Book of Remembrance"
+     },
+     "src": "https://islamqa.info/en/answers/121246",
+     "srcAr": "https://islamqa.info/ar/answers/121246",
+     "type": "order",
+     "zone": "green"
+    }
+   ],
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/121246"
+   },
+   "title": {
+    "bn": "আল্লাহর নাম ও তাঁকে জানা",
+    "en": "Names of Allah and Knowing Him"
+   },
+   "unit": 10
+  },
+  {
+   "id": "10.2",
+   "learn": {
+    "bn": "আল্লাহ প্রতিটি জাতির কাছে রাসূল পাঠিয়েছেন, মানুষকে শুধু তাঁরই ইবাদতের দিকে ডাকতে (কুরআন ১৬:৩৬)। অনেক নবী এসেছেন; আল্লাহ কারো কথা আমাদের জানিয়েছেন, কারো কথা জানাননি (কুরআন ৪:১৬৪); কুরআনে পঁচিশজন নবীর নাম এসেছে, আদম থেকে শুরু হয়ে শেষ নবী মুহাম্মদ ﷺ পর্যন্ত। পাঁচজন রাসূল উলুল আযম নামে পরিচিত, দৃঢ় সংকল্পের রাসূল — নূহ, ইবরাহীম, মূসা, ঈসা ও মুহাম্মদ ﷺ — যাঁদের নাম একসঙ্গে এসেছে কুরআন ৩৩:৭ ও ৪২:১৩-এ। সময়ক্রমে নূহ এসেছেন ইবরাহীমের আগে, ইবরাহীম মূসার আগে, মূসা ঈসার আগে; শেষে আল্লাহ মুহাম্মদ ﷺ-কে সমগ্র মানবজাতির কাছে শেষ নবী হিসেবে পাঠিয়েছেন।",
+    "en": "Allah sent messengers to every nation, calling people to worship Him alone (Quran 16:36). Many prophets came, and Allah told us about some of them and not others (Quran 4:164); twenty-five are named in the Quran, beginning with Adam and ending with Muhammad ﷺ, the final prophet. Five messengers are known as Ulul Azm, the messengers of strong determination — Nuh, Ibrahim, Musa, Isa and Muhammad ﷺ — named together in Quran 33:7 and 42:13. In the timeline, Nuh came before Ibrahim, Ibrahim before Musa, and Musa before Isa, until Allah sent Muhammad ﷺ to all mankind as the last of the prophets."
+   },
+   "questions": [
+    {
+     "answer": 2,
+     "explain": {
+      "bn": "আল্লাহ কুরআনে পঁচিশজন নবীর নাম উল্লেখ করেছেন, আবার এমন রাসূলও পাঠিয়েছেন যাঁদের কথা আমাদের জানাননি; তাই আমরা সবার প্রতি ঈমান রাখি।",
+      "en": "Allah mentioned twenty-five prophets by name in the Quran, and He also sent messengers He did not tell us about, so we believe in all of them."
+     },
+     "options": {
+      "bn": [
+       "১০",
+       "৪০",
+       "২৫",
+       "৯৯"
+      ],
+      "en": [
+       "10",
+       "40",
+       "25",
+       "99"
+      ]
+     },
+     "q": {
+      "bn": "কুরআনে কতজন নবীর নাম এসেছে?",
+      "en": "How many prophets are named in the Quran?"
+     },
+     "ref": {
+      "bn": "কুরআন ৪:১৬৪; কুরআন ৬:৮৩-৮৬",
+      "en": "Quran 4:164; Quran 6:83-86"
+     },
+     "src": "https://islamqa.info/en/answers/10468",
+     "srcAr": "https://islamqa.info/ar/answers/10468",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "আদম ছিলেন নবীদের প্রথম; আল্লাহ আদম, নূহ, ইবরাহীমের পরিবার ও ইমরানের পরিবারকে বিশ্বজগতের উপর মনোনীত করেছেন।",
+      "en": "Adam was the first of the prophets; Allah chose Adam, Nuh, the family of Ibrahim and the family of Imran above the worlds."
+     },
+     "options": {
+      "bn": [
+       "নূহ",
+       "আদম",
+       "ইদরীস",
+       "ইবরাহীম"
+      ],
+      "en": [
+       "Nuh",
+       "Adam",
+       "Idris",
+       "Ibrahim"
+      ]
+     },
+     "q": {
+      "bn": "প্রথম নবী কে ছিলেন?",
+      "en": "Who was the first prophet?"
+     },
+     "ref": {
+      "bn": "কুরআন ৩:৩৩",
+      "en": "Quran 3:33"
+     },
+     "src": "https://islamqa.info/ar/answers/276637",
+     "srcAr": "https://islamqa.info/ar/answers/276637",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "আল্লাহ নবীদের কাছ থেকে নেওয়া দৃঢ় অঙ্গীকারের কথা বলতে গিয়ে এবং তাঁদের উপর অর্পিত দ্বীনের কথা বলতে গিয়ে এই পাঁচজনের নাম একসঙ্গে উল্লেখ করেছেন।",
+      "en": "The five are named together when Allah mentions the solemn covenant He took from the prophets, and again when He describes the religion He enjoined upon them."
+     },
+     "options": {
+      "bn": [
+       "আদম, ইদরীস, হূদ, সালিহ, লূত",
+       "নূহ, ইবরাহীম, মূসা, ঈসা, মুহাম্মদ",
+       "ইউসুফ, আইয়ূব, ইউনুস, দাউদ, সুলাইমান",
+       "ইসমাঈল, ইসহাক, ইয়াকুব, যাকারিয়া, ইয়াহইয়া"
+      ],
+      "en": [
+       "Adam, Idris, Hud, Salih, Lut",
+       "Nuh, Ibrahim, Musa, Isa, Muhammad",
+       "Yusuf, Ayyub, Yunus, Dawud, Sulayman",
+       "Ismail, Ishaq, Yaqub, Zakariyya, Yahya"
+      ]
+     },
+     "q": {
+      "bn": "কোন পাঁচজন রাসূল উলুল আযম, দৃঢ় সংকল্পের রাসূল নামে পরিচিত?",
+      "en": "Which five messengers are known as Ulul Azm, the messengers of strong determination?"
+     },
+     "ref": {
+      "bn": "কুরআন ৩৩:৭; কুরআন ৪২:১৩",
+      "en": "Quran 33:7; Quran 42:13"
+     },
+     "src": "https://islamqa.info/en/answers/89814",
+     "srcAr": "https://islamqa.info/ar/answers/89814",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "ইবরাহীম ও তাঁর পুত্র ইসমাঈল মক্কায় ঘরের ভিত্তি তুলেছিলেন এবং আল্লাহর কাছে তা কবুল করার দোয়া করেছিলেন।",
+      "en": "Ibrahim and his son Ismail raised the foundations of the House in Makkah, praying for Allah to accept it from them."
+     },
+     "options": {
+      "bn": [
+       "মূসা",
+       "ইসমাঈল",
+       "দাউদ",
+       "ইউনুস"
+      ],
+      "en": [
+       "Musa",
+       "Ismail",
+       "Dawud",
+       "Yunus"
+      ]
+     },
+     "q": {
+      "bn": "নবীদের সময়ক্রমে ইবরাহীমের ঠিক পরে কে এসেছিলেন এবং কাবার ভিত্তি তুলতে তাঁকে সাহায্য করেছিলেন?",
+      "en": "In the prophets' timeline, who came right after Ibrahim and helped him raise the foundations of the Kaaba?"
+     },
+     "ref": {
+      "bn": "কুরআন ২:১২৭",
+      "en": "Quran 2:127"
+     },
+     "src": "https://islamqa.info/ar/answers/276637",
+     "srcAr": "https://islamqa.info/ar/answers/276637",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": false,
+     "explain": {
+      "bn": "খিযির সম্পর্কে আলেমদের মধ্যে জোরালো মতভেদ আছে: কেউ তাঁকে নবী বলেছেন, কেউ আল্লাহর নেক বান্দা বলেছেন। কুরআন তাঁকে দয়া ও জ্ঞানপ্রাপ্ত বান্দা বলেছে, আর তিনি কুরআনে নাম আসা পঁচিশজনের মধ্যে নেই।",
+      "en": "Scholars differed strongly over Khidr: some held he was a prophet, others a righteous servant of Allah. The Quran calls him a servant given mercy and knowledge, and he is not among the twenty-five named in the Quran."
+     },
+     "q": {
+      "bn": "IslamQA.info-এর সময়ক্রমের উত্তরে বলা হয়েছে, খিযির নবী ছিলেন এ বিষয়ে সব আলেম একমত।",
+      "en": "According to IslamQA.info's timeline answer, scholars all agree that Khidr was a prophet."
+     },
+     "ref": {
+      "bn": "কুরআন ১৮:৬৫",
+      "en": "Quran 18:65"
+     },
+     "src": "https://islamqa.info/ar/answers/276637",
+     "src2": "https://islamqa.info/en/answers/10468",
+     "srcAr": "https://islamqa.info/ar/answers/276637",
+     "type": "tf",
+     "zone": "amber"
+    },
+    {
+     "answer": 2,
+     "explain": {
+      "bn": "মুহাম্মদ ﷺ আল্লাহর রাসূল ও নবীদের শেষ; আগের নবীরা নিজ নিজ জাতির কাছে প্রেরিত হয়েছিলেন, আর তিনি সমগ্র মানবজাতির কাছে প্রেরিত হয়েছেন।",
+      "en": "Muhammad ﷺ is the Messenger of Allah and the seal of the prophets; earlier prophets were sent to their own peoples, and he was sent to all mankind."
+     },
+     "options": {
+      "bn": [
+       "ঈসা",
+       "মূসা",
+       "মুহাম্মদ ﷺ",
+       "ইবরাহীম"
+      ],
+      "en": [
+       "Isa",
+       "Musa",
+       "Muhammad ﷺ",
+       "Ibrahim"
+      ]
+     },
+     "q": {
+      "bn": "পূর্ণ করুন: সমগ্র মানবজাতির কাছে প্রেরিত শেষ নবী ও রাসূল হলেন ____।",
+      "en": "Complete: The final prophet and messenger, sent to all mankind, is ____."
+     },
+     "ref": {
+      "bn": "কুরআন ৩৩:৪০; কুরআন ৩৪:২৮",
+      "en": "Quran 33:40; Quran 34:28"
+     },
+     "src": "https://islamqa.info/en/answers/10468",
+     "srcAr": "https://islamqa.info/ar/answers/10468",
+     "type": "fill",
+     "zone": "green"
+    },
+    {
+     "explain": {
+      "bn": "আল্লাহ নূহকে পৃথিবীর মানুষের কাছে প্রথম রাসূল করে মর্যাদা দিয়েছেন, ইবরাহীমকে ঘনিষ্ঠ বন্ধু হিসেবে গ্রহণ করেছেন এবং মূসার সঙ্গে সরাসরি কথা বলেছেন।",
+      "en": "Allah favoured Nuh as the first messenger to the people of the earth, took Ibrahim as His close friend, and spoke directly to Musa."
+     },
+     "pairs": {
+      "bn": [
+       [
+        "নূহ",
+        "পৃথিবীর মানুষের কাছে প্রেরিত প্রথম রাসূল"
+       ],
+       [
+        "ইবরাহীম",
+        "আল্লাহ তাঁকে ঘনিষ্ঠ বন্ধু (খলীল) হিসেবে গ্রহণ করেছেন"
+       ],
+       [
+        "মূসা",
+        "আল্লাহ তাঁর সঙ্গে সরাসরি কথা বলেছেন"
+       ]
+      ],
+      "en": [
+       [
+        "Nuh",
+        "First messenger sent to the people of the earth"
+       ],
+       [
+        "Ibrahim",
+        "Taken by Allah as a close friend (Khalil)"
+       ],
+       [
+        "Musa",
+        "Allah spoke to him directly"
+       ]
+      ]
+     },
+     "q": {
+      "bn": "প্রতিটি নবীর সঙ্গে আল্লাহ তাঁকে যে সম্মান দিয়েছেন তা মেলান (ক্রম অনুযায়ী নবীগণ)।",
+      "en": "Match each prophet with what Allah honoured him with (The Prophets in Order)."
+     },
+     "ref": {
+      "bn": "কুরআন ৪:১২৫; কুরআন ৪:১৬৪",
+      "en": "Quran 4:125; Quran 4:164"
+     },
+     "src": "https://islamqa.info/en/answers/89814",
+     "srcAr": "https://islamqa.info/ar/answers/89814",
+     "type": "match",
+     "zone": "green"
+    },
+    {
+     "explain": {
+      "bn": "সময়ক্রম আদম থেকে শুরু হয়ে নূহ, ইবরাহীম, মূসা ও ঈসা পেরিয়ে শেষ নবী মুহাম্মদ ﷺ-এ শেষ হয়।",
+      "en": "The timeline runs from Adam, through Nuh, Ibrahim, Musa and Isa, and ends with Muhammad ﷺ, the final prophet."
+     },
+     "items": {
+      "bn": [
+       "আদম",
+       "নূহ",
+       "ইবরাহীম",
+       "মূসা",
+       "ঈসা",
+       "মুহাম্মদ ﷺ"
+      ],
+      "en": [
+       "Adam",
+       "Nuh",
+       "Ibrahim",
+       "Musa",
+       "Isa",
+       "Muhammad ﷺ"
+      ]
+     },
+     "q": {
+      "bn": "এই নবীদের আসার ক্রম অনুযায়ী সাজান (ক্রম অনুযায়ী নবীগণ)?",
+      "en": "Put these prophets in the order they came (The Prophets in Order)?"
+     },
+     "ref": {
+      "bn": "কুরআন ৩৩:৭; কুরআন ৪২:১৩",
+      "en": "Quran 33:7; Quran 42:13"
+     },
+     "src": "https://islamqa.info/ar/answers/276637",
+     "srcAr": "https://islamqa.info/ar/answers/276637",
+     "type": "order",
+     "zone": "green"
+    }
+   ],
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/276637"
+   },
+   "title": {
+    "bn": "ক্রম অনুযায়ী নবীগণ",
+    "en": "The Prophets in Order"
+   },
+   "unit": 10
+  },
+  {
+   "id": "10.3",
+   "learn": {
+    "bn": "নবী ﷺ দিনের প্রতিটি মুহূর্তে আল্লাহকে স্মরণ করতেন। ঘুম থেকে উঠে তিনি আল্লাহর প্রশংসা করতেন যিনি ঘুমের পর জীবন ফিরিয়ে দিয়েছেন, ঘুম যেন এক ছোট মৃত্যু। খাওয়ার আগে তিনি বিসমিল্লাহ বলতেন, আর শুরুতে ভুলে গেলে বলতেন এর শুরুতে ও শেষে বিসমিল্লাহ। বাড়ি থেকে বের হওয়ার সময় তিনি বলতেন: আল্লাহর নামে, আমি আল্লাহর উপর ভরসা করলাম; আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই। মসজিদে ঢোকার সময় তিনি আল্লাহর রহমতের দরজা খুলে দিতে বলতেন, আর বের হওয়ার সময় তাঁর অনুগ্রহ চাইতেন। সফরে তিনি বাহনকে আমাদের সেবায় নিয়োজিত করার জন্য আল্লাহর প্রশংসা করতেন এবং কল্যাণ, সহজতা ও সুরক্ষা চাইতেন। ঘুমানোর আগে তিনি ডান পাশে শুয়ে শেষ তিনটি সূরা পড়তেন এবং বলতেন: হে আল্লাহ, তোমার নামেই আমি বাঁচি ও মরি।",
+    "en": "The Prophet ﷺ remembered Allah at every moment of the day. On waking he praised Allah who gave life after sleep, which is like a small death. Before eating he said Bismillah, and if he forgot at the start, he said Bismillah at its beginning and its end. When leaving home he said: In the name of Allah, I put my trust in Allah; there is no power and no strength except with Allah. Entering the mosque he asked Allah to open the gates of His mercy, and leaving it he asked Allah of His bounty. For travel he praised the One who placed the transport at our service and asked for righteousness, ease and protection. Before sleeping he lay on his right side, recited the last three surahs, and said: O Allah, in Your name I live and die."
+   },
+   "questions": [
+    {
+     "answer": 3,
+     "explain": {
+      "bn": "জাগরণ পুনরুত্থানের স্মারক: ঘুম মৃত্যুর মতো, তাই জেগে প্রথম কথায় সেই আল্লাহর প্রশংসা করা হয় যিনি আমাদের রূহ ফিরিয়ে দিয়েছেন।",
+      "en": "Waking is a reminder of resurrection: sleep is like death, so the first words on waking praise Allah who returned our souls to us."
+     },
+     "options": {
+      "bn": [
+       "এর শুরুতে ও শেষে বিসমিল্লাহ",
+       "হে আল্লাহ, আমার জন্য তোমার রহমতের দরজা খুলে দাও",
+       "হে আল্লাহ, তোমার নামেই আমি বাঁচি ও মরি",
+       "সব প্রশংসা আল্লাহর, যিনি মৃত্যু ঘটানোর পর আমাদের জীবন দিয়েছেন, আর তাঁর কাছেই পুনরুত্থান"
+      ],
+      "en": [
+       "Bismillah at its beginning and its end",
+       "O Allah, open to me the gates of Your mercy",
+       "O Allah, in Your name I live and die",
+       "Praise be to Allah who gave us life after causing us to die, and to Him is the resurrection"
+      ]
+     },
+     "q": {
+      "bn": "ঘুম থেকে উঠে নবী ﷺ কী বলতেন?",
+      "en": "What did the Prophet ﷺ say when he woke up from sleep?"
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, দোয়ার অধ্যায়; কুরআন ৩৯:৪২",
+      "en": "Sahih al-Bukhari, Book of Supplications; Quran 39:42"
+     },
+     "src": "https://islamqa.info/en/answers/21216",
+     "srcAr": "https://islamqa.info/ar/answers/21216",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "নবী ﷺ শিখিয়েছেন, আমাদের কেউ খেলে সে যেন আল্লাহর নাম নেয় এবং বিসমিল্লাহ বলে।",
+      "en": "The Prophet ﷺ taught that when one of us eats, he should mention Allah's name and say Bismillah."
+     },
+     "options": {
+      "bn": [
+       "শুধু শেষে আলহামদুলিল্লাহ",
+       "বিসমিল্লাহ (আল্লাহর নামে)",
+       "কিছুই না; খাওয়া ইবাদত নয়",
+       "শুধু মেহমান থাকলে দোয়া"
+      ],
+      "en": [
+       "Alhamdulillah only, after finishing",
+       "Bismillah (in the name of Allah)",
+       "Nothing; eating is not worship",
+       "A dua only when guests are present"
+      ]
+     },
+     "q": {
+      "bn": "খাওয়া শুরু করার আগে মুসলিমের কী বলা উচিত?",
+      "en": "What should a Muslim say before starting to eat?"
+     },
+     "ref": {
+      "bn": "জামে তিরমিযী, খাবারের অধ্যায়",
+      "en": "Jami at-Tirmidhi, Book of Food"
+     },
+     "src": "https://islamqa.info/en/answers/163573",
+     "srcAr": "https://islamqa.info/ar/answers/163573",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "মসজিদে ঢোকার সময় আমরা আল্লাহর রহমতের দরজা খুলে দিতে বলি; বের হওয়ার সময় দুনিয়ায় ফিরে গিয়ে তাঁর অনুগ্রহ চাই।",
+      "en": "Entering the mosque, we ask Allah to open the gates of His mercy; when leaving, we ask Him of His bounty as we go back out into the world."
+     },
+     "options": {
+      "bn": [
+       "হে আল্লাহ, আমি তোমার অনুগ্রহ চাই",
+       "হে আল্লাহ, আমার জন্য তোমার রহমতের দরজা খুলে দাও",
+       "তোমার নামেই আমি বাঁচি ও মরি",
+       "পবিত্র তিনি যিনি এই বাহনকে আমাদের সেবায় নিয়োজিত করেছেন"
+      ],
+      "en": [
+       "O Allah, I ask You of Your bounty",
+       "O Allah, open to me the gates of Your mercy",
+       "In Your name I live and die",
+       "Glory be to the One who placed this transport at our service"
+      ]
+     },
+     "q": {
+      "bn": "মসজিদে ঢোকার সময় কোন দোয়া বলা হয়?",
+      "en": "What dua is said when entering the mosque?"
+     },
+     "ref": {
+      "bn": "সহীহ মুসলিম, মুসাফিরের নামাযের অধ্যায়",
+      "en": "Sahih Muslim, Book of the Prayer of Travellers"
+     },
+     "src": "https://islamqa.info/en/answers/272194",
+     "srcAr": "https://islamqa.info/ar/answers/272194",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 3,
+     "explain": {
+      "bn": "যে বাড়ি থেকে বের হয়ে বলে বিসমিল্লাহ, আমি আল্লাহর উপর ভরসা করলাম, আল্লাহ ছাড়া কোনো শক্তি নেই, তাকে বলা হয়: তুমি পথপ্রাপ্ত, সুরক্ষিত ও যত্নপ্রাপ্ত।",
+      "en": "Whoever leaves home saying Bismillah, I put my trust in Allah, and there is no power except with Allah, is told: you are guided, protected and taken care of."
+     },
+     "options": {
+      "bn": [
+       "আমার জন্য তোমার রহমতের দরজা খুলে দাও",
+       "সব প্রশংসা আল্লাহর যিনি আমাদের খাইয়েছেন ও পান করিয়েছেন",
+       "আমি সফরের কষ্ট থেকে আশ্রয় চাই",
+       "আমি আল্লাহর উপর ভরসা করলাম; আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই"
+      ],
+      "en": [
+       "Open to me the gates of Your mercy",
+       "Praise be to Allah who fed us and gave us drink",
+       "I seek refuge from the difficulties of travel",
+       "I put my trust in Allah; there is no power and no strength except with Allah"
+      ]
+     },
+     "q": {
+      "bn": "বাড়ি থেকে বের হওয়ার দোয়ায় আল্লাহর উপর ভরসার কোন কথাগুলো আছে?",
+      "en": "The dua when leaving home includes which words of trust in Allah?"
+     },
+     "ref": {
+      "bn": "সুনান আবু দাউদ, আদবের অধ্যায়; জামে তিরমিযী, দোয়ার অধ্যায়",
+      "en": "Sunan Abi Dawud, Book of Manners; Jami at-Tirmidhi, Book of Supplications"
+     },
+     "src": "https://islamqa.info/en/answers/82930",
+     "srcAr": "https://islamqa.info/ar/answers/82930",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": true,
+     "explain": {
+      "bn": "নবী ﷺ ঠিক এটাই শিখিয়েছেন: শুরুতে ভুলে গেলে সে যেন এর শুরুতে ও শেষে বিসমিল্লাহ বলে।",
+      "en": "The Prophet ﷺ taught exactly this: if one forgets at the beginning, let him say Bismillah at its beginning and its end."
+     },
+     "q": {
+      "bn": "খাবারের শুরুতে বিসমিল্লাহ বলতে ভুলে গেলে, মনে পড়লে এর শুরুতে ও শেষে বিসমিল্লাহ বলা উচিত।",
+      "en": "If you forget to say Bismillah at the start of a meal, you should say Bismillah at its beginning and its end when you remember."
+     },
+     "ref": {
+      "bn": "জামে তিরমিযী, খাবারের অধ্যায়",
+      "en": "Jami at-Tirmidhi, Book of Food"
+     },
+     "src": "https://islamqa.info/en/answers/163573",
+     "srcAr": "https://islamqa.info/ar/answers/163573",
+     "type": "tf",
+     "zone": "green"
+    },
+    {
+     "answer": 3,
+     "explain": {
+      "bn": "অধিকাংশ আলেম লম্বা বাক্যটিতে কোনো অসুবিধা দেখেননি, আর শাইখ আলবানী শুধু বিসমিল্লাহতেই সীমাবদ্ধ থাকা পছন্দ করেছেন, যা নবী ﷺ থেকে বর্ণিত শব্দ; উভয় পক্ষই একমত যে বিসমিল্লাহ বললেই সুন্নাহ আদায় হয়।",
+      "en": "Most scholars saw nothing wrong with the longer phrase, while Shaykh al-Albani preferred limiting it to Bismillah, the wording reported from the Prophet ﷺ; both sides agree Bismillah itself fulfils the Sunnah."
+     },
+     "options": {
+      "bn": [
+       "সব ক্ষেত্রে নিষিদ্ধ",
+       "ওয়াজিব, আর শুধু বিসমিল্লাহ যথেষ্ট নয়",
+       "শুধু পান করার জন্য, খাওয়ার জন্য নয়",
+       "জায়েয, যদিও শুধু বিসমিল্লাহ বলাই বর্ণিত শব্দ"
+      ],
+      "en": [
+       "forbidden in all cases",
+       "obligatory, and Bismillah alone is not enough",
+       "only for drinking, not eating",
+       "permissible, though saying Bismillah alone is the reported wording"
+      ]
+     },
+     "q": {
+      "bn": "অধিকাংশ আলেমের মতে, খাওয়ার আগে ‘বিসমিল্লাহির রাহমানির রাহীম’ বলা ____।",
+      "en": "According to the majority of scholars, saying 'Bismillah ar-Rahman ar-Rahim' before eating is ____."
+     },
+     "ref": {
+      "bn": "জামে তিরমিযী, খাবারের অধ্যায়",
+      "en": "Jami at-Tirmidhi, Book of Food"
+     },
+     "src": "https://islamqa.info/en/answers/163573",
+     "src2": "https://islamqa.info/ar/answers/163573",
+     "srcAr": "https://islamqa.info/ar/answers/163573",
+     "type": "fill",
+     "zone": "amber"
+    },
+    {
+     "explain": {
+      "bn": "প্রতিটি মুহূর্তের নিজস্ব স্মরণ আছে: জাগরণে প্রশংসা, ঘুমে নিজেকে আল্লাহর কাছে সোপর্দ করা, আর মসজিদ থেকে বের হয়ে তাঁর অনুগ্রহ চাওয়া।",
+      "en": "Each moment has its own remembrance: praise on waking, entrusting oneself to Allah at sleep, and asking His bounty when leaving the mosque."
+     },
+     "pairs": {
+      "bn": [
+       [
+        "ঘুম থেকে ওঠা",
+        "সব প্রশংসা আল্লাহর, যিনি মৃত্যু ঘটানোর পর আমাদের জীবন দিয়েছেন"
+       ],
+       [
+        "ঘুমাতে যাওয়া",
+        "হে আল্লাহ, তোমার নামেই আমি বাঁচি ও মরি"
+       ],
+       [
+        "মসজিদ থেকে বের হওয়া",
+        "হে আল্লাহ, আমি তোমার অনুগ্রহ চাই"
+       ]
+      ],
+      "en": [
+       [
+        "Waking up",
+        "Praise be to Allah who gave us life after causing us to die"
+       ],
+       [
+        "Going to sleep",
+        "O Allah, in Your name I live and die"
+       ],
+       [
+        "Leaving the mosque",
+        "O Allah, I ask You of Your bounty"
+       ]
+      ]
+     },
+     "q": {
+      "bn": "প্রতিটি মুহূর্তের সঙ্গে তার দোয়া মেলান (দৈনন্দিন মুহূর্তের দোয়া)।",
+      "en": "Match each moment with its dua (Duas for Daily Moments)."
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, দোয়ার অধ্যায়; সহীহ মুসলিম, মুসাফিরের নামাযের অধ্যায়",
+      "en": "Sahih al-Bukhari, Book of Supplications; Sahih Muslim, Book of the Prayer of Travellers"
+     },
+     "src": "https://islamqa.info/en/answers/21216",
+     "srcAr": "https://islamqa.info/ar/answers/21216",
+     "type": "match",
+     "zone": "green"
+    },
+    {
+     "explain": {
+      "bn": "দিন শুরু হয় জাগরণের প্রশংসা দিয়ে, তারপর খাবারে বিসমিল্লাহ, বাড়ি থেকে বের হতে আল্লাহর উপর ভরসা, মসজিদের দরজায় রহমতের চাওয়া, আর শেষ হয় ঘুমে নিজেকে আল্লাহর কাছে সোপর্দ করে।",
+      "en": "The day begins with praise on waking, then Bismillah over food, trust in Allah when leaving home, mercy at the mosque door, and ends by entrusting oneself to Allah in sleep."
+     },
+     "items": {
+      "bn": [
+       "ঘুম থেকে উঠে আল্লাহর প্রশংসা করা",
+       "বিসমিল্লাহ বলে নাস্তা করা",
+       "বাড়ি থেকে বের হওয়ার দোয়া বলা",
+       "রহমতের দরজা চেয়ে মসজিদে ঢোকা",
+       "রাতে ডান পাশে শুয়ে ঘুমের দোয়া বলা"
+      ],
+      "en": [
+       "Wake up and praise Allah",
+       "Say Bismillah and eat breakfast",
+       "Say the dua when leaving home",
+       "Enter the mosque asking for the gates of mercy",
+       "At night, say the sleeping dua on your right side"
+      ]
+     },
+     "q": {
+      "bn": "সকাল থেকে রাত পর্যন্ত এই দোয়াগুলোর দিনটি ক্রম অনুযায়ী সাজান।",
+      "en": "Put this day of duas in order, from morning to night."
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, দোয়ার অধ্যায়; সহীহ মুসলিম, মুসাফিরের নামাযের অধ্যায়",
+      "en": "Sahih al-Bukhari, Book of Supplications; Sahih Muslim, Book of the Prayer of Travellers"
+     },
+     "src": "https://islamqa.info/en/answers/21216",
+     "srcAr": "https://islamqa.info/ar/answers/21216",
+     "type": "order",
+     "zone": "green"
+    }
+   ],
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/21216"
+   },
+   "title": {
+    "bn": "দৈনন্দিন মুহূর্তের দোয়া",
+    "en": "Duas for Daily Moments"
+   },
+   "unit": 10
+  },
+  {
+   "id": "10.4",
+   "learn": {
+    "bn": "ছোট সৎকাজের প্রতিদান অনেক বড়। সালাম ছড়িয়ে দেওয়া মুমিনদের মধ্যে ভালোবাসা গড়ে তোলে, আর সালামের জবাব সমান বা তার চেয়ে ভালোভাবে দেওয়া উচিত (কুরআন ৪:৮৬)। ভাইয়ের দিকে হাসিমুখে তাকানো সদকা, আর পথ থেকে ক্ষতিকর জিনিস সরানো ঈমানের একটি শাখা। অসুস্থকে দেখতে যাওয়া ও গরিবকে খাওয়ানো সেই কাজগুলোর মধ্যে ছিল যেগুলো এক ব্যক্তির মধ্যে একত্র হলে নবী ﷺ প্রশংসা করেছিলেন, আর অভাবী আত্মীয়কে সদকা দিলে দুটি প্রতিদান মেলে: সদকার ও আত্মীয়তার সম্পর্ক রক্ষার। নবী ﷺ অন্যকে খাওয়ানো এবং পরিচিত-অপরিচিত সবাইকে সালাম দেওয়াকে ইসলামের সেরা কাজগুলোর মধ্যে বলেছেন, আর শিখিয়েছেন আল্লাহর কাছে সবচেয়ে প্রিয় কাজ হলো নিয়মিত করা কাজ, ছোট হলেও।",
+    "en": "Small good deeds carry great reward. Spreading the greeting of salam builds love between believers, and a greeting should be returned with one equal to it or better (Quran 4:86). Smiling at your brother is charity, and removing something harmful from the path is a branch of faith. Visiting the sick and feeding a poor person were among the deeds the Prophet ﷺ praised when they were combined in one person, and charity given to a needy relative earns two rewards: charity and upholding family ties. The Prophet ﷺ described feeding others and giving salam to those you know and those you do not know as among the best of Islam, and he taught that the most beloved deeds to Allah are those done consistently, even if small."
+   },
+   "questions": [
+    {
+     "answer": 3,
+     "explain": {
+      "bn": "নবী ﷺ বলেছেন আমরা প্রকৃত ঈমানদার হব না যতক্ষণ না একে অপরকে ভালোবাসি, আর সেই ভালোবাসার উপায় হিসেবে সালাম ছড়িয়ে দেওয়ার দিকে ইশারা করেছেন।",
+      "en": "The Prophet ﷺ said we will not truly believe until we love one another, and he pointed to spreading salam as the way to that love."
+     },
+     "options": {
+      "bn": [
+       "পরিশ্রম ছাড়া সম্পদ",
+       "নামায থেকে অব্যাহতি",
+       "মানুষের মধ্যে খ্যাতি",
+       "মুমিনদের মধ্যে ভালোবাসা"
+      ],
+      "en": [
+       "Wealth without effort",
+       "Exemption from prayer",
+       "Fame among people",
+       "Love between the believers"
+      ]
+     },
+     "q": {
+      "bn": "নবী ﷺ-এর কথা অনুযায়ী, সালাম ছড়িয়ে দিলে কী হয়?",
+      "en": "According to the Prophet ﷺ, spreading the greeting of salam leads to what?"
+     },
+     "ref": {
+      "bn": "সহীহ মুসলিম, ঈমানের অধ্যায়",
+      "en": "Sahih Muslim, Book of Faith"
+     },
+     "src": "https://islamqa.info/en/answers/128338",
+     "srcAr": "https://islamqa.info/ar/answers/128338",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 0,
+     "explain": {
+      "bn": "আল্লাহ নির্দেশ দিয়েছেন, আমাদের সালাম দেওয়া হলে আমরা যেন তার চেয়ে ভালো সালামে জবাব দিই, অন্তত সমান সালামে।",
+      "en": "Allah commands that when we are greeted, we respond with a better greeting or at least the like of it."
+     },
+     "options": {
+      "bn": [
+       "সমান বা তার চেয়ে ভালো সালাম দিয়ে",
+       "নীরবতা দিয়ে",
+       "শুধু পরিচিত হলে",
+       "ইচ্ছা করে ছোট সালাম দিয়ে"
+      ],
+      "en": [
+       "With a greeting equal to it or better",
+       "With silence",
+       "Only if you know the person",
+       "With a shorter greeting on purpose"
+      ]
+     },
+     "q": {
+      "bn": "কেউ আপনাকে সালাম দিলে কীভাবে জবাব দেওয়া উচিত?",
+      "en": "When someone greets you with salam, how should you reply?"
+     },
+     "ref": {
+      "bn": "কুরআন ৪:৮৬",
+      "en": "Quran 4:86"
+     },
+     "src": "https://islamqa.info/en/answers/128338",
+     "srcAr": "https://islamqa.info/ar/answers/128338",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 1,
+     "explain": {
+      "bn": "নবী ﷺ শিখিয়েছেন ভাইয়ের মুখের দিকে হাসি সদকা, তাই যাদের সম্পদ কম তারাও প্রতিদিন দিতে পারে।",
+      "en": "The Prophet ﷺ taught that smiling in the face of your brother is charity, so even those with little wealth can give every day."
+     },
+     "options": {
+      "bn": [
+       "সময়ের অপচয়",
+       "সদকা",
+       "দুর্বলতার লক্ষণ",
+       "শুধু ধনীদের কাজ"
+      ],
+      "en": [
+       "A waste of time",
+       "Charity",
+       "A sign of weakness",
+       "Something only for the rich"
+      ]
+     },
+     "q": {
+      "bn": "মুসলিম ভাইয়ের দিকে হাসিমুখে তাকানো কী হিসেবে গণ্য হয়?",
+      "en": "Smiling at your Muslim brother is counted as what?"
+     },
+     "ref": {
+      "bn": "জামে তিরমিযী, সৎকাজ ও সম্পর্ক রক্ষার অধ্যায়",
+      "en": "Jami at-Tirmidhi, Book of Righteousness and Maintaining Ties"
+     },
+     "src": "https://islamqa.info/en/answers/36546",
+     "srcAr": "https://islamqa.info/ar/answers/36546",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": 0,
+     "explain": {
+      "bn": "ঈমানের অনেক শাখা আছে; সর্বোচ্চ হলো ঈমানের সাক্ষ্য আর সর্বনিম্ন পথ থেকে ক্ষতি সরানো, আর আল্লাহ এক ব্যক্তিকে ধন্যবাদ ও ক্ষমা করেছেন যিনি কাঁটাযুক্ত ডাল সরিয়ে দিয়েছিলেন।",
+      "en": "Faith has many branches; the highest is the testimony of faith and the lowest is removing harm from the path, and Allah thanked and forgave a man who moved a thorny branch aside."
+     },
+     "options": {
+      "bn": [
+       "ঈমানের একটি শাখা",
+       "শুধু সড়ককর্মীদের দায়িত্ব",
+       "প্রতিদানহীন কাজ",
+       "শুধু বড় পাথর সরানোর জন্য"
+      ],
+      "en": [
+       "A branch of faith",
+       "A duty only for road workers",
+       "Something with no reward",
+       "Only for removing large rocks"
+      ]
+     },
+     "q": {
+      "bn": "পথ থেকে ক্ষতিকর জিনিস সরানোকে কী বলা হয়েছে?",
+      "en": "Removing something harmful from the path is described as what?"
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, ঈমানের অধ্যায়; সহীহ মুসলিম, ঈমানের অধ্যায়",
+      "en": "Sahih al-Bukhari, Book of Faith; Sahih Muslim, Book of Faith"
+     },
+     "src": "https://islamqa.info/ar/answers/145255",
+     "srcAr": "https://islamqa.info/ar/answers/145255",
+     "type": "mcq",
+     "zone": "green"
+    },
+    {
+     "answer": true,
+     "explain": {
+      "bn": "নবী ﷺ শিখিয়েছেন গরিবকে সদকা দেওয়া সদকা, আর আত্মীয়কে সদকা দেওয়া সদকা ও আত্মীয়তার সম্পর্ক রক্ষা দুটোই।",
+      "en": "The Prophet ﷺ taught that charity to a poor person is charity, and charity to a relative is both charity and upholding the ties of kinship."
+     },
+     "q": {
+      "bn": "অভাবী আত্মীয়কে সদকা দিলে দুটি প্রতিদান মেলে: সদকার প্রতিদান ও আত্মীয়তার সম্পর্ক রক্ষার প্রতিদান।",
+      "en": "Charity given to a needy relative brings two rewards: the reward of charity and the reward of upholding family ties."
+     },
+     "ref": {
+      "bn": "জামে তিরমিযী, যাকাতের অধ্যায়",
+      "en": "Jami at-Tirmidhi, Book of Zakat"
+     },
+     "src": "https://islamqa.info/en/answers/36546",
+     "srcAr": "https://islamqa.info/ar/answers/36546",
+     "type": "tf",
+     "zone": "green"
+    },
+    {
+     "answer": 0,
+     "explain": {
+      "bn": "কোন ইসলাম সেরা জিজ্ঞাসা করা হলে নবী ﷺ মানুষকে খাওয়ানো এবং পরিচিত-অপরিচিত সবাইকে সালাম দেওয়ার কথা বলেছেন।",
+      "en": "When asked which Islam is best, the Prophet ﷺ mentioned feeding people and greeting with salam those you know and those you do not know."
+     },
+     "options": {
+      "bn": [
+       "সালাম",
+       "শুধু ঈদে উপহার",
+       "জোরে উপদেশ",
+       "শুধু গোপনে টাকা"
+      ],
+      "en": [
+       "salam",
+       "gifts only on Eid",
+       "advice loudly",
+       "money in secret only"
+      ]
+     },
+     "q": {
+      "bn": "পূর্ণ করুন: নবী ﷺ বলেছেন ইসলামের সেরা কাজের মধ্যে আছে অন্যকে খাওয়ানো এবং পরিচিত ও অপরিচিত সবাইকে ____ দেওয়া।",
+      "en": "Complete: The Prophet ﷺ said the best of Islam includes feeding others and giving ____ to those you know and those you do not know."
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, ঈমানের অধ্যায়",
+      "en": "Sahih al-Bukhari, Book of Faith"
+     },
+     "src": "https://islamqa.info/en/answers/128338",
+     "srcAr": "https://islamqa.info/ar/answers/128338",
+     "type": "fill",
+     "zone": "green"
+    },
+    {
+     "explain": {
+      "bn": "সালাম ভালোবাসা ছড়ায়, ক্ষতি সরানো ঈমানের সর্বনিম্ন শাখা, আর নবী ﷺ বলেছেন রোযা, গরিবকে খাওয়ানো ও অসুস্থকে দেখতে যাওয়া এক ব্যক্তির মধ্যে একত্র হলে সে জান্নাতে প্রবেশ করে।",
+      "en": "Salam spreads love, removing harm is the lowest branch of faith, and the Prophet ﷺ said the deeds of fasting, feeding a poor person and visiting the sick are not combined in a person except that he enters Paradise."
+     },
+     "pairs": {
+      "bn": [
+       [
+        "সালাম ছড়িয়ে দেওয়া",
+        "মুমিনদের মধ্যে ভালোবাসা গড়ে তোলে"
+       ],
+       [
+        "পথ থেকে ক্ষতি সরানো",
+        "ঈমানের একটি শাখা"
+       ],
+       [
+        "অসুস্থকে দেখতে যাওয়া ও গরিবকে খাওয়ানো",
+        "যেসব কাজ একত্র হলে জান্নাতের দিকে নিয়ে যায়"
+       ]
+      ],
+      "en": [
+       [
+        "Spreading salam",
+        "Builds love between believers"
+       ],
+       [
+        "Removing harm from the path",
+        "A branch of faith"
+       ],
+       [
+        "Visiting the sick and feeding the poor",
+        "Among the deeds whose combination leads to Paradise"
+       ]
+      ]
+     },
+     "q": {
+      "bn": "প্রতিটি কাজের সঙ্গে তার ফযীলত মেলান (সৎকাজের ফযীলত)।",
+      "en": "Match each deed with its virtue (Virtues of Good Deeds)."
+     },
+     "ref": {
+      "bn": "সহীহ মুসলিম, ঈমানের অধ্যায়; সহীহ মুসলিম, যাকাতের অধ্যায়",
+      "en": "Sahih Muslim, Book of Faith; Sahih Muslim, Book of Zakat"
+     },
+     "src": "https://islamqa.info/en/answers/36546",
+     "srcAr": "https://islamqa.info/ar/answers/36546",
+     "type": "match",
+     "zone": "green"
+    },
+    {
+     "answer": 0,
+     "explain": {
+      "bn": "নবী ﷺ শিখিয়েছেন আল্লাহর কাছে সবচেয়ে প্রিয় কাজ হলো যা মানুষ নিয়মিত করে, ছোট হলেও।",
+      "en": "The Prophet ﷺ taught that the most beloved deeds to Allah are those a person keeps doing consistently, even if they are small."
+     },
+     "options": {
+      "bn": [
+       "নিয়মিত করা কাজ, ছোট হলেও",
+       "শুধু সবচেয়ে বড় দান",
+       "বছরে একবার বড় আয়োজনে করা কাজ",
+       "শুধু মানুষ দেখলে করা কাজ"
+      ],
+      "en": [
+       "Those done consistently, even if small",
+       "Only the largest donations",
+       "Deeds done once a year in a big show",
+       "Deeds done only when people watch"
+      ]
+     },
+     "q": {
+      "bn": "কোন কাজগুলো আল্লাহর কাছে সবচেয়ে প্রিয়?",
+      "en": "Which deeds are most beloved to Allah?"
+     },
+     "ref": {
+      "bn": "সহীহ বুখারী, ঈমানের অধ্যায়; সহীহ মুসলিম, মুসাফিরের নামাযের অধ্যায়",
+      "en": "Sahih al-Bukhari, Book of Faith; Sahih Muslim, Book of the Prayer of Travellers"
+     },
+     "src": "https://islamqa.info/en/answers/36546",
+     "srcAr": "https://islamqa.info/ar/answers/36546",
+     "type": "mcq",
+     "zone": "green"
+    }
+   ],
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/36546"
+   },
+   "title": {
+    "bn": "সৎকাজের ফযীলত",
+    "en": "Virtues of Good Deeds"
+   },
+   "unit": 10
+  },
+  {
+   "id": "10.5",
+   "unit": 10,
+   "title": {
+    "en": "Death, Condolence and Janazah Basics",
+    "bn": "মৃত্যু, সান্ত্বনা ও জানাযার মূলনীতি"
+   },
+   "learn": {
+    "en": "When loss comes, the patient say \"Inna lillahi wa inna ilayhi raji'un\" — indeed we belong to Allah, and indeed to Him we will return. Condolence (ta'ziyah) means comforting the bereaved and encouraging patience; the finest words are those the Prophet ﷺ used: 'To Allah belongs what He has taken and what He has given; everything has an appointed time with Him, so be patient and seek reward.' The janazah (funeral) prayer has four takbirs: Al-Fatihah, blessings on the Prophet ﷺ, dua for the deceased, then salam. Visiting graves reminds us of the Hereafter; we greet their occupants and pray for them.",
+    "bn": "বিপদ এলে ধৈর্যশীলরা বলেন: ‘ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন’—আমরা তো আল্লাহরই, আর তাঁর কাছেই ফিরে যাব। সান্ত্বনা (তাযিয়া) মানে শোকাহতকে ধৈর্য ধরতে উৎসাহ দেওয়া; সবচেয়ে সুন্দর কথা নবী ﷺ-এর কথাই: ‘আল্লাহ যা নিয়েছেন তা তাঁরই, যা দিয়েছেন তাও তাঁরই; তাঁর কাছে সবকিছুর নির্দিষ্ট সময় আছে, তাই ধৈর্য ধরো ও সওয়াবের আশা রাখো।’ জানাযার নামাযে চারটি তাকবীর: সূরা ফাতিহা, নবী ﷺ-এর উপর দরূদ, মৃতের জন্য দোয়া, তারপর সালাম। কবর যিয়ারত আমাদের আখিরাতের কথা মনে করিয়ে দেয়; আমরা কবরবাসীদের সালাম দিই ও তাদের জন্য দোয়া করি।"
+   },
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/157213"
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": {
+      "en": "What do patient believers say when a calamity strikes, as taught in Surah Al-Baqarah?",
+      "bn": "বিপদ এলে ধৈর্যশীল মুমিনরা কী বলেন, যা সূরা বাকারায় শেখানো হয়েছে?"
+     },
+     "options": {
+      "en": [
+       "\"Indeed we belong to Allah, and indeed to Him we will return\"",
+       "\"Why did this happen to me?\"",
+       "\"Death is the end of everything\"",
+       "\"We will never be tested\""
+      ],
+      "bn": [
+       "‘আমরা তো আল্লাহরই, আর তাঁর কাছেই ফিরে যাব’",
+       "‘আমার সঙ্গেই কেন এমন হলো?’",
+       "‘মৃত্যুই সবকিছুর শেষ’",
+       "‘আমাদের কখনো পরীক্ষা করা হবে না’"
+      ]
+     },
+     "answer": 0,
+     "explain": {
+      "en": "Allah praises the patient who say these words at loss, and promises them blessings and mercy.",
+      "bn": "আল্লাহ সেই ধৈর্যশীলদের প্রশংসা করেছেন যারা বিপদে এ কথা বলেন, আর তাদের জন্য রহমতের প্রতিশ্রুতি দিয়েছেন।"
+     },
+     "ref": {
+      "en": "Quran 2:155-157",
+      "bn": "কুরআন ২:১৫৫-১৫৭"
+     },
+     "src": "https://islamqa.info/en/answers/157213",
+     "srcAr": "https://islamqa.info/ar/answers/157213",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "What is the purpose of offering condolence (ta'ziyah)?",
+      "bn": "সান্ত্বনা (তাযিয়া) দেওয়ার উদ্দেশ্য কী?"
+     },
+     "options": {
+      "en": [
+       "To display wealth to the family",
+       "To comfort the bereaved and encourage patience and hope of reward",
+       "To announce the inheritance shares",
+       "To gather people for a feast"
+      ],
+      "bn": [
+       "পরিবারের কাছে সম্পদ দেখানো",
+       "শোকাহতকে সান্ত্বনা দেওয়া এবং ধৈর্য ও সওয়াবের আশায় উৎসাহিত করা",
+       "সম্পত্তির ভাগ ঘোষণা করা",
+       "ভোজের জন্য লোক জড়ো করা"
+      ]
+     },
+     "answer": 1,
+     "explain": {
+      "en": "Condolence has no fixed formula; its heart is helping the grieving person stay patient and hopeful of Allah's reward.",
+      "bn": "সান্ত্বনার কোনো নির্দিষ্ট বাক্য নেই; এর মূল কথা হলো শোকাহতকে ধৈর্য ও আল্লাহর সওয়াবের আশায় স্থির রাখতে সাহায্য করা।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Funerals",
+      "bn": "সহীহ বুখারী, জানাযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/157213",
+     "srcAr": "https://islamqa.info/ar/answers/157213",
+     "zone": "green"
+    },
+    {
+     "type": "fill",
+     "q": {
+      "en": "Complete the Prophet's ﷺ words of condolence: \"To Allah belongs what He has _____, and to Him belongs what He has given.\"",
+      "bn": "নবী ﷺ-এর সান্ত্বনার বাক্য পূর্ণ করুন: ‘আল্লাহ যা _____ তা তাঁরই, আর যা দিয়েছেন তাও তাঁরই।’"
+     },
+     "options": {
+      "en": [
+       "taken",
+       "forgotten",
+       "hidden",
+       "sold"
+      ],
+      "bn": [
+       "নিয়েছেন",
+       "ভুলে গেছেন",
+       "লুকিয়েছেন",
+       "বিক্রি করেছেন"
+      ]
+     },
+     "answer": 0,
+     "explain": {
+      "en": "The Prophet ﷺ consoled his daughter with these words, adding that everything has an appointed time with Allah.",
+      "bn": "নবী ﷺ তাঁর কন্যাকে এই কথা বলে সান্ত্বনা দিয়েছিলেন এবং বলেছিলেন, আল্লাহর কাছে সবকিছুর নির্দিষ্ট সময় রয়েছে।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Funerals; Sahih Muslim, Book of Funerals",
+      "bn": "সহীহ বুখারী, জানাযা অধ্যায়; সহীহ মুসলিম, জানাযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/157213",
+     "srcAr": "https://islamqa.info/ar/answers/157213",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "How many takbirs (saying Allahu Akbar) are there in the janazah prayer?",
+      "bn": "জানাযার নামাযে কয়টি তাকবীর (আল্লাহু আকবার) আছে?"
+     },
+     "options": {
+      "en": [
+       "Two",
+       "Three",
+       "Four",
+       "Seven"
+      ],
+      "bn": [
+       "দুটি",
+       "তিনটি",
+       "চারটি",
+       "সাতটি"
+      ]
+     },
+     "answer": 2,
+     "explain": {
+      "en": "The funeral prayer is prayed standing with four takbirs and no bowing or prostration.",
+      "bn": "জানাযার নামায দাঁড়িয়ে চার তাকবীরে পড়া হয়; এতে রুকু বা সিজদা নেই।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Funerals",
+      "bn": "সহীহ বুখারী, জানাযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/12363",
+     "srcAr": "https://islamqa.info/ar/answers/12363",
+     "zone": "green"
+    },
+    {
+     "type": "order",
+     "q": {
+      "en": "Put the steps of the janazah prayer in order.",
+      "bn": "জানাযার নামাযের ধাপগুলো ক্রম অনুযায়ী সাজান।"
+     },
+     "items": {
+      "en": [
+       "First takbir, then recite Al-Fatihah",
+       "Second takbir, then send blessings on the Prophet ﷺ",
+       "Third takbir, then make dua for the deceased",
+       "Fourth takbir, then say salam"
+      ],
+      "bn": [
+       "প্রথম তাকবীর, তারপর সূরা ফাতিহা পড়া",
+       "দ্বিতীয় তাকবীর, তারপর নবী ﷺ-এর উপর দরূদ পড়া",
+       "তৃতীয় তাকবীর, তারপর মৃতের জন্য দোয়া করা",
+       "চতুর্থ তাকবীর, তারপর সালাম ফেরানো"
+      ]
+     },
+     "explain": {
+      "en": "Each takbir opens a part of the prayer: Fatihah, blessings on the Prophet ﷺ, dua for the deceased, then the closing salam.",
+      "bn": "প্রতিটি তাকবীর নামাযের একেক অংশ শুরু করে: ফাতিহা, নবী ﷺ-এর উপর দরূদ, মৃতের জন্য দোয়া, তারপর শেষের সালাম।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Funerals",
+      "bn": "সহীহ মুসলিম, জানাযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/12363",
+     "srcAr": "https://islamqa.info/ar/answers/12363",
+     "zone": "green"
+    },
+    {
+     "type": "tf",
+     "q": {
+      "en": "The janazah prayer includes bowing (ruku) and prostration (sujud) like the daily prayers.",
+      "bn": "দৈনন্দিন নামাযের মতো জানাযার নামাযেও রুকু ও সিজদা আছে।"
+     },
+     "answer": false,
+     "explain": {
+      "en": "The janazah prayer is prayed entirely standing; it consists of takbirs, recitation, dua and salam.",
+      "bn": "জানাযার নামায পুরোটাই দাঁড়িয়ে পড়া হয়; এতে তাকবীর, তিলাওয়াত, দোয়া ও সালাম থাকে।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Funerals",
+      "bn": "সহীহ বুখারী, জানাযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/12363",
+     "srcAr": "https://islamqa.info/ar/answers/12363",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "According to the hadith, why do we visit graves?",
+      "bn": "হাদিস অনুযায়ী আমরা কেন কবর যিয়ারত করি?"
+     },
+     "options": {
+      "en": [
+       "To ask the dead for help",
+       "To decorate the graves",
+       "To hold celebrations there",
+       "Because graves remind us of the Hereafter"
+      ],
+      "bn": [
+       "মৃতদের কাছে সাহায্য চাইতে",
+       "কবর সাজাতে",
+       "সেখানে উৎসব করতে",
+       "কারণ কবর আমাদের আখিরাতের কথা মনে করিয়ে দেয়"
+      ]
+     },
+     "answer": 3,
+     "explain": {
+      "en": "The Prophet ﷺ said to visit graves because they remind us of the Hereafter; we greet their occupants and pray for them.",
+      "bn": "নবী ﷺ বলেছেন কবর যিয়ারত করতে, কারণ তা আখিরাতের কথা মনে করিয়ে দেয়; আমরা কবরবাসীদের সালাম দিই ও তাদের জন্য দোয়া করি।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Funerals",
+      "bn": "সহীহ মুসলিম, জানাযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/129100",
+     "srcAr": "https://islamqa.info/ar/answers/129100",
+     "zone": "green"
+    },
+    {
+     "type": "match",
+     "q": {
+      "en": "Match each term with its meaning (Death, Condolence and Janazah Basics)?",
+      "bn": "প্রতিটি শব্দের সঙ্গে তার অর্থ মিলান (মৃত্যু, সান্ত্বনা ও জানাযার মূলনীতি)?"
+     },
+     "pairs": {
+      "en": [
+       [
+        "Ta'ziyah",
+        "Comforting the bereaved"
+       ],
+       [
+        "Janazah",
+        "The funeral prayer"
+       ],
+       [
+        "Inna lillahi wa inna ilayhi raji'un",
+        "Words said at calamity"
+       ]
+      ],
+      "bn": [
+       [
+        "তাযিয়া",
+        "শোকাহতকে সান্ত্বনা দেওয়া"
+       ],
+       [
+        "জানাযা",
+        "মৃতের জন্য নামায"
+       ],
+       [
+        "ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন",
+        "বিপদের সময় বলা কথা"
+       ]
+      ]
+     },
+     "explain": {
+      "en": "Ta'ziyah comforts the living, janazah is the prayer for the deceased, and the Quranic words express patience at loss.",
+      "bn": "তাযিয়া জীবিতদের সান্ত্বনা দেয়, জানাযা মৃতের জন্য নামায, আর কুরআনের এ বাক্য বিপদে ধৈর্য প্রকাশ করে।"
+     },
+     "ref": {
+      "en": "Quran 2:156",
+      "bn": "কুরআন ২:১৫৬"
+     },
+     "src": "https://islamqa.info/en/answers/157213",
+     "srcAr": "https://islamqa.info/ar/answers/157213",
+     "zone": "green"
+    }
+   ]
+  },
+  {
+   "id": "10.6",
+   "unit": 10,
+   "title": {
+    "en": "Months and Special Days",
+    "bn": "মাস ও বিশেষ দিনসমূহ"
+   },
+   "learn": {
+    "en": "Muharram is a sacred month; Ashura, its tenth day, is when Allah saved Musa and his people, fasting it expiates the past year's minor sins, and the Prophet ﷺ intended to add the ninth. The first ten days of Dhul-Hijjah are when good deeds are most beloved to Allah; we fast the first nine, remember Allah much, and the ninth is the Day of Arafah. In calendar order come Rajab, Sha'ban, Ramadan, then Shawwal; the Prophet ﷺ fasted much of Sha'ban, and six Shawwal fasts after Ramadan are like fasting the whole year. Famous reports giving Rajab special virtues are weak according to hadith scholars, so check a report's authenticity before acting on it.",
+    "bn": "মুহাররম একটি পবিত্র মাস; এর দশম দিন আশুরা—যেদিন আল্লাহ মূসা ও তাঁর জাতিকে রক্ষা করেছিলেন, এ দিনের রোযা বিগত বছরের ছোট গুনাহ মাফ করে, আর নবী ﷺ এর সঙ্গে নবম দিনও রোযা রাখতে চেয়েছিলেন। যিলহজের প্রথম দশ দিনে নেক আমল আল্লাহর কাছে সবচেয়ে প্রিয়; আমরা প্রথম নয় দিন রোযা রাখি, বেশি যিকির করি, আর নবম দিনটি আরাফার দিন। পঞ্জিকার ক্রমে আসে রজব, শা‘বান, রমযান, তারপর শাওয়াল; নবী ﷺ শা‘বানে অনেক রোযা রাখতেন, আর রমযানের পর শাওয়ালের ছয় রোযা সারা বছর রোযা রাখার মতো। রজবের বিশেষ ফযীলত সম্পর্কে প্রসিদ্ধ বর্ণনাগুলো হাদিস বিশারদদের মতে যঈফ, তাই কোনো বর্ণনার উপর আমল করার আগে তার সত্যতা যাচাই করুন।"
+   },
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/21775"
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": {
+      "en": "Ashura falls on which day?",
+      "bn": "আশুরা কোন দিনে পড়ে?"
+     },
+     "options": {
+      "en": [
+       "1st of Ramadan",
+       "10th of Muharram",
+       "9th of Dhul-Hijjah",
+       "15th of Sha'ban"
+      ],
+      "bn": [
+       "রমযানের ১ম দিন",
+       "মুহাররমের ১০ম দিন",
+       "যিলহজের ৯ম দিন",
+       "শা‘বানের ১৫ম দিন"
+      ]
+     },
+     "answer": 1,
+     "explain": {
+      "en": "Ashura is the tenth day of Muharram, the first month of the Islamic year.",
+      "bn": "আশুরা হলো মুহাররম মাসের দশম দিন; মুহাররম হিজরী বছরের প্রথম মাস।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Fasting",
+      "bn": "সহীহ মুসলিম, রোযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/21775",
+     "srcAr": "https://islamqa.info/ar/answers/21775",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "Why did the Prophet ﷺ fast the day of Ashura?",
+      "bn": "নবী ﷺ কেন আশুরার দিনে রোযা রাখতেন?"
+     },
+     "options": {
+      "en": [
+       "It is the day the Quran was completed",
+       "It is the Prophet's ﷺ birthday",
+       "It is the day Allah saved Musa and his people from Pharaoh",
+       "It is the first day of Hajj"
+      ],
+      "bn": [
+       "এদিন কুরআন নাযিল সম্পূর্ণ হয়েছিল",
+       "এটি নবী ﷺ-এর জন্মদিন",
+       "এদিন আল্লাহ মূসা ও তাঁর জাতিকে ফেরাউন থেকে রক্ষা করেছিলেন",
+       "এটি হজের প্রথম দিন"
+      ]
+     },
+     "answer": 2,
+     "explain": {
+      "en": "Musa fasted that day in gratitude for the rescue, and the Prophet ﷺ said: we are closer to Musa than them.",
+      "bn": "মূসা রক্ষা পাওয়ার কৃতজ্ঞতায় এদিন রোযা রাখতেন, আর নবী ﷺ বলেছেন: আমরাই মূসার বেশি নিকটবর্তী।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Fasting",
+      "bn": "সহীহ বুখারী, রোযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/21775",
+     "srcAr": "https://islamqa.info/ar/answers/21775",
+     "zone": "green"
+    },
+    {
+     "type": "fill",
+     "q": {
+      "en": "Complete: \"Fasting the day of Ashura, I hope Allah will expiate the sins of the past _____.\"",
+      "bn": "পূর্ণ করুন: ‘আশুরার রোযা সম্পর্কে আশা করি, আল্লাহ বিগত _____ গুনাহ মাফ করবেন।’"
+     },
+     "options": {
+      "en": [
+       "year",
+       "month",
+       "week",
+       "day"
+      ],
+      "bn": [
+       "বছরের",
+       "মাসের",
+       "সপ্তাহের",
+       "দিনের"
+      ]
+     },
+     "answer": 0,
+     "explain": {
+      "en": "The Prophet ﷺ taught that Ashura expiates the past year — meaning minor sins; major sins need sincere repentance.",
+      "bn": "নবী ﷺ শিখিয়েছেন আশুরা বিগত বছরের গুনাহ মাফ করে — অর্থাৎ ছোট গুনাহ; বড় গুনাহের জন্য আন্তরিক তাওবা লাগে।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Fasting",
+      "bn": "সহীহ মুসলিম, রোযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/21775",
+     "srcAr": "https://islamqa.info/ar/answers/21775",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "What did the Prophet ﷺ say about good deeds in the first ten days of Dhul-Hijjah?",
+      "bn": "যিলহজের প্রথম দশ দিনে নেক আমল সম্পর্কে নবী ﷺ কী বলেছেন?"
+     },
+     "options": {
+      "en": [
+       "They are disliked",
+       "They count only for pilgrims",
+       "They replace Ramadan",
+       "No days have deeds more beloved to Allah than these days"
+      ],
+      "bn": [
+       "এগুলো অপছন্দনীয়",
+       "শুধু হাজীদের জন্য গণ্য হয়",
+       "এগুলো রমযানের বিকল্প",
+       "এই দিনগুলোর চেয়ে আল্লাহর কাছে প্রিয় আমলের দিন আর নেই"
+      ]
+     },
+     "answer": 3,
+     "explain": {
+      "en": "These ten days are a great season of worship: fasting the first nine, takbir, Hajj and sacrifice.",
+      "bn": "এই দশ দিন ইবাদতের মহান মৌসুম: প্রথম নয় দিন রোযা, তাকবীর, হজ ও কুরবানী।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of the Two Eids",
+      "bn": "সহীহ বুখারী, দুই ঈদ অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/49042",
+     "srcAr": "https://islamqa.info/ar/answers/49042",
+     "zone": "green"
+    },
+    {
+     "type": "order",
+     "q": {
+      "en": "Put these months in calendar order.",
+      "bn": "এই মাসগুলোকে পঞ্জিকার ক্রম অনুযায়ী সাজান।"
+     },
+     "items": {
+      "en": [
+       "Rajab",
+       "Sha'ban",
+       "Ramadan",
+       "Shawwal"
+      ],
+      "bn": [
+       "রজব",
+       "শা‘বান",
+       "রমযান",
+       "শাওয়াল"
+      ]
+     },
+     "explain": {
+      "en": "The Islamic year has twelve months; Rajab is one of the four sacred months, followed by Sha'ban, then Ramadan, then Shawwal.",
+      "bn": "হিজরী বছরে বারোটি মাস; রজব চার পবিত্র মাসের একটি, তারপর শা‘বান, তারপর রমযান, তারপর শাওয়াল।"
+     },
+     "ref": {
+      "en": "Quran 9:36",
+      "bn": "কুরআন ৯:৩৬"
+     },
+     "src": "https://islamqa.info/en/answers/13729",
+     "srcAr": "https://islamqa.info/ar/answers/13729",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "What is the reward of fasting six days of Shawwal after Ramadan?",
+      "bn": "রমযানের পর শাওয়ালের ছয় দিন রোযা রাখার সওয়াব কী?"
+     },
+     "options": {
+      "en": [
+       "Like fasting one extra month",
+       "It replaces missed prayers",
+       "Like fasting the whole year",
+       "It is obligatory like Ramadan"
+      ],
+      "bn": [
+       "এক মাস অতিরিক্ত রোযার মতো",
+       "ছুটে যাওয়া নামাযের বিকল্প",
+       "সারা বছর রোযা রাখার মতো",
+       "রমযানের মতো ফরয"
+      ]
+     },
+     "answer": 2,
+     "explain": {
+      "en": "Each good deed is multiplied tenfold, so Ramadan plus six days completes the reward of a year.",
+      "bn": "প্রতিটি নেক আমল দশগুণ বাড়ে, তাই রমযান ও ছয় দিন মিলে এক বছরের সওয়াব পূর্ণ হয়।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Fasting",
+      "bn": "সহীহ মুসলিম, রোযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/571064",
+     "srcAr": "https://islamqa.info/ar/answers/571064",
+     "zone": "green"
+    },
+    {
+     "type": "tf",
+     "q": {
+      "en": "According to hadith scholars cited by IslamQA, the famous dua hadith about Rajab (\"O Allah, bless us in Rajab and Sha'ban...\") is weak, and no authentic hadith gives Rajab special virtues.",
+      "bn": "IslamQA-তে উল্লেখিত হাদিস বিশারদদের মতে, রজব সম্পর্কে প্রসিদ্ধ দোয়ার হাদিসটি (‘হে আল্লাহ, রজব ও শা‘বানে বরকত দিন...’) যঈফ, এবং রজবের বিশেষ ফযীলত সম্পর্কে কোনো সহীহ হাদিস নেই।"
+     },
+     "answer": true,
+     "explain": {
+      "en": "Its chain contains weak narrators, so scholars such as an-Nawawi and Ibn Rajab classed it weak. Asking Allah to let us reach Ramadan is still a fine dua in itself.",
+      "bn": "এর সনদে যঈফ বর্ণনাকারী আছেন, তাই নববী ও ইবনে রজবের মতো আলেমরা একে যঈফ বলেছেন। তবে আল্লাহর কাছে রমযান পর্যন্ত পৌঁছানোর দোয়া করা নিজেই উত্তম।"
+     },
+     "ref": {
+      "en": "Quran 49:6 (verify reports); grading by an-Nawawi and Ibn Rajab",
+      "bn": "কুরআন ৪৯:৬ (সংবাদ যাচাই); নববী ও ইবনে রজবের যাচাই"
+     },
+     "src": "https://islamqa.info/en/answers/202017",
+     "srcAr": "https://islamqa.info/ar/answers/202017",
+     "zone": "green"
+    },
+    {
+     "type": "match",
+     "q": {
+      "en": "Match each day with its time.",
+      "bn": "প্রতিটি দিনের সঙ্গে তার সময় মিলান।"
+     },
+     "pairs": {
+      "en": [
+       [
+        "Ashura",
+        "10th of Muharram"
+       ],
+       [
+        "Day of Arafah",
+        "9th of Dhul-Hijjah"
+       ],
+       [
+        "Six fasts",
+        "Days of Shawwal"
+       ]
+      ],
+      "bn": [
+       [
+        "আশুরা",
+        "মুহাররমের ১০ম দিন"
+       ],
+       [
+        "আরাফার দিন",
+        "যিলহজের ৯ম দিন"
+       ],
+       [
+        "ছয় রোযা",
+        "শাওয়াল মাসের দিনগুলো"
+       ]
+      ]
+     },
+     "explain": {
+      "en": "Ashura is in Muharram, Arafah crowns the ten days of Dhul-Hijjah, and the six fasts follow Ramadan in Shawwal.",
+      "bn": "আশুরা মুহাররমে, আরাফা যিলহজের দশ দিনের শীর্ষে, আর ছয় রোযা রমযানের পর শাওয়ালে।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Fasting",
+      "bn": "সহীহ মুসলিম, রোযা অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/49042",
+     "srcAr": "https://islamqa.info/ar/answers/49042",
+     "zone": "green"
+    }
+   ]
+  },
+  {
+   "id": "10.7",
+   "unit": 10,
+   "title": {
+    "en": "The Prophet's ﷺ Family and Companions",
+    "bn": "নবী ﷺ-এর পরিবার ও সাহাবীগণ"
+   },
+   "learn": {
+    "en": "Khadijah, the Prophet's ﷺ first wife, was the first to believe in him and comforted him when revelation began. Aisha, daughter of Abu Bakr, was a Mother of the Believers who narrated much knowledge. Fatimah, the Prophet's ﷺ daughter and wife of Ali, was called the leader of the women of Paradise; her sons Hasan and Husayn are the masters of the youth of Paradise. After the Prophet ﷺ, the four rightly-guided caliphs led in order: Abu Bakr, Umar, Uthman, then Ali — may Allah be pleased with them all.",
+    "bn": "খাদীজা, নবী ﷺ-এর প্রথম স্ত্রী, সর্বপ্রথম তাঁর উপর ঈমান আনেন এবং ওহী শুরুর সময় তাঁকে সান্ত্বনা দেন। আয়িশা, আবু বকরের কন্যা, ছিলেন মুমিনদের মা, যিনি অনেক জ্ঞান বর্ণনা করেছেন। ফাতিমা, নবী ﷺ-এর কন্যা ও আলীর স্ত্রী, জান্নাতের নারীদের সর্দার; তাঁর দুই ছেলে হাসান ও হুসাইন জান্নাতের যুবকদের সর্দার। নবী ﷺ-এর পর চার খলীফায়ে রাশেদীন ক্রম অনুযায়ী নেতৃত্ব দেন: আবু বকর, উমর, উসমান, তারপর আলী — আল্লাহ তাঁদের সবার উপর সন্তুষ্ট হোন।"
+   },
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/447545"
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": {
+      "en": "Who was the first person to believe in the Prophet ﷺ?",
+      "bn": "সর্বপ্রথম কে নবী ﷺ-এর উপর ঈমান এনেছিলেন?"
+     },
+     "options": {
+      "en": [
+       "Aisha",
+       "Khadijah",
+       "Fatimah",
+       "Hafsah"
+      ],
+      "bn": [
+       "আয়িশা",
+       "খাদীজা",
+       "ফাতিমা",
+       "হাফসা"
+      ]
+     },
+     "answer": 1,
+     "explain": {
+      "en": "Khadijah believed at once when revelation came and strengthened the Prophet ﷺ with her words and wealth.",
+      "bn": "ওহী আসার সঙ্গে সঙ্গে খাদীজা ঈমান আনেন এবং কথা ও সম্পদ দিয়ে নবী ﷺ-কে শক্তি জোগান।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Revelation",
+      "bn": "সহীহ বুখারী, ওহীর সূচনা অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/447545",
+     "srcAr": "https://islamqa.info/ar/answers/447545",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "Fatimah, the Prophet's ﷺ daughter, was married to whom?",
+      "bn": "নবী ﷺ-এর কন্যা ফাতিমার বিয়ে কার সঙ্গে হয়েছিল?"
+     },
+     "options": {
+      "en": [
+       "Umar ibn al-Khattab",
+       "Uthman ibn Affan",
+       "Ali ibn Abi Talib",
+       "Zayd ibn Harithah"
+      ],
+      "bn": [
+       "উমর ইবনুল খাত্তাব",
+       "উসমান ইবনে আফফান",
+       "আলী ইবনে আবী তালিব",
+       "যায়েদ ইবনে হারিসা"
+      ]
+     },
+     "answer": 2,
+     "explain": {
+      "en": "Fatimah married Ali, the Prophet's ﷺ cousin, and their sons were Hasan and Husayn.",
+      "bn": "ফাতিমার বিয়ে হয় নবী ﷺ-এর চাচাতো ভাই আলীর সঙ্গে, আর তাঁদের ছেলে হাসান ও হুসাইন।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of the Virtues of the Companions",
+      "bn": "সহীহ বুখারী, সাহাবীদের ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/223106",
+     "srcAr": "https://islamqa.info/ar/answers/223106",
+     "zone": "green"
+    },
+    {
+     "type": "fill",
+     "q": {
+      "en": "Complete: Hasan and Husayn are the Prophet's ﷺ _____.",
+      "bn": "পূর্ণ করুন: হাসান ও হুসাইন নবী ﷺ-এর _____।"
+     },
+     "options": {
+      "en": [
+       "grandsons",
+       "brothers",
+       "uncles",
+       "servants"
+      ],
+      "bn": [
+       "নাতি",
+       "ভাই",
+       "চাচা",
+       "খাদেম"
+      ]
+     },
+     "answer": 0,
+     "explain": {
+      "en": "They are the sons of Fatimah and Ali, and the Prophet ﷺ loved them dearly.",
+      "bn": "তাঁরা ফাতিমা ও আলীর ছেলে, আর নবী ﷺ তাঁদের গভীরভাবে ভালোবাসতেন।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of the Virtues of the Companions",
+      "bn": "সহীহ বুখারী, সাহাবীদের ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/223106",
+     "srcAr": "https://islamqa.info/ar/answers/223106",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "The Prophet ﷺ called Hasan and Husayn what?",
+      "bn": "নবী ﷺ হাসান ও হুসাইনকে কী বলেছেন?"
+     },
+     "options": {
+      "en": [
+       "The two witnesses",
+       "The masters of the youth of Paradise",
+       "The two scribes",
+       "The leaders of Quraysh"
+      ],
+      "bn": [
+       "দুই সাক্ষী",
+       "জান্নাতের যুবকদের সর্দার",
+       "দুই লেখক",
+       "কুরাইশের নেতা"
+      ]
+     },
+     "answer": 1,
+     "explain": {
+      "en": "An angel brought glad tidings that Fatimah is the leader of the women of Paradise and Hasan and Husayn are the masters of its youth.",
+      "bn": "এক ফেরেশতা সুসংবাদ এনেছিলেন যে ফাতিমা জান্নাতের নারীদের সর্দার আর হাসান ও হুসাইন জান্নাতের যুবকদের সর্দার।"
+     },
+     "ref": {
+      "en": "Jami at-Tirmidhi, Book of Virtues",
+      "bn": "জামে তিরমিযী, ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/223106",
+     "srcAr": "https://islamqa.info/ar/answers/223106",
+     "zone": "green"
+    },
+    {
+     "type": "order",
+     "q": {
+      "en": "Put the four rightly-guided caliphs in the order they led.",
+      "bn": "চার খলীফায়ে রাশেদীনকে তাঁদের নেতৃত্বের ক্রম অনুযায়ী সাজান।"
+     },
+     "items": {
+      "en": [
+       "Abu Bakr",
+       "Umar",
+       "Uthman",
+       "Ali"
+      ],
+      "bn": [
+       "আবু বকর",
+       "উমর",
+       "উসমান",
+       "আলী"
+      ]
+     },
+     "explain": {
+      "en": "After the Prophet ﷺ died, Abu Bakr led first, then Umar, then Uthman, then Ali — may Allah be pleased with them all.",
+      "bn": "নবী ﷺ-এর মৃত্যুর পর প্রথমে আবু বকর, তারপর উমর, তারপর উসমান, তারপর আলী নেতৃত্ব দেন — আল্লাহ তাঁদের সবার উপর সন্তুষ্ট হোন।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of the Virtues of the Companions",
+      "bn": "সহীহ বুখারী, সাহাবীদের ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/223106",
+     "srcAr": "https://islamqa.info/ar/answers/223106",
+     "zone": "green"
+    },
+    {
+     "type": "tf",
+     "q": {
+      "en": "Aisha was the daughter of Abu Bakr.",
+      "bn": "আয়িশা ছিলেন আবু বকরের কন্যা।"
+     },
+     "answer": true,
+     "explain": {
+      "en": "Aisha bint Abi Bakr was a Mother of the Believers and one of the greatest narrators of hadith.",
+      "bn": "আয়িশা বিনতে আবী বকর ছিলেন মুমিনদের মা এবং হাদিসের অন্যতম বড় বর্ণনাকারী।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of the Virtues of the Companions",
+      "bn": "সহীহ বুখারী, সাহাবীদের ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/447545",
+     "srcAr": "https://islamqa.info/ar/answers/447545",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "How did the Prophet ﷺ describe Fatimah?",
+      "bn": "নবী ﷺ ফাতিমাকে কীভাবে বর্ণনা করেছেন?"
+     },
+     "options": {
+      "en": [
+       "Keeper of the treasury",
+       "First to migrate to Madinah",
+       "Writer of the revelation",
+       "Leader of the women of Paradise"
+      ],
+      "bn": [
+       "কোষাগারের রক্ষক",
+       "মদীনায় প্রথম হিজরতকারী",
+       "ওহীর লেখক",
+       "জান্নাতের নারীদের সর্দার"
+      ]
+     },
+     "answer": 3,
+     "explain": {
+      "en": "The Prophet ﷺ told Fatimah: 'Would you not be pleased to be the leader of the women of Paradise?'",
+      "bn": "নবী ﷺ ফাতিমাকে বলেছিলেন: ‘তুমি কি জান্নাতের নারীদের সর্দার হতে সন্তুষ্ট নও?’"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of the Virtues of the Companions",
+      "bn": "সহীহ বুখারী, সাহাবীদের ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/223106",
+     "srcAr": "https://islamqa.info/ar/answers/223106",
+     "zone": "green"
+    },
+    {
+     "type": "match",
+     "q": {
+      "en": "Match each person with the right description.",
+      "bn": "প্রতিটি ব্যক্তির সঙ্গে সঠিক বর্ণনা মিলান।"
+     },
+     "pairs": {
+      "en": [
+       [
+        "Khadijah",
+        "First wife and first believer"
+       ],
+       [
+        "Abu Bakr",
+        "First caliph"
+       ],
+       [
+        "Uthman",
+        "Third caliph"
+       ]
+      ],
+      "bn": [
+       [
+        "খাদীজা",
+        "প্রথম স্ত্রী ও প্রথম ঈমানদার"
+       ],
+       [
+        "আবু বকর",
+        "প্রথম খলীফা"
+       ],
+       [
+        "উসমান",
+        "তৃতীয় খলীফা"
+       ]
+      ]
+     },
+     "explain": {
+      "en": "Khadijah believed first of all; Abu Bakr succeeded the Prophet ﷺ first, and Uthman was the third caliph.",
+      "bn": "খাদীজা সবার আগে ঈমান আনেন; আবু বকর প্রথম খলীফা হন, আর উসমান ছিলেন তৃতীয় খলীফা।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Revelation; Book of the Virtues of the Companions",
+      "bn": "সহীহ বুখারী, ওহীর সূচনা অধ্যায়; সাহাবীদের ফযীলত অধ্যায়"
+     },
+     "src": "https://islamqa.info/ar/answers/447545",
+     "srcAr": "https://islamqa.info/ar/answers/447545",
+     "zone": "green"
+    }
+   ]
+  },
+  {
+   "id": "10.8",
+   "unit": 10,
+   "title": {
+    "en": "Etiquette of the Quran and the Mosque",
+    "bn": "কুরআন ও মসজিদের আদব"
+   },
+   "learn": {
+    "en": "The mushaf (printed Quran) is handled with respect. The majority of scholars hold it should be touched only in a state of wudu, while reciting from memory without wudu is allowed. When the Quran is recited we practise insat—listening quietly: 'When the Quran is recited, listen to it and be silent, that you may receive mercy.' Entering the mosque, we step in with the right foot saying 'O Allah, open to me the gates of Your mercy', pray two rak'ahs (Tahiyyat al-Masjid) before sitting, keep voices low, and help keep the mosque clean.",
+    "bn": "মুসহাফ (ছাপা কুরআন) সম্মানের সঙ্গে ধরা হয়। অধিকাংশ আলেমের মতে অযু অবস্থায়ই তা স্পর্শ করা উচিত, তবে অযু ছাড়া মুখস্থ তিলাওয়াত করা যায়। কুরআন তিলাওয়াত হলে আমরা ইনসাত করি—চুপ করে শুনি: ‘যখন কুরআন পড়া হয়, তখন তা শোনো ও চুপ থাকো, যাতে তোমরা রহমত পাও।’ মসজিদে ঢোকার সময় ডান পা আগে দিয়ে বলি ‘হে আল্লাহ, আমার জন্য তোমার রহমতের দরজা খুলে দাও’, বসার আগে দুই রাকআত (তাহিয়্যাতুল মসজিদ) পড়ি, আওয়াজ নিচু রাখি এবং মসজিদ পরিষ্কার রাখতে সাহায্য করি।"
+   },
+   "source": {
+    "label": "IslamQA.info (Arabic)",
+    "url": "https://islamqa.info/ar/answers/9232"
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": {
+      "en": "Which verse says: \"When the Quran is recited, listen to it and be silent, that you may receive mercy\"?",
+      "bn": "কোন আয়াতে বলা হয়েছে: ‘যখন কুরআন পড়া হয়, তখন তা শোনো ও চুপ থাকো, যাতে তোমরা রহমত পাও’?"
+     },
+     "options": {
+      "en": [
+       "Surah Al-A'raf 7:204",
+       "Surah Al-Baqarah 2:2",
+       "Surah Al-Ikhlas 112:1",
+       "Surah Al-Fatihah 1:5"
+      ],
+      "bn": [
+       "সূরা আরাফ ৭:২০৪",
+       "সূরা বাকারা ২:২",
+       "সূরা ইখলাস ১১২:১",
+       "সূরা ফাতিহা ১:৫"
+      ]
+     },
+     "answer": 0,
+     "explain": {
+      "en": "Allah commands listening and silence at recitation, especially behind the imam in prayer, hoping for His mercy.",
+      "bn": "আল্লাহ তিলাওয়াতের সময় শোনা ও চুপ থাকার নির্দেশ দিয়েছেন, বিশেষ করে নামাযে ইমামের পেছনে, তাঁর রহমতের আশায়।"
+     },
+     "ref": {
+      "en": "Quran 7:204",
+      "bn": "কুরআন ৭:২০৪"
+     },
+     "src": "https://islamqa.info/ar/answers/574857",
+     "srcAr": "https://islamqa.info/ar/answers/574857",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "According to the majority of scholars, including the four imams, touching the mushaf requires what?",
+      "bn": "চার ইমামসহ অধিকাংশ আলেমের মতে, মুসহাফ স্পর্শ করতে কী লাগে?"
+     },
+     "options": {
+      "en": [
+       "Nothing at all",
+       "Being in a state of wudu (purity)",
+       "Wearing gloves only",
+       "Being in a mosque"
+      ],
+      "bn": [
+       "কিছুই লাগে না",
+       "অযু (পবিত্রতা) অবস্থায় থাকা",
+       "শুধু দস্তানা পরা",
+       "মসজিদে থাকা"
+      ]
+     },
+     "answer": 1,
+     "explain": {
+      "en": "The majority cite the Prophet's ﷺ letter: 'No one should touch the Quran except one who is pure.' For related cases—verses inscribed on non-mushaf items or shown on screens—Hanafi jurists record two opinions about touching the inscribed area or device; respect for the mushaf itself is agreed.",
+      "bn": "অধিকাংশ আলেম নবী ﷺ-এর চিঠির কথা বলেন: ‘পবিত্র ব্যক্তি ছাড়া কেউ কুরআন স্পর্শ করবে না।’ সম্পর্কিত ক্ষেত্রে—মুসহাফ ছাড়া অন্য জিনিসে লেখা আয়াত বা পর্দায় দেখা আয়াতের ক্ষেত্রে—হানাফী ফকীহদের দুটি মত রয়েছে লেখার জায়গা বা যন্ত্র স্পর্শ করা নিয়ে; তবে মুসহাফের সম্মানে সবাই একমত।"
+     },
+     "ref": {
+      "en": "Quran 56:79; Muwatta Malik, Book of the Quran",
+      "bn": "কুরআন ৫৬:৭৯; মুয়াত্তা মালিক, কুরআন অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/10672",
+     "srcAr": "https://islamqa.info/ar/answers/10672",
+     "zone": "amber",
+     "src2": "https://islamqa.org/hanafi/daruliftaa/8585/touching-an-iphone-or-pc-which-has-quran-stored-on-its-memory-without-wudu/"
+    },
+    {
+     "type": "fill",
+     "q": {
+      "en": "Complete the dua on entering the mosque: \"Allahumma iftah li abwab _____.\" (O Allah, open to me the gates of...)",
+      "bn": "মসজিদে ঢোকার দোয়া পূর্ণ করুন: ‘আল্লাহুম্মাফতাহ লী আবওয়াবা _____।’ (হে আল্লাহ, আমার জন্য খুলে দাও...)"
+     },
+     "options": {
+      "en": [
+       "rizqik (Your provision)",
+       "jannatik (Your Paradise)",
+       "rahmatik (Your mercy)",
+       "ilmik (Your knowledge)"
+      ],
+      "bn": [
+       "রিযকিক (তোমার রিযিকের দরজা)",
+       "জান্নাতিক (তোমার জান্নাতের দরজা)",
+       "রহমাতিক (তোমার রহমতের দরজা)",
+       "ইলমিক (তোমার জ্ঞানের দরজা)"
+      ]
+     },
+     "answer": 2,
+     "explain": {
+      "en": "On entering we ask Allah to open the gates of His mercy; on leaving we ask Him of His bounty.",
+      "bn": "ঢোকার সময় আমরা আল্লাহর রহমতের দরজা খুলতে বলি; বের হওয়ার সময় তাঁর অনুগ্রহ চাই।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Prayer",
+      "bn": "সহীহ মুসলিম, নামায অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/9232",
+     "srcAr": "https://islamqa.info/ar/answers/9232",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "With which foot do we enter the mosque first?",
+      "bn": "মসজিদে কোন পা আগে দিয়ে ঢুকি?"
+     },
+     "options": {
+      "en": [
+       "Left foot",
+       "Either foot, it makes no difference",
+       "Both feet together",
+       "Right foot"
+      ],
+      "bn": [
+       "বাম পা",
+       "যেকোনো পা, কোনো পার্থক্য নেই",
+       "দুই পা একসঙ্গে",
+       "ডান পা"
+      ]
+     },
+     "answer": 3,
+     "explain": {
+      "en": "Entering with the right foot and leaving with the left is the Sunnah etiquette for the mosque.",
+      "bn": "ডান পা দিয়ে ঢোকা ও বাম পা দিয়ে বের হওয়া মসজিদের সুন্নাহ আদব।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Prayer",
+      "bn": "সহীহ বুখারী, নামায অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/9232",
+     "srcAr": "https://islamqa.info/ar/answers/9232",
+     "zone": "green"
+    },
+    {
+     "type": "mcq",
+     "q": {
+      "en": "How many rak'ahs is Tahiyyat al-Masjid, prayed before sitting in the mosque?",
+      "bn": "মসজিদে বসার আগে পড়া তাহিয়্যাতুল মসজিদ কত রাকআত?"
+     },
+     "options": {
+      "en": [
+       "One",
+       "Four",
+       "Two",
+       "Seven"
+      ],
+      "bn": [
+       "এক",
+       "চার",
+       "দুই",
+       "সাত"
+      ]
+     },
+     "answer": 2,
+     "explain": {
+      "en": "The Prophet ﷺ said: when one of you enters the mosque, let him pray two rak'ahs before he sits.",
+      "bn": "নবী ﷺ বলেছেন: তোমাদের কেউ মসজিদে ঢুকলে বসার আগে দুই রাকআত নামায পড়ুক।"
+     },
+     "ref": {
+      "en": "Sahih al-Bukhari, Book of Prayer; Sahih Muslim, Book of Prayer",
+      "bn": "সহীহ বুখারী, নামায অধ্যায়; সহীহ মুসলিম, নামায অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/9232",
+     "srcAr": "https://islamqa.info/ar/answers/9232",
+     "zone": "green"
+    },
+    {
+     "type": "tf",
+     "q": {
+      "en": "It is fine to raise your voice loudly in the mosque even if it disturbs people who are praying.",
+      "bn": "নামাযরতদের বিরক্তি হলেও মসজিদে জোরে আওয়াজ করা ঠিক আছে।"
+     },
+     "answer": false,
+     "explain": {
+      "en": "Mosques are for quiet worship; the Prophet ﷺ told reciters not to raise their voices over one another, and keeping the mosque clean is part of its etiquette.",
+      "bn": "মসজিদ নীরব ইবাদতের জায়গা; নবী ﷺ তিলাওয়াতকারীদের একে অপরের উপর আওয়াজ উঁচু করতে নিষেধ করেছেন, আর মসজিদ পরিষ্কার রাখা এর আদবের অংশ।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Mosques",
+      "bn": "সহীহ মুসলিম, মসজিদ অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/9232",
+     "srcAr": "https://islamqa.info/ar/answers/9232",
+     "zone": "green"
+    },
+    {
+     "type": "order",
+     "q": {
+      "en": "Put the steps of entering the mosque in order.",
+      "bn": "মসজিদে ঢোকার ধাপগুলো ক্রম অনুযায়ী সাজান।"
+     },
+     "items": {
+      "en": [
+       "Step in with the right foot",
+       "Say the dua for entering",
+       "Pray two rak'ahs (Tahiyyat al-Masjid)",
+       "Sit down quietly"
+      ],
+      "bn": [
+       "ডান পা দিয়ে ঢোকা",
+       "ঢোকার দোয়া বলা",
+       "দুই রাকআত তাহিয়্যাতুল মসজিদ পড়া",
+       "শান্তভাবে বসা"
+      ]
+     },
+     "explain": {
+      "en": "We enter with the right foot and the dua, greet the mosque with two rak'ahs, then sit in quiet remembrance.",
+      "bn": "আমরা ডান পা ও দোয়া দিয়ে ঢুকি, দুই রাকআত দিয়ে মসজিদকে সালাম জানাই, তারপর শান্ত যিকিরে বসি।"
+     },
+     "ref": {
+      "en": "Sahih Muslim, Book of Prayer",
+      "bn": "সহীহ মুসলিম, নামায অধ্যায়"
+     },
+     "src": "https://islamqa.info/en/answers/9232",
+     "srcAr": "https://islamqa.info/ar/answers/9232",
+     "zone": "green"
+    },
+    {
+     "type": "match",
+     "q": {
+      "en": "Match each term with its meaning (Etiquette of the Quran and the Mosque)?",
+      "bn": "প্রতিটি শব্দের সঙ্গে তার অর্থ মিলান (কুরআন ও মসজিদের আদব)?"
+     },
+     "pairs": {
+      "en": [
+       [
+        "Mushaf",
+        "The printed copy of the Quran"
+       ],
+       [
+        "Tahiyyat al-Masjid",
+        "Two rak'ahs on entering the mosque"
+       ],
+       [
+        "Insat",
+        "Listening silently to recitation"
+       ]
+      ],
+      "bn": [
+       [
+        "মুসহাফ",
+        "কুরআনের ছাপা কপি"
+       ],
+       [
+        "তাহিয়্যাতুল মসজিদ",
+        "মসজিদে ঢুকে দুই রাকআত"
+       ],
+       [
+        "ইনসাত",
+        "চুপ করে তিলাওয়াত শোনা"
+       ]
+      ]
+     },
+     "explain": {
+      "en": "The mushaf is honoured with purity, the mosque is greeted with two rak'ahs, and recitation is met with silent listening.",
+      "bn": "মুসহাফকে পবিত্রতা দিয়ে সম্মান করা হয়, মসজিদকে দুই রাকআত দিয়ে সালাম জানানো হয়, আর তিলাওয়াত শোনা হয় নীরবে।"
+     },
+     "ref": {
+      "en": "Quran 7:204",
+      "bn": "কুরআন ৭:২০৪"
+     },
+     "src": "https://islamqa.info/en/answers/10672",
+     "srcAr": "https://islamqa.info/ar/answers/10672",
      "zone": "green"
     }
    ]

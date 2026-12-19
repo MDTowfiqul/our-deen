@@ -4,9 +4,9 @@ A free bilingual (English / বাংলা) Duolingo-style game to learn Islam 
 
 **Play:** https://mdtowfiqul.github.io/our-deen/
 
-- 9 units, 51 lessons, 428 questions (multiple choice, true/false, fill-in-the-blank, matching, ordering)
+- 10 units, 59 lessons, 492 questions (multiple choice, true/false, fill-in-the-blank, matching, ordering)
 - Every answer shows its explanation and a Quran/hadith reference, with a source link for deeper reading
-- Lessons organised from the categories of [IslamQA.info](https://islamqa.info/en) (English & [Bengali](https://islamqa.info/bn)) and [IslamQA.org](https://islamqa.org/)
+- Lessons organised from the categories of [IslamQA.info](https://islamqa.info/en) (English, [Bengali](https://islamqa.info/bn) & [Arabic](https://islamqa.info/ar)) and [IslamQA.org](https://islamqa.org/); Unit 10 is sourced from the Arabic edition with Arabic source links
 - Where the schools of thought differ, the question names the school/source it follows and links the other view ("Scholars differ" badge)
 - Hearts, XP, stars, daily streak, Daily Challenge, and a 20-question Final Quiz with an Our Deen Champion certificate
 - Progress is saved in your browser (localStorage); no account needed
