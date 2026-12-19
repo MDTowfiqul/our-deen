@@ -1,0 +1,401 @@
+"use strict";
+/* Our Deen — bilingual Islamic learning game. Progress saved in localStorage. */
+const LS_KEY = "ourdeen-v2";
+let BANK = null;
+let S = loadState();
+let view = "path";           // path | daily | progress | about
+let session = null;          // active lesson/daily/final session
+let confirmReset = false;
+
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    return Object.assign({xp:0, stars:{}, done:{}, streak:0, best:0, lastDay:null, dailyDay:null,
+      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:""}, s);
+  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:""}; }
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+function L(){ return S.lang; }
+function t(en,bn){ return L()==="bn" ? bn : en; }
+function bnDigits(s){ return String(s).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[+d]); }
+function num(n){ return L()==="bn" ? bnDigits(n) : String(n); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dayDiff(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+function touchStreak(){
+  const td = today();
+  if(S.lastDay === td) return;
+  if(S.lastDay && dayDiff(S.lastDay, td) === 1) S.streak += 1; else S.streak = 1;
+  S.lastDay = td; S.best = Math.max(S.best, S.streak);
+  if(!S.days.includes(td)) S.days.push(td);
+  save();
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---------- sound (WebAudio chimes only, no music) ---------- */
+let AC=null;
+function tone(freq, t0, dur, vol){
+  if(!S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type="sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001, AC.currentTime+t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.16, AC.currentTime+t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+t0+dur);
+    o.connect(g); g.connect(AC.destination); o.start(AC.currentTime+t0); o.stop(AC.currentTime+t0+dur+0.05);
+  }catch(e){}
+}
+const sfx = {
+  good(){ tone(659,0,.18); tone(880,.09,.22); },
+  bad(){ tone(196,0,.25,.12); },
+  win(){ tone(523,0,.2); tone(659,.12,.2); tone(784,.24,.3); }
+};
+
+/* ---------- icons ---------- */
+const LANTERN = `<svg class="noor" width="72" height="92" viewBox="0 0 64 84" aria-hidden="true"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><path d="M32 28c3 4 3 8 0 12-3-4-3-8 0-12z" fill="#fff3c4"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/><path d="M18 78h28" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/></svg>`;
+const ICON = {
+  path:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20c6 0 4-6 8-6s2-6 8-6"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="8" r="1.6" fill="currentColor"/></svg>`,
+  daily:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+  prog:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>`,
+  about:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>`,
+  flame:`<svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd968"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-3 2 1 4 3.5 4 7a6 6 0 0 1-12 0c0-5 5-7 6-13z"/></svg>`,
+  star:`<svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd968"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>`,
+  check:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`,
+  cross:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>`,
+  lock:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
+  book:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>`
+};
+
+/* ---------- data helpers ---------- */
+function lessons(){ return BANK.lessons; }
+function lessonById(id){ return lessons().find(l=>l.id===id); }
+function isUnlocked(idx){ return idx===0 || !!S.done[lessons()[idx-1].id]; }
+function doneCount(){ return lessons().filter(l=>S.done[l.id]).length; }
+function starTotal(){ return Object.values(S.stars).reduce((a,b)=>a+b,0); }
+
+/* ---------- rendering ---------- */
+const app = document.getElementById("app");
+function headerHTML(){
+  return `<header class="top"><div class="toprow">
+    <div class="logo"><svg width="30" height="38" viewBox="0 0 64 84"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/></svg>
+    <div>Our Deen<small>${t("LEARN ISLAM STEP BY STEP","ধাপে ধাপে ইসলাম শিখুন")}</small></div></div>
+    <div class="topstats">
+      <span class="pill">${ICON.flame} ${num(S.streak)}</span>
+      <span class="pill">${ICON.star} ${num(S.xp)} XP</span>
+      <button class="iconbtn" onclick="toggleLang()">${L()==="bn"?"EN":"বাংলা"}</button>
+      <button class="iconbtn" onclick="toggleSound()" aria-label="sound">${S.sound?"♪":"—"}</button>
+    </div></div></header>`;
+}
+function navHTML(){
+  const items=[["path",ICON.path,t("Path","পথ")],["daily",ICON.daily,t("Daily","দৈনিক")],["progress",ICON.prog,t("Progress","অগ্রগতি")],["about",ICON.about,t("Sources","তথ্যসূত্র")]];
+  return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${ic}${lb}</button>`).join("")}</div></nav>`;
+}
+function render(){
+  if(session){ renderSession(); return; }
+  let h = headerHTML();
+  if(view==="path") h += pathHTML();
+  else if(view==="daily") h += dailyHTML();
+  else if(view==="progress") h += progressHTML();
+  else h += aboutHTML();
+  h += navHTML();
+  app.innerHTML = h;
+  window.scrollTo(0,0);
+}
+function pathHTML(){
+  const dc = doneCount(), total = lessons().length;
+  let h = `<div class="hero">${LANTERN}<div>
+    <h1>${t("Assalamu alaikum! Noor is ready to guide you.","আসসালামু আলাইকুম! নূর আপনাকে পথ দেখাতে প্রস্তুত।")}</h1>
+    <p>${t(`Walk the path through ${num(total)} lessons in ${num(9)} units. Every answer comes with its reference from the Quran or hadith.`,"৯টি ইউনিটে ৫১টি পাঠের পথ ধরে এগিয়ে যান। প্রতিটি উত্তরের সঙ্গে থাকবে কুরআন বা হাদিসের তথ্যসূত্র।")}</p>
+    <p style="margin-top:6px"><b>${num(dc)}/${num(total)}</b> ${t("lessons complete","পাঠ সম্পন্ন")}</p></div></div>
+    <p class="note">${t("A beginner learning game. For deeper study, learn from qualified teachers and books.","এটি নতুনদের শেখার খেলা। গভীর পড়াশোনার জন্য যোগ্য শিক্ষক ও বই থেকে শিখুন।")}</p>`;
+  BANK.units.forEach(u=>{
+    const ul = lessons().filter(l=>l.unit===u.id);
+    const ud = ul.filter(l=>S.done[l.id]).length;
+    h += `<div class="unit"><div class="unithead"><span class="num">${t("Unit","ইউনিট")} ${num(u.id)}</span><h2>${esc(u.title[L()])}</h2><span class="cnt">${num(ud)}/${num(ul.length)}</span></div><div class="path">`;
+    ul.forEach(l=>{
+      const idx = lessons().indexOf(l);
+      const done = !!S.done[l.id], un = isUnlocked(idx);
+      const st = S.stars[l.id]||0;
+      h += `<div class="node ${done?"done":un?"":"locked"}">
+        <button ${un?`onclick="startLesson('${l.id}')"`:"disabled"}>${done?ICON.check:un?num(l.id.split(".")[1]):ICON.lock}</button>
+        <div class="stars">${done?"★".repeat(st)+"☆".repeat(3-st):""}</div>
+        <div class="lbl">${esc(l.title[L()])}</div></div>`;
+    });
+    h += `</div></div>`;
+  });
+  const finOpen = dc===total;
+  h += `<div class="unit"><div class="path"><div class="node finalnode ${finOpen?"":"locked"}" style="transform:none">
+    <button ${finOpen?`onclick="startFinal()"`:"disabled"}>${finOpen?ICON.star:ICON.lock}</button>
+    <div class="stars">${S.champion?"★★★":""}</div>
+    <div class="lbl">${t("Noor Final Quiz","নূর ফাইনাল কুইজ")}<br><span class="small">${finOpen?t("20 questions · score 16+ to become Our Deen Champion","২০টি প্রশ্ন · ১৬+ পেলেই Our Deen Champion"):t(`Finish all ${num(total)} lessons to unlock (${num(dc)}/${num(total)})`,`খুলতে সব ${num(total)}টি পাঠ শেষ করুন (${num(dc)}/${num(total)})`)}</span></div></div></div></div>`;
+  return h;
+}
+function dailyHTML(){
+  const doneToday = S.dailyDay===today();
+  return `<div class="card center"><h2>${t("Daily Challenge","দৈনিক চ্যালেঞ্জ")}</h2>
+  <p>${t("Five questions from lessons you have completed. Finish today to earn +30 XP and keep your streak alive.","সম্পন্ন পাঠগুলো থেকে পাঁচটি প্রশ্ন। আজ শেষ করলে +৩০ XP পাবেন এবং ধারাবাহিকতা বজায় থাকবে।")}</p>
+  <p><b>${t("Current streak","বর্তমান ধারাবাহিকতা")}: ${num(S.streak)} ${t("day(s)","দিন")}</b></p>
+  ${doneToday?`<p class="refline">${t("Today's bonus is collected. You can practise again for fun.","আজকের বোনাস নেওয়া হয়েছে। চাইলে অনুশীলন আবার করতে পারেন।")}</p>`:""}
+  <button class="btn gold" onclick="startDaily()">${doneToday?t("Practise again","আবার অনুশীলন করুন"):t("Start today's challenge","আজকের চ্যালেঞ্জ শুরু করুন")}</button></div>`;
+}
+function progressHTML(){
+  const total=lessons().length, dc=doneCount();
+  const last7=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); last7.push({k,on:S.days.includes(k),n:d.getDate()}); }
+  let h=`<div class="card"><h2>${t("Your progress","আপনার অগ্রগতি")}</h2>
+  <div class="statgrid">
+    <div class="stat"><b>${num(S.xp)}</b><span>XP</span></div>
+    <div class="stat"><b>${num(dc)}/${num(total)}</b><span>${t("Lessons","পাঠ")}</span></div>
+    <div class="stat"><b>${num(starTotal())}/${num(total*3)}</b><span>${t("Stars","তারা")}</span></div>
+    <div class="stat"><b>${num(S.streak)} · ${num(S.best)}</b><span>${t("Streak · Best","ধারাবাহিকতা · সেরা")}</span></div>
+  </div>
+  <p class="center"><b>${t("Last 7 days","গত ৭ দিন")}</b></p>
+  <div class="dots">${last7.map(d=>`<span class="dot ${d.on?"on":""}">${num(d.n)}</span>`).join("")}</div>
+  ${S.finalBest?`<p class="center">${t("Final Quiz best","ফাইনাল কুইজের সেরা")}: <b>${num(S.finalBest)}/20</b>${S.champion?" · Our Deen Champion":""}</p>`:""}`;
+  BANK.units.forEach(u=>{
+    const ul=lessons().filter(l=>l.unit===u.id); const ud=ul.filter(l=>S.done[l.id]).length;
+    h+=`<div class="ubar"><div class="t"><span>${esc(u.title[L()])}</span><span>${num(ud)}/${num(ul.length)}</span></div><div class="bar"><i style="width:${ul.length?ud/ul.length*100:0}%"></i></div></div>`;
+  });
+  h+=`<div style="margin-top:18px">${confirmReset
+    ? `<button class="btn" style="background:var(--bad);box-shadow:0 4px 0 #a52f2f" onclick="doReset()">${t("Tap again to erase all progress","সব অগ্রগতি মুছতে আবার চাপুন")}</button>`
+    : `<button class="btn ghost" onclick="confirmReset=true;render()">${t("Reset all progress","সব অগ্রগতি রিসেট করুন")}</button>`}</div></div>`;
+  return h;
+}
+function aboutHTML(){
+  return `<div class="card"><h2>${t("Sources and method","তথ্যসূত্র ও পদ্ধতি")}</h2>
+  <p>${t("Our Deen's lessons are organised from the categories of two well-known Q&A libraries — IslamQA.info (English and Bengali) and IslamQA.org (four schools of thought). Every question and explanation here is written in original words and grounded in the Quran or hadith reference shown with the answer; the source link under each answer takes you to the fuller discussion.","Our Deen-এর পাঠগুলো দুটি পরিচিত প্রশ্নোত্তর গ্রন্থাগারের ক্যাটাগরি অনুযায়ী সাজানো — IslamQA.info (ইংরেজি ও বাংলা) এবং IslamQA.org (চার মাযহাব)। এখানকার প্রতিটি প্রশ্ন ও ব্যাখ্যা নিজের ভাষায় লেখা এবং উত্তরের সঙ্গে দেওয়া কুরআন বা হাদিসের তথ্যসূত্রের উপর ভিত্তি করে; উত্তরের নিচের লিংক আপনাকে বিস্তারিত আলোচনায় নিয়ে যাবে।")}</p>
+  <p>${t("Where the schools of thought differ — for example on raising the hands in prayer or Zakat al-Fitr in cash — the question names the school or source it follows and links the other view too. Those questions carry a 'Scholars differ' badge. Topics that need a personal fatwa are left out of the game.","যেখানে মাযহাবগুলোর মধ্যে মতভেদ আছে — যেমন নামাযে হাত তোলা বা নগদ অর্থে ফিতরা — সেখানে প্রশ্নে কোন মাযহাব বা সূত্র অনুসরণ করা হয়েছে তা বলা আছে এবং অন্য মতের লিংকও দেওয়া আছে। এসব প্রশ্নে ‘আলেমদের মতভেদ আছে’ ব্যাজ থাকে। ব্যক্তিগত ফতোয়া প্রয়োজন এমন বিষয় খেলায় রাখা হয়নি।")}</p>
+  <p class="src">${ICON.book} <a href="https://islamqa.info/en" target="_blank" rel="noopener">IslamQA.info (English)</a> · <a href="https://islamqa.info/bn" target="_blank" rel="noopener">IslamQA.info (বাংলা)</a> · <a href="https://islamqa.org/" target="_blank" rel="noopener">IslamQA.org</a></p>
+  <p><b>${t("Please note:","অনুগ্রহ করে লক্ষ করুন:")}</b> ${t("this game is for learning, not a fatwa. For rulings about your own situation, ask qualified scholars. May Allah accept your learning.","এই খেলা শেখার জন্য, ফতোয়া নয়। নিজের পরিস্থিতির বিধান জানতে যোগ্য আলেমদের জিজ্ঞাসা করুন। আল্লাহ আপনার শিক্ষা কবুল করুন।")}</p></div>`;
+}
+
+/* ---------- session engine ---------- */
+function startLesson(id){
+  const l=lessonById(id);
+  session={mode:"lesson", lesson:l, stage:"learn", idx:0, hearts:3, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null, replay:!!S.done[id]};
+  render();
+}
+function startDaily(){
+  let pool=[];
+  lessons().filter(l=>S.done[l.id]).forEach(l=>l.questions.forEach(q=>pool.push({q,lesson:l})));
+  if(pool.length<5) pool = lessonById("1.1").questions.map(q=>({q,lesson:lessonById("1.1")}));
+  const qs=shuffle(pool).slice(0,5);
+  session={mode:"daily", items:qs, stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
+  render();
+}
+function startFinal(){
+  session={mode:"final", items:BANK.finalQuiz.map(q=>({q,lesson:null})), stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
+  render();
+}
+function curQ(){
+  if(!session) return null;
+  if(session.mode==="lesson") return {q:session.lesson.questions[session.idx], lesson:session.lesson};
+  return session.items[session.idx];
+}
+function totalQ(){ return session.mode==="lesson" ? session.lesson.questions.length : session.items.length; }
+function quitSession(){ if(confirm(t("Leave this lesson? Progress in it will be lost.","এই পাঠ ছেড়ে যাবেন? এখানকার অগ্রগতি হারিয়ে যাবে।"))){ session=null; render(); } }
+function renderSession(){
+  if(session.stage==="learn"){
+    const l=session.lesson;
+    app.innerHTML = headerHTML()+`<div class="card">
+      <p class="qmeta">${t("Unit","ইউনিট")} ${num(l.unit)} · ${t("Lesson","পাঠ")} ${num(l.id)}</p>
+      <h2>${esc(l.title[L()])}</h2><p>${esc(l.learn[L()])}</p>
+      <p class="src">${ICON.book} ${t("Learn more:","আরও জানুন:")} <a href="${esc(l.source.url)}" target="_blank" rel="noopener">${esc(l.source.label)}</a></p>
+      <button class="btn" onclick="beginQuestions()">${t("Start the questions","প্রশ্ন শুরু করুন")}</button>
+      <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div></div>`;
+    window.scrollTo(0,0); return;
+  }
+  if(session.stage==="done"){ renderDone(); return; }
+  if(session.stage==="failed"){ renderFailed(); return; }
+  const {q} = curQ();
+  const pct = Math.round(session.idx/totalQ()*100);
+  let h = `<div class="ltop"><button class="xbtn" onclick="quitSession()">✕</button>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${session.hearts===Infinity?"":`<span class="hearts">♥ ${num(session.hearts)}</span>`}</div>
+    <p class="qmeta">${session.mode==="final"?t("Final Quiz","ফাইনাল কুইজ"):session.mode==="daily"?t("Daily Challenge","দৈনিক চ্যালেঞ্জ"):esc(session.lesson.title[L()])} · ${t("Question","প্রশ্ন")} ${num(session.idx+1)}/${num(totalQ())}</p>`;
+  if(q.zone==="amber") h+=`<span class="amberbadge">${t("Scholars differ — attributed view","আলেমদের মতভেদ আছে — মতটির সূত্র উল্লেখ করা হয়েছে")}</span>`;
+  h += `<div class="qtext">${esc(q.q[L()])}</div>`;
+  if(q.type==="mcq"||q.type==="fill"){
+    const order = session.optOrder || (session.optOrder = shuffle(q.options.en.map((_,i)=>i)));
+    h += `<div class="opts">${order.map(i=>{
+      let cls="opt"; if(session.checked){ if(i===q.answer) cls+=" right"; else if(i===session.sel) cls+=" wrong"; } else if(i===session.sel) cls+=" sel";
+      return `<button class="${cls}" ${session.checked?"disabled":""} onclick="pick(${i})">${esc(q.options[L()][i])}</button>`;
+    }).join("")}</div>`;
+  } else if(q.type==="tf"){
+    h += `<div class="opts">${[true,false].map(v=>{
+      let cls="opt"; if(session.checked){ if(v===q.answer) cls+=" right"; else if(v===session.sel) cls+=" wrong"; } else if(v===session.sel) cls+=" sel";
+      return `<button class="${cls}" ${session.checked?"disabled":""} onclick="pick(${v})">${v?t("True","সত্য"):t("False","মিথ্যা")}</button>`;
+    }).join("")}</div>`;
+  } else if(q.type==="match"){
+    h += matchHTML(q);
+  } else if(q.type==="order"){
+    h += orderHTML(q);
+  }
+  if(!session.checked && q.type!=="match"){
+    const canCheck = q.type==="order" ? (session.order && session.order.placed.length===q.items.en.length) : session.sel!==null;
+    h += `<div style="margin-top:18px"><button class="btn" ${canCheck?"":"disabled"} onclick="check()">${t("Check","যাচাই করুন")}</button></div>`;
+  }
+  if(session.checked) h += feedbackHTML(q);
+  app.innerHTML = h;
+}
+function matchHTML(q){
+  if(!session.match){
+    session.match={left:shuffle(q.pairs.en.map((p,i)=>i)), right:shuffle(q.pairs.en.map((p,i)=>i)), sel:null, done:{}, shake:null};
+  }
+  const m=session.match;
+  const tile=(side,i)=>{
+    const txt = side==="L" ? q.pairs[L()][i][0] : q.pairs[L()][i][1];
+    let cls="mtile";
+    if(m.done[i]) cls+=" done";
+    if(m.sel && m.sel.side===side && m.sel.i===i) cls+=" sel";
+    if(m.shake && m.shake.side===side && m.shake.i===i) cls+=" shake";
+    return `<button class="${cls}" ${m.done[i]||session.checked?"disabled":""} onclick="matchTap('${side}',${i})">${esc(txt)}${m.done[i]?" ✓":""}</button>`;
+  };
+  return `<div class="matchgrid"><div style="display:grid;gap:10px">${m.left.map(i=>tile("L",i)).join("")}</div><div style="display:grid;gap:10px">${m.right.map(i=>tile("R",i)).join("")}</div></div>
+  <p class="small center">${t("Tap a word or its meaning first, then its pair.","প্রথমে একটি শব্দ বা তার অর্থে চাপ দিন, তারপর জোড়াটিতে।")}</p>`;
+}
+function orderHTML(q){
+  if(!session.order) session.order={pool:shuffle(q.items.en.map((_,i)=>i)), placed:[]};
+  const o=session.order;
+  const placedHTML = o.placed.map((i,pos)=>`<button class="chip placed" ${session.checked?"disabled":""} onclick="orderRemove(${pos})">${num(pos+1)}. ${esc(q.items[L()][i])}</button>`).join("");
+  const poolHTML = o.pool.map(i=>`<button class="chip" ${session.checked?"disabled":""} onclick="orderAdd(${i})">${esc(q.items[L()][i])}</button>`).join("");
+  return `<div class="ordzone">${placedHTML||`<span class="small">${t("Tap the items below in the right order.","নিচের বিষয়গুলো সঠিক ক্রমে চাপুন।")}</span>`}</div><div class="ordpool">${poolHTML}</div>`;
+}
+function correctText(q){
+  if(q.type==="mcq"||q.type==="fill") return q.options[L()][q.answer];
+  if(q.type==="tf") return q.answer?t("True","সত্য"):t("False","মিথ্যা");
+  if(q.type==="match") return q.pairs[L()].map(p=>p[0]+" → "+p[1]).join(" · ");
+  if(q.type==="order") return q.items[L()].map((x,i)=>num(i+1)+". "+x).join(" · ");
+  return "";
+}
+function feedbackHTML(q){
+  const ok = session.lastOk;
+  let h=`<div class="feedback ${ok?"good":"bad"}"><div class="inner">
+    <h3>${ok?ICON.check+" "+t("Correct!","সঠিক!"):ICON.cross+" "+t("Not quite","ঠিক হয়নি")}</h3>`;
+  if(!ok) h+=`<p><b>${t("Correct answer:","সঠিক উত্তর:")}</b> ${esc(correctText(q))}</p>`;
+  h+=`<p>${esc(q.explain[L()])}</p>
+    <p class="refline">${ICON.book} ${t("Reference:","তথ্যসূত্র:")} ${esc(q.ref[L()])}</p>
+    <p class="srcline">${t("Source:","সূত্র:")} <a href="${esc(q.src)}" target="_blank" rel="noopener">${t("Read more","আরও পড়ুন")}</a>${q.src2?` · <a href="${esc(q.src2)}" target="_blank" rel="noopener">${t("See the other view","অন্য মতটি দেখুন")}</a>`:""}</p>
+    <button class="btn ${ok?"":"gold"}" onclick="nextQ()">${t("Continue","চালিয়ে যান")}</button></div></div>`;
+  return h;
+}
+function beginQuestions(){ session.stage="q"; render(); }
+function pick(v){ if(session.checked) return; session.sel=v; render(); }
+function matchTap(side,i){
+  const m=session.match; if(!m||session.checked) return;
+  if(!m.sel){ m.sel={side,i}; m.shake=null; render(); return; }
+  if(m.sel.side===side){ m.sel={side,i}; render(); return; }
+  const a=m.sel.i, b=i;
+  if(a===b){ m.done[a]=true; m.sel=null; sfx.good();
+    if(Object.keys(m.done).length===3){ finishCheck(true); return; }
+  } else { m.shake={side,i}; const prev=m.sel; m.sel=null; sfx.bad(); render(); setTimeout(()=>{ if(session&&session.match){ session.match.shake=null; } },400); return; }
+  render();
+}
+function orderAdd(i){ const o=session.order; o.pool=o.pool.filter(x=>x!==i); o.placed.push(i); render(); }
+function orderRemove(pos){ const o=session.order; const [i]=o.placed.splice(pos,1); o.pool.push(i); render(); }
+function check(){
+  const {q}=curQ();
+  let ok=false;
+  if(q.type==="mcq"||q.type==="fill") ok = session.sel===q.answer;
+  else if(q.type==="tf") ok = session.sel===q.answer;
+  else if(q.type==="order") ok = session.order.placed.every((v,i)=>v===i);
+  finishCheck(ok);
+}
+function finishCheck(ok){
+  const {q}=curQ();
+  session.checked=true; session.lastOk=ok;
+  if(ok){ session.correct++; sfx.good(); }
+  else{
+    sfx.bad();
+    session.mistakes.push(q);
+    if(session.hearts!==Infinity){ session.hearts--; }
+  }
+  render();
+}
+function nextQ(){
+  if(session.hearts===0){ session.stage="failed"; render(); return; }
+  session.idx++; session.sel=null; session.checked=false; session.match=null; session.order=null; session.optOrder=null; session.lastOk=false;
+  if(session.idx>=totalQ()){ completeSession(); return; }
+  render();
+}
+function completeSession(){
+  if(session.mode==="lesson"){
+    const l=session.lesson;
+    const gained = session.correct*10 + (session.replay?0:20);
+    S.xp += gained; session.gained=gained;
+    session.stars = Math.max(1, session.hearts);
+    if(!S.stars[l.id] || session.stars>S.stars[l.id]) S.stars[l.id]=session.stars;
+    S.done[l.id]=true; touchStreak(); save(); sfx.win();
+  } else if(session.mode==="daily"){
+    const bonus = S.dailyDay===today() ? 0 : 30;
+    S.xp += bonus; session.gained=bonus; S.dailyDay=today(); touchStreak(); save(); sfx.win();
+  } else if(session.mode==="final"){
+    session.passed = session.correct>=16;
+    if(session.correct>S.finalBest) S.finalBest=session.correct;
+    if(session.passed) S.champion=true;
+    save(); if(session.passed) sfx.win();
+  }
+  session.stage="done"; render();
+}
+function renderDone(){
+  let h=headerHTML();
+  if(session.mode==="final"){
+    if(session.passed){
+      h+=`<div class="cert"><div>${LANTERN}</div><p class="small">${t("OUR DEEN FINAL QUIZ","OUR DEEN ফাইনাল কুইজ")}</p>
+      <h2>${t("Our Deen Champion","Our Deen Champion")}</h2>
+      <p>${t("This certificate honours","এই সনদ প্রদান করা হচ্ছে")}</p>
+      <div class="name">${esc(S.name||t("A seeker of knowledge","জ্ঞান অন্বেষী"))}</div>
+      <p>${t(`for completing all ${num(51)} lessons and scoring ${num(session.correct)}/20 in the Final Quiz.`,`সব ${num(51)}টি পাঠ সম্পন্ন করে ফাইনাল কুইজে ${num(session.correct)}/২০ পাওয়ার জন্য।`)}</p>
+      <p class="small">${t("May Allah bless your learning and keep you firm.","আল্লাহ আপনার শিক্ষায় বরকত দিন এবং আপনাকে অবিচল রাখুন।")}</p></div>
+      <input class="namein" id="certname" placeholder="${t("Your name for the certificate","সনদের জন্য আপনার নাম")}" value="${esc(S.name)}">
+      <div class="btnrow"><button class="btn gold" onclick="saveName()">${t("Save name","নাম সংরক্ষণ করুন")}</button>
+      <button class="btn" onclick="shareCert()">${t("Share","শেয়ার করুন")}</button></div>
+      <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div>`;
+    } else {
+      h+=`<div class="card center"><h2>${t("So close!","আর একটু বাকি!")}</h2>
+      <p>${t(`You scored ${num(session.correct)}/20. You need 16 to become Our Deen Champion. Review the lessons and try again.`,`আপনি পেয়েছেন ${num(session.correct)}/২০। Our Deen Champion হতে ১৬ লাগবে। পাঠগুলো আবার দেখে চেষ্টা করুন।`)}</p>
+      ${mistakesHTML()}
+      <button class="btn" onclick="startFinal()">${t("Try the Final Quiz again","ফাইনাল কুইজ আবার দিন")}</button>
+      <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div></div>`;
+    }
+  } else {
+    const st=session.stars||0;
+    h+=`<div class="card center"><h2>${session.mode==="daily"?t("Daily Challenge complete!","দৈনিক চ্যালেঞ্জ সম্পন্ন!"):t("Lesson complete!","পাঠ সম্পন্ন!")}</h2>
+    ${session.mode==="lesson"?`<div class="bigstars">${"★".repeat(st)}${"☆".repeat(3-st)}</div>`:""}
+    <p><b>+${num(session.gained||0)} XP</b> · ${t("Correct","সঠিক")}: ${num(session.correct)}/${num(totalQ())} · ${t("Streak","ধারাবাহিকতা")}: ${num(S.streak)}</p>
+    ${session.mistakes.length?mistakesHTML():""}
+    <button class="btn" onclick="session=null;render()">${t("Continue","চালিয়ে যান")}</button></div>`;
+  }
+  app.innerHTML=h+navHTML(); window.scrollTo(0,0);
+}
+function mistakesHTML(){
+  if(!session.mistakes.length) return "";
+  return `<div style="text-align:left"><p><b>${t("Review your mistakes:","ভুলগুলো দেখে নিন:")}</b></p>`+
+    session.mistakes.map(q=>`<div class="mistake"><p><b>${esc(q.q[L()])}</b></p>
+      <p>${t("Correct answer:","সঠিক উত্তর:")} <b>${esc(correctText(q))}</b></p>
+      <p>${esc(q.explain[L()])}</p>
+      <p class="refline">${ICON.book} ${t("Reference:","তথ্যসূত্র:")} ${esc(q.ref[L()])} · <a href="${esc(q.src)}" target="_blank" rel="noopener">${t("Read more","আরও পড়ুন")}</a></p></div>`).join("")+`</div>`;
+}
+function renderFailed(){
+  app.innerHTML = headerHTML()+`<div class="card center"><h2>${t("Out of hearts","হৃদয় শেষ")}</h2>
+  <p>${t("No problem — mistakes are part of learning. Review them below, then try the lesson again.","কোনো সমস্যা নেই — ভুল শেখারই অংশ। নিচে ভুলগুলো দেখে পাঠটি আবার চেষ্টা করুন।")}</p>
+  ${mistakesHTML()}
+  <button class="btn" onclick="startLesson('${session.lesson.id}')">${t("Retry lesson","পাঠ আবার চেষ্টা করুন")}</button>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div></div>`+navHTML();
+  window.scrollTo(0,0);
+}
+function saveName(){ const v=document.getElementById("certname").value.trim(); S.name=v; save(); render(); }
+function shareCert(){
+  const text = `Alhamdulillah! I completed all 51 lessons of Our Deen and scored ${session.correct}/20 in the Final Quiz — Our Deen Champion! Learn Islam step by step: https://mdtowfiqul.github.io/our-deen/`;
+  if(navigator.share){ navigator.share({title:"Our Deen Champion", text}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>alert(t("Copied! Paste it anywhere to share.","কপি হয়েছে! যেকোনো জায়গায় পেস্ট করে শেয়ার করুন।"))); }
+}
+function go(v){ view=v; confirmReset=false; render(); }
+function toggleLang(){ S.lang = S.lang==="bn"?"en":"bn"; save(); render(); }
+function toggleSound(){ S.sound=!S.sound; save(); render(); }
+function doReset(){ localStorage.removeItem(LS_KEY); S=loadState(); confirmReset=false; session=null; render(); }
+
+/* ---------- boot ---------- */
+fetch("bank.json").then(r=>r.json()).then(b=>{ BANK=b; render(); }).catch(()=>{
+  app.innerHTML = `<div class="card"><h2>Our Deen</h2><p>The question bank could not be loaded. Please check your connection and refresh.</p></div>`;
+});
