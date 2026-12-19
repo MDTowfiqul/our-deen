@@ -74,6 +74,107 @@ function isUnlocked(idx){ return idx===0 || !!S.done[lessons()[idx-1].id]; }
 function doneCount(){ return lessons().filter(l=>S.done[l.id]).length; }
 function starTotal(){ return Object.values(S.stars).reduce((a,b)=>a+b,0); }
 
+/* ---------- optional Google sign-in + leaderboards (Firebase) ---------- */
+const FIREBASE_CONFIG = {apiKey:"AIzaSyBVv5hA-GZyrebWuu4tnaqW0ss7H9HTx_0",authDomain:"our-deen-1fdca.firebaseapp.com",projectId:"our-deen-1fdca",storageBucket:"our-deen-1fdca.firebasestorage.app",messagingSenderId:"560704414613",appId:"1:560704414613:web:81343573c76db09c820c9c"};
+let USER=null, DB=null, authBusy=false;
+let boardTab="d", boardData=null, boardLoading=false;
+const G_SVG=`<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>`;
+function dhakaDate(){
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const [y,m,d]=parts.split("-").map(Number);
+  return {y,m,d, date:new Date(Date.UTC(y,m-1,d))};
+}
+function periodKeys(){
+  const {y,m,d,date}=dhakaDate();
+  const pad=n=>String(n).padStart(2,"0");
+  const day=`d-${y}-${pad(m)}-${pad(d)}`;
+  const th=new Date(date); th.setUTCDate(th.getUTCDate()+4-((th.getUTCDay()+6)%7));
+  const wkYear=th.getUTCFullYear();
+  const wk=Math.ceil(((th-new Date(Date.UTC(wkYear,0,1)))/86400000+1)/7);
+  return {d:day, w:`w-${wkYear}-W${pad(wk)}`, m:`m-${y}-${pad(m)}`, y:`y-${y}`, all:"all"};
+}
+function initFirebase(){
+  try{
+    if(typeof firebase==="undefined" || FIREBASE_CONFIG.apiKey.startsWith("__")) return;
+    firebase.initializeApp(FIREBASE_CONFIG);
+    DB=firebase.firestore();
+    firebase.auth().onAuthStateChanged(u=>{
+      USER = u ? {uid:u.uid, name:u.displayName||"Learner", photo:u.photoURL||""} : null;
+      if(USER) linkGuestXP();
+      if(!session) render();
+    });
+  }catch(e){}
+}
+function signIn(){
+  if(authBusy) return; authBusy=true;
+  const prov=new firebase.auth.GoogleAuthProvider();
+  firebase.auth().signInWithPopup(prov).then(()=>{authBusy=false;}).catch(err=>{
+    authBusy=false;
+    if(err && (err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request")) firebase.auth().signInWithRedirect(prov);
+    else if(err && err.code!=="auth/popup-closed-by-user") alert(t("Sign-in did not complete. Please try again.","সাইন ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।"));
+  });
+}
+function signOut(){ firebase.auth().signOut().then(()=>{ boardData=null; render(); }); }
+function linkGuestXP(){
+  const flag="ourdeen-linked-"+USER.uid;
+  if(localStorage.getItem(flag)) { syncUserDoc(0); return; }
+  localStorage.setItem(flag,"1");
+  if(S.xp>0) awardXP(S.xp);
+  else syncUserDoc(0);
+}
+function syncUserDoc(add){
+  if(!USER||!DB) return;
+  DB.collection("users").doc(USER.uid).set({
+    name:USER.name, photo:USER.photo,
+    totalXP: firebase.firestore.FieldValue.increment(add||0),
+    lessons: doneCount(), champion: !!S.champion,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).catch(()=>{});
+}
+function awardXP(n){
+  if(!USER||!DB||!n||n<=0) return;
+  const keys=periodKeys();
+  const batch=DB.batch();
+  ["d","w","m","y","all"].forEach(k=>{
+    batch.set(DB.collection("boards").doc(keys[k]).collection("entries").doc(USER.uid),{
+      name:USER.name, photo:USER.photo,
+      xp: firebase.firestore.FieldValue.increment(n),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true});
+  });
+  batch.commit().catch(()=>{});
+  syncUserDoc(n);
+}
+function loadBoard(){
+  if(!DB||boardLoading) return;
+  boardLoading=true;
+  const key=periodKeys()[boardTab];
+  DB.collection("boards").doc(key).collection("entries").orderBy("xp","desc").limit(50).get()
+    .then(snap=>{ boardData=snap.docs.map(doc=>({uid:doc.id,...doc.data()})); boardLoading=false; if(view==="boards"&&!session) render(); })
+    .catch(()=>{ boardData=[]; boardLoading=false; if(view==="boards"&&!session) render(); });
+}
+function authHTML(){
+  if(!DB) return "";
+  if(USER){
+    const first=esc((USER.name||"").split(" ")[0]);
+    return `<span class="userchip">${USER.photo?`<img class="avatar" src="${esc(USER.photo)}" alt="">`:""}${first}<button onclick="signOut()">${t("Sign out","সাইন আউট")}</button></span>`;
+  }
+  return `<button class="authbtn" onclick="signIn()">${G_SVG}${t("Sign in","সাইন ইন")}</button>`;
+}
+function boardsHTML(){
+  const tabs=[["d",t("Daily","দৈনিক")],["w",t("Weekly","সাপ্তাহিক")],["m",t("Monthly","মাসিক")],["y",t("Yearly","বার্ষিক")],["all",t("All-time","সর্বকালের")]];
+  let h=`<div class="card"><h2>${t("Leaderboards","লিডারবোর্ড")}</h2>
+  <p class="small">${t("Best learners by XP. Days and weeks follow Bangladesh time. Sign in with Google to appear here — lessons stay free for guests.","XP অনুযায়ী সেরা শিক্ষার্থীরা। দিন ও সপ্তাহ বাংলাদেশের সময় অনুযায়ী। এখানে নাম তুলতে Google দিয়ে সাইন ইন করুন — পাঠগুলো অতিথিদের জন্যও ফ্রি।")}</p>
+  <div class="boardtabs">${tabs.map(([k,lb])=>`<button class="${boardTab===k?"on":""}" onclick="boardTab='${k}';boardData=null;loadBoard();render()">${lb}</button>`).join("")}</div>`;
+  if(!DB){ h+=`<p>${t("Leaderboards are not available right now.","লিডারবোর্ড এখন পাওয়া যাচ্ছে না।")}</p></div>`; return h; }
+  if(boardData===null){ h+=`<p class="center">${t("Loading…","লোড হচ্ছে…")}</p></div>`; return h; }
+  if(!boardData.length) h+=`<p class="center">${t("No scores yet for this period. Be the first!","এই সময়ে এখনো কোনো স্কোর নেই। প্রথম হোন!")}</p>`;
+  h+=boardData.map((e,i)=>`<div class="brow ${USER&&e.uid===USER.uid?"me":""}"><span class="rk ${i<3?"top":""}">${num(i+1)}</span>${e.photo?`<img class="avatar" src="${esc(e.photo)}" alt="">`:""}<span class="nm">${esc(e.name||"Learner")}${USER&&e.uid===USER.uid?" ("+t("you","আপনি")+")":""}</span><span class="xpv">${num(e.xp||0)} XP</span></div>`).join("");
+  if(!USER) h+=`<div style="margin-top:12px"><button class="gbtn" onclick="signIn()">${G_SVG}${t("Sign in with Google to join","যোগ দিতে Google দিয়ে সাইন ইন করুন")}</button></div>`;
+  h+=`</div>`;
+  return h;
+}
+
 /* ---------- rendering ---------- */
 const app = document.getElementById("app");
 function headerHTML(){
@@ -85,10 +186,11 @@ function headerHTML(){
       <span class="pill">${ICON.star} ${num(S.xp)} XP</span>
       <button class="iconbtn" onclick="toggleLang()">${L()==="bn"?"EN":"বাংলা"}</button>
       <button class="iconbtn" onclick="toggleSound()" aria-label="sound">${S.sound?"♪":"—"}</button>
+      ${authHTML()}
     </div></div></header>`;
 }
 function navHTML(){
-  const items=[["path",ICON.path,t("Path","পথ")],["daily",ICON.daily,t("Daily","দৈনিক")],["progress",ICON.prog,t("Progress","অগ্রগতি")],["about",ICON.about,t("Sources","তথ্যসূত্র")]];
+  const items=[["path",ICON.path,t("Path","পথ")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")],["about",ICON.about,t("Sources","তথ্যসূত্র")]];
   return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${ic}${lb}</button>`).join("")}</div></nav>`;
 }
 function render(){
@@ -96,6 +198,7 @@ function render(){
   let h = headerHTML();
   if(view==="path") h += pathHTML();
   else if(view==="daily") h += dailyHTML();
+  else if(view==="boards"){ h += boardsHTML(); if(boardData===null) loadBoard(); }
   else if(view==="progress") h += progressHTML();
   else h += aboutHTML();
   h += navHTML();
@@ -132,12 +235,29 @@ function pathHTML(){
   return h;
 }
 function dailyHTML(){
+  if(DB && !USER){
+    return `<div class="card center"><h2>${t("Daily Challenge","দৈনিক চ্যালেঞ্জ")}</h2>
+    <p>${t("The Daily Challenge and the leaderboards are for signed-in learners. Sign in with Google to play today's challenge, earn +30 XP, and compete on the daily, weekly, monthly, yearly and all-time boards.","দৈনিক চ্যালেঞ্জ ও লিডারবোর্ড সাইন ইন করা শিক্ষার্থীদের জন্য। আজকের চ্যালেঞ্জ খেলতে, +৩০ XP পেতে এবং দৈনিক, সাপ্তাহিক, মাসিক, বার্ষিক ও সর্বকালের বোর্ডে প্রতিযোগিতা করতে Google দিয়ে সাইন ইন করুন।")}</p>
+    <button class="gbtn" onclick="signIn()">${G_SVG}${t("Sign in with Google","Google দিয়ে সাইন ইন করুন")}</button>
+    <p class="small" style="margin-top:10px">${t("Prefer to stay a guest? All 59 lessons and the Final Quiz are free without an account — your progress saves on this device.","অতিথি হিসেবেই থাকতে চান? অ্যাকাউন্ট ছাড়াই সব ৫৯টি পাঠ ও ফাইনাল কুইজ ফ্রি — অগ্রগতি এই ডিভাইসেই সংরক্ষিত থাকে।")}</p>
+    <button class="btn ghost" onclick="go('path')">${t("Continue as guest","অতিথি হিসেবে চালিয়ে যান")}</button></div>`;
+  }
   const doneToday = S.dailyDay===today();
   return `<div class="card center"><h2>${t("Daily Challenge","দৈনিক চ্যালেঞ্জ")}</h2>
   <p>${t("Five questions from lessons you have completed. Finish today to earn +30 XP and keep your streak alive.","সম্পন্ন পাঠগুলো থেকে পাঁচটি প্রশ্ন। আজ শেষ করলে +৩০ XP পাবেন এবং ধারাবাহিকতা বজায় থাকবে।")}</p>
   <p><b>${t("Current streak","বর্তমান ধারাবাহিকতা")}: ${num(S.streak)} ${t("day(s)","দিন")}</b></p>
   ${doneToday?`<p class="refline">${t("Today's bonus is collected. You can practise again for fun.","আজকের বোনাস নেওয়া হয়েছে। চাইলে অনুশীলন আবার করতে পারেন।")}</p>`:""}
   <button class="btn gold" onclick="startDaily()">${doneToday?t("Practise again","আবার অনুশীলন করুন"):t("Start today's challenge","আজকের চ্যালেঞ্জ শুরু করুন")}</button></div>`;
+}
+function accountHTML(){
+  if(!DB) return "";
+  if(USER) return `<div class="card"><h2>${t("Your account","আপনার অ্যাকাউন্ট")}</h2>
+  <p>${USER.photo?`<img class="avatar" src="${esc(USER.photo)}" alt=""> `:""}<b>${esc(USER.name)}</b></p>
+  <p class="small">${t("Your XP counts on the daily, weekly, monthly, yearly and all-time leaderboards. Progress on this device stays saved here too.","আপনার XP দৈনিক, সাপ্তাহিক, মাসিক, বার্ষিক ও সর্বকালের লিডারবোর্ডে গণনা হয়। এই ডিভাইসের অগ্রগতিও এখানে সংরক্ষিত থাকে।")}</p>
+  <button class="btn ghost" onclick="signOut()">${t("Sign out","সাইন আউট")}</button></div>`;
+  return `<div class="card"><h2>${t("Play with friends","বন্ধুদের সঙ্গে খেলুন")}</h2>
+  <p>${t("You are playing as a guest. Sign in with Google to unlock the Daily Challenge and join the leaderboards — your guest XP so far will be added to your account.","আপনি অতিথি হিসেবে খেলছেন। দৈনিক চ্যালেঞ্জ খুলতে ও লিডারবোর্ডে যোগ দিতে Google দিয়ে সাইন ইন করুন — অতিথি হিসেবে পাওয়া XP আপনার অ্যাকাউন্টে যোগ হয়ে যাবে।")}</p>
+  <button class="gbtn" onclick="signIn()">${G_SVG}${t("Sign in with Google","Google দিয়ে সাইন ইন করুন")}</button></div>`;
 }
 function progressHTML(){
   const total=lessons().length, dc=doneCount();
@@ -159,7 +279,7 @@ function progressHTML(){
   h+=`<div style="margin-top:18px">${confirmReset
     ? `<button class="btn" style="background:var(--bad);box-shadow:0 4px 0 #a52f2f" onclick="doReset()">${t("Tap again to erase all progress","সব অগ্রগতি মুছতে আবার চাপুন")}</button>`
     : `<button class="btn ghost" onclick="confirmReset=true;render()">${t("Reset all progress","সব অগ্রগতি রিসেট করুন")}</button>`}</div></div>`;
-  return h;
+  return h + accountHTML();
 }
 function aboutHTML(){
   return `<div class="card"><h2>${t("Sources and method","তথ্যসূত্র ও পদ্ধতি")}</h2>
@@ -176,6 +296,7 @@ function startLesson(id){
   render();
 }
 function startDaily(){
+  if(DB && !USER){ view="daily"; render(); return; }
   let pool=[];
   lessons().filter(l=>S.done[l.id]).forEach(l=>l.questions.forEach(q=>pool.push({q,lesson:l})));
   if(pool.length<5) pool = lessonById("1.1").questions.map(q=>({q,lesson:lessonById("1.1")}));
@@ -325,15 +446,18 @@ function completeSession(){
     S.xp += gained; session.gained=gained;
     session.stars = Math.max(1, session.hearts);
     if(!S.stars[l.id] || session.stars>S.stars[l.id]) S.stars[l.id]=session.stars;
-    S.done[l.id]=true; touchStreak(); save(); sfx.win();
+    S.done[l.id]=true; touchStreak(); save(); sfx.win(); awardXP(gained);
   } else if(session.mode==="daily"){
     const bonus = S.dailyDay===today() ? 0 : 30;
-    S.xp += bonus; session.gained=bonus; S.dailyDay=today(); touchStreak(); save(); sfx.win();
+    S.xp += bonus; session.gained=bonus; S.dailyDay=today(); touchStreak(); save(); sfx.win(); awardXP(bonus);
   } else if(session.mode==="final"){
     session.passed = session.correct>=16;
     if(session.correct>S.finalBest) S.finalBest=session.correct;
+    const firstChampion = session.passed && !S.champion;
     if(session.passed) S.champion=true;
     save(); if(session.passed) sfx.win();
+    if(firstChampion){ S.xp += session.correct*5; save(); awardXP(session.correct*5); }
+    else syncUserDoc(0);
   }
   session.stage="done"; render();
 }
@@ -396,6 +520,7 @@ function toggleSound(){ S.sound=!S.sound; save(); render(); }
 function doReset(){ localStorage.removeItem(LS_KEY); S=loadState(); confirmReset=false; session=null; render(); }
 
 /* ---------- boot ---------- */
+initFirebase();
 fetch("bank.json").then(r=>r.json()).then(b=>{ BANK=b; render(); }).catch(()=>{
   app.innerHTML = `<div class="card"><h2>Our Deen</h2><p>The question bank could not be loaded. Please check your connection and refresh.</p></div>`;
 });

@@ -120,4 +120,19 @@ input.namein{width:100%;padding:13px;border:2px solid var(--line);border-radius:
 .bigstars{font-size:38px;color:var(--gold);letter-spacing:6px;text-align:center}
 .center{text-align:center}
 .small{font-size:13px;color:var(--muted);line-height:1.6}
+/* auth & leaderboards */
+.authbtn{display:flex;align-items:center;gap:7px;background:#fff;color:#17352a;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px 5px 8px;font-weight:800;font-size:13px}
+.avatar{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#fff}
+.userchip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 6px 3px 3px;font-weight:700;font-size:13px;color:#fff}
+.userchip button{background:none;border:none;color:#bfe6d8;font-weight:800;font-size:12px;padding:2px 4px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#17352a;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;font-weight:800;box-shadow:0 4px 0 #d8d0b8}
+.boardtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.boardtabs button{flex:1;min-width:60px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 4px;font-weight:800;font-size:13px;color:var(--muted)}
+.boardtabs button.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.brow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:7px 0}
+.brow.me{border:2px solid var(--gold);background:#fdf6dd}
+.brow .rk{font-weight:900;font-size:16px;width:30px;text-align:center;color:var(--deep)}
+.brow .rk.top{color:var(--gold)}
+.brow .nm{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .xpv{font-weight:900;color:var(--emerald)}
 @media (max-width:380px){.node:nth-child(odd){transform:translateX(-38px)}.node:nth-child(even){transform:translateX(38px)}}
