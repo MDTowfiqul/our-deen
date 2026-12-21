@@ -292,9 +292,10 @@ function aboutHTML(){
 /* ---------- session engine ---------- */
 function startLesson(id){
   const l=lessonById(id);
-  session={mode:"lesson", lesson:l, stage:"learn", idx:0, hearts:3, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null, replay:!!S.done[id]};
+  session={mode:"lesson", lesson:l, stage:"learn", idx:0, hearts:3, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null, replay:!!S.done[id], showStudy:!S.done[id]};
   render();
 }
+function openStudy(){ session.showStudy=true; render(); }
 function startDaily(){
   if(DB && !USER){ view="daily"; render(); return; }
   let pool=[];
@@ -320,12 +321,21 @@ function staySession(){ session.confirmQuit=false; render(); }
 function renderSession(){
   if(session.stage==="learn"){
     const l=session.lesson;
-    app.innerHTML = headerHTML()+`<div class="card">
-      <p class="qmeta">${t("Unit","ইউনিট")} ${num(l.unit)} · ${t("Lesson","পাঠ")} ${num(l.id)}</p>
-      <h2>${esc(l.title[L()])}</h2><p>${esc(l.learn[L()])}</p>
+    const head = `<p class="qmeta">${t("Unit","ইউনিট")} ${num(l.unit)} · ${t("Lesson","পাঠ")} ${num(l.id)}</p>
+      <h2>${esc(l.title[L()])}</h2>`;
+    const back = `<div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div>`;
+    if(session.replay && !session.showStudy){
+      app.innerHTML = headerHTML()+`<div class="card">${head}
+        <p>${t("You have completed this lesson before. Study the key points again, or go straight to the questions.","আপনি এই পাঠটি আগেই শেষ করেছেন। মূল বিষয়গুলো আবার পড়ুন, অথবা সরাসরি প্রশ্নে যান।")}</p>
+        <button class="btn" onclick="beginQuestions()">${t("Skip study — start questions","পড়া বাদ দিয়ে প্রশ্ন শুরু করুন")}</button>
+        <div style="margin-top:10px"><button class="btn ghost" onclick="openStudy()">${t("Review the study points","পড়ার বিষয়গুলো দেখুন")}</button></div>${back}</div>`;
+      window.scrollTo(0,0); return;
+    }
+    const pts = (l.study&&l.study.length)? l.study.map((p,i)=>`<div class="studypoint"><span class="spnum">${num(i+1)}</span><div><p>${esc(p[L()])}</p><p class="refline">${t("Reference:","তথ্যসূত্র:")} ${esc(p.ref[L()])}</p></div></div>`).join("") : "";
+    app.innerHTML = headerHTML()+`<div class="card">${head}<p>${esc(l.learn[L()])}</p>
+      ${pts?`<h3 class="studyhead">${t("Study first — everything the questions ask is here","আগে পড়ুন — প্রশ্নের সব উত্তর এখানেই আছে")}</h3>${pts}`:""}
       <p class="src">${ICON.book} ${t("Learn more:","আরও জানুন:")} <a href="${esc(l.source.url)}" target="_blank" rel="noopener">${esc(l.source.label)}</a></p>
-      <button class="btn" onclick="beginQuestions()">${t("Start the questions","প্রশ্ন শুরু করুন")}</button>
-      <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div></div>`;
+      <button class="btn" onclick="beginQuestions()">${t("Start the questions","প্রশ্ন শুরু করুন")}</button>${back}</div>`;
     window.scrollTo(0,0); return;
   }
   if(session.stage==="done"){ renderDone(); return; }
