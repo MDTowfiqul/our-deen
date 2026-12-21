@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Deen sign-in diagnostic</title></head>
+<body style="font-family:sans-serif;padding:16px">
+<h2>Sign-in diagnostic</h2>
+<button id="b1" style="font-size:18px;padding:10px 16px">Test popup sign-in</button>
+<button id="b2" style="font-size:18px;padding:10px 16px">Test redirect sign-in</button>
+<pre id="log" style="white-space:pre-wrap;background:#111;color:#0f0;padding:12px;margin-top:16px;min-height:200px"></pre>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+var L=document.getElementById('log');
+function log(m){ L.textContent += new Date().toISOString().slice(11,19)+' '+m+'\n'; }
+window.onerror=function(m,s,l){ log('WINDOW ERROR: '+m+' @'+l); };
+log('firebase typeof: '+typeof firebase);
+try{
+  firebase.initializeApp({apiKey:"AIzaSyBVv5hA-GZyrebWuu4tnaqW0ss7H9HTx_0",authDomain:"our-deen-1fdca.firebaseapp.com",projectId:"our-deen-1fdca",storageBucket:"our-deen-1fdca.firebasestorage.app",messagingSenderId:"560704414613",appId:"1:560704414613:web:81343573c76db09c820c9c"});
+  log('initializeApp ok (placeholder key replaced at build)');
+}catch(e){ log('init error: '+e.message); }
+firebase.auth().onAuthStateChanged(function(u){ log('authState: '+(u?('user '+u.uid):'null')); });
+firebase.auth().getRedirectResult().then(function(r){ log('getRedirectResult: '+(r&&r.user?('user '+r.user.uid):'no user')); }).catch(function(e){ log('getRedirectResult error: '+(e.code||'')+' '+e.message); });
+document.getElementById('b1').onclick=function(){
+  log('popup clicked');
+  var p=new firebase.auth.GoogleAuthProvider();
+  var t=setTimeout(function(){ log('popup: still pending after 15s'); },15000);
+  firebase.auth().signInWithPopup(p).then(function(r){ clearTimeout(t); log('popup success: '+r.user.uid); }).catch(function(e){ clearTimeout(t); log('popup error: '+(e.code||'')+' '+e.message); });
+};
+document.getElementById('b2').onclick=function(){
+  log('redirect clicked');
+  var p=new firebase.auth.GoogleAuthProvider();
+  firebase.auth().signInWithRedirect(p).then(function(){ log('redirect promise resolved (unexpected)'); }).catch(function(e){ log('redirect error: '+(e.code||'')+' '+e.message); });
+  setTimeout(function(){ log('redirect: still on page after 10s'); },10000);
+};
+log('ready');
+</script>
+</body></html>
