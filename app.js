@@ -111,12 +111,20 @@ function initFirebase(){
 function signIn(){
   if(authBusy) return; authBusy=true;
   const prov=new firebase.auth.GoogleAuthProvider();
-  // Redirect flow as primary: the popup flow silently hangs in some browsers
-  // (popup suppressed / opener severed), leaving a dead button. Redirect works
-  // everywhere; on return, onAuthStateChanged + getRedirectResult complete it.
-  firebase.auth().signInWithRedirect(prov).catch(err=>{
-    authBusy=false;
-    alert(t("Sign-in did not complete. Please try again.","সাইন ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।"));
+  const auth=firebase.auth();
+  let settled=false;
+  const finish=()=>{ settled=true; authBusy=false; };
+  // Watchdog: if the popup never opens, the promise can hang silently.
+  // If the page still has focus after 15s (no popup took it), fall back to redirect.
+  setTimeout(()=>{
+    if(settled || !document.hasFocus()) return;
+    finish();
+    auth.signInWithRedirect(prov).catch(()=>{});
+  }, 15000);
+  auth.signInWithPopup(prov).then(finish).catch(err=>{
+    finish();
+    if(err && (err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request")) auth.signInWithRedirect(prov);
+    else if(err && err.code!=="auth/popup-closed-by-user") alert(t("Sign-in did not complete. Please try again.","সাইন ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।"));
   });
 }
 function signOut(){ firebase.auth().signOut().then(()=>{ boardData=null; render(); }); }
