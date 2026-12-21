@@ -98,6 +98,9 @@ function initFirebase(){
     if(typeof firebase==="undefined" || FIREBASE_CONFIG.apiKey.startsWith("__")) return;
     firebase.initializeApp(FIREBASE_CONFIG);
     DB=firebase.firestore();
+    firebase.auth().getRedirectResult().catch(err=>{
+      if(err && err.code && err.code!=="auth/no-auth-event") alert(t("Sign-in did not complete. Please try again.","সাইন ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।"));
+    });
     firebase.auth().onAuthStateChanged(u=>{
       USER = u ? {uid:u.uid, name:u.displayName||"Learner", photo:u.photoURL||""} : null;
       if(USER) linkGuestXP();
@@ -108,9 +111,21 @@ function initFirebase(){
 function signIn(){
   if(authBusy) return; authBusy=true;
   const prov=new firebase.auth.GoogleAuthProvider();
-  firebase.auth().signInWithPopup(prov).then(()=>{authBusy=false;}).catch(err=>{
-    authBusy=false;
-    if(err && (err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request")) firebase.auth().signInWithRedirect(prov);
+  const auth=firebase.auth();
+  let settled=false, blurred=false;
+  const onBlur=()=>{ blurred=true; };
+  window.addEventListener("blur", onBlur);
+  const finish=()=>{ settled=true; authBusy=false; window.removeEventListener("blur", onBlur); };
+  // Watchdog: if the popup never opens (blocked/suppressed) the promise can hang
+  // forever; fall back to redirect instead of leaving a dead button.
+  setTimeout(()=>{
+    if(settled || blurred) return;
+    finish();
+    auth.signInWithRedirect(prov).catch(()=>{});
+  }, 12000);
+  auth.signInWithPopup(prov).then(finish).catch(err=>{
+    finish();
+    if(err && (err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request")) auth.signInWithRedirect(prov);
     else if(err && err.code!=="auth/popup-closed-by-user") alert(t("Sign-in did not complete. Please try again.","সাইন ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।"));
   });
 }
