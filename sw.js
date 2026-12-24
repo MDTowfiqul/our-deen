@@ -5,7 +5,7 @@
    stale-while-revalidate (instant load, background refresh for next visit),
    so an update reaches everyone within a visit or two. */
 "use strict";
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE = "our-deen-" + CACHE_VERSION;
 const PRECACHE = [
   "./",
