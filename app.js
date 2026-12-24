@@ -793,7 +793,40 @@ function installApp(){
   deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; if(BANK) render(); }).catch(()=>{});
 }
 if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+  // Update flow that cannot trap users on an old version: never serve the
+  // worker script from HTTP cache, force an update check on load, when the
+  // app returns to foreground and hourly, push any waiting worker to take
+  // over, and reload once when a NEW worker gains control (not on first
+  // install). sessionStorage flag guards against reload loops.
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(!hadController) return;
+    try{
+      const last=+sessionStorage.getItem("od-sw-reloaded")||0;
+      if(Date.now()-last<60000) return;
+      sessionStorage.setItem("od-sw-reloaded",String(Date.now()));
+    }catch(e){}
+    location.reload();
+  });
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+      const pushWaiting=()=>{ if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"}); };
+      pushWaiting();
+      reg.addEventListener("updatefound",()=>{
+        const nw=reg.installing;
+        if(!nw) return;
+        nw.addEventListener("statechange",()=>{
+          if(nw.state==="installed" && navigator.serviceWorker.controller) pushWaiting();
+        });
+      });
+      const check=()=>{ reg.update().then(pushWaiting).catch(()=>{}); };
+      check();
+      setInterval(check,60*60*1000);
+      document.addEventListener("visibilitychange",()=>{
+        if(document.visibilityState==="visible") check();
+      });
+    }).catch(()=>{});
+  });
 }
 
 /* ---------- boot ---------- */
