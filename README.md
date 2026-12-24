@@ -9,9 +9,30 @@ A free bilingual (English / বাংলা) Duolingo-style game to learn Islam 
 - Lessons organised from the categories of [IslamQA.info](https://islamqa.info/en) (English, [Bengali](https://islamqa.info/bn) & [Arabic](https://islamqa.info/ar)) and [IslamQA.org](https://islamqa.org/); Unit 10 is sourced from the Arabic edition with Arabic source links
 - Where the schools of thought differ, the question names the school/source it follows and links the other view ("Scholars differ" badge)
 - Hearts, XP, stars, daily streak, Daily Challenge, and a 20-question Final Quiz with an Our Deen Champion certificate
+- **Books tab (learning hub):** quizzes for [Our Boighar](https://mdtowfiqul.github.io/our-boighar/) books inside the same app — one Google login, book XP counts on the same leaderboards as lesson XP, Daily Challenge mixes in questions from books you have finished, deep link `?book=<slug>` opens a book's quiz directly
 - Progress is saved in your browser (localStorage); no account needed
 - No human faces, no music — soft chime sounds only, with a mute toggle
 
 All questions and explanations are written in original words, grounded in the Quran and hadith references shown with each answer. IslamQA pages are linked as sources for deeper reading; no fatwa text is copied. This game is for learning, not a fatwa — for rulings about your own situation, ask qualified scholars.
 
 Part of the **Our Family** family of free Islamic apps and resources.
+
+## Adding a book quiz
+
+Book quizzes live in `books.json`. To add a newly published Boighar book, append one object to its `books` array:
+
+```json
+{
+  "slug": "book-slug-on-boighar",
+  "title": {"bn": "বইয়ের নাম", "en": "Book title"},
+  "author": "লেখকের নাম",
+  "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-book-slug-on-boighar.jpg",
+  "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/book-slug-on-boighar/",
+  "questions": [
+    {"q": "প্রশ্ন?", "options": ["ক", "খ", "গ", "ঘ"], "answer": 0,
+     "explain": "ব্যাখ্যা", "ref": "তথ্যসূত্র"}
+  ]
+}
+```
+
+Questions come from the book's summary only, in simple Bengali, each with an explanation and a Quran/hadith reference. The Boighar book page links here with `https://mdtowfiqul.github.io/our-deen/?book=<slug>`. Per-book best scores are stored in Firestore under `boards/book-<slug>/entries/<uid>`; combined XP uses the existing period boards.

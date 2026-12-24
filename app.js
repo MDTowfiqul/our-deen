@@ -2,6 +2,8 @@
 /* Our Deen — bilingual Islamic learning game. Progress saved in localStorage. */
 const LS_KEY = "ourdeen-v2";
 let BANK = null;
+let BOOKS = [];           // Boighar book quizzes (books.json)
+let bookBoard = null;     // per-book leaderboard cache {slug, rows}
 let S = loadState();
 let view = "path";           // path | daily | progress | about
 let session = null;          // active lesson/daily/final session
@@ -11,8 +13,8 @@ function loadState(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
     return Object.assign({xp:0, stars:{}, done:{}, streak:0, best:0, lastDay:null, dailyDay:null,
-      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:""}, s);
-  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:""}; }
+      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:"", bookBest:{}, bookDone:{}}, s);
+  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:"",bookBest:{},bookDone:{}}; }
 }
 function save(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
 function L(){ return S.lang; }
@@ -203,13 +205,14 @@ function headerHTML(){
     </div></div></header>`;
 }
 function navHTML(){
-  const items=[["path",ICON.path,t("Path","পথ")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")],["about",ICON.about,t("Sources","তথ্যসূত্র")]];
+  const items=[["path",ICON.path,t("Path","পথ")],["books",ICON.book,t("Books","বই")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")],["about",ICON.about,t("Sources","তথ্যসূত্র")]];
   return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${ic}${lb}</button>`).join("")}</div></nav>`;
 }
 function render(){
   if(session){ renderSession(); return; }
   let h = headerHTML();
   if(view==="path") h += pathHTML();
+  else if(view==="books") h += booksHTML();
   else if(view==="daily") h += dailyHTML();
   else if(view==="boards"){ h += boardsHTML(); if(boardData===null) loadBoard(); }
   else if(view==="progress") h += progressHTML();
@@ -247,6 +250,68 @@ function pathHTML(){
     <div class="lbl">${t("Noor Final Quiz","নূর ফাইনাল কুইজ")}<br><span class="small">${finOpen?t("20 questions · score 16+ to become Our Deen Champion","২০টি প্রশ্ন · ১৬+ পেলেই Our Deen Champion"):t(`Finish all ${num(total)} lessons to unlock (${num(dc)}/${num(total)})`,`খুলতে সব ${num(total)}টি পাঠ শেষ করুন (${num(dc)}/${num(total)})`)}</span></div></div></div></div>`;
   return h;
 }
+
+/* ---------- Books (Our Boighar quizzes in the learning hub) ---------- */
+function bookBySlug(slug){ return BOOKS.find(b=>b.slug===slug); }
+function adaptBookQ(b,q){
+  const bi={en:q.q,bn:q.q};
+  return {type:"mcq", q:bi, options:{en:q.options,bn:q.options}, answer:q.answer,
+    explain:{en:q.explain,bn:q.explain}, ref:{en:q.ref,bn:q.ref}, src:b.boigharUrl};
+}
+function booksHTML(){
+  let h=`<div class="card"><h2>${t("Book quizzes","বইয়ের কুইজ")}</h2>
+  <p>${t("Read a book on Our Boighar, then take its quiz here. Book XP counts on the same leaderboards as lesson XP — one rank for all your learning.","Our Boighar-এ বই পড়ুন, তারপর এখানে তার কুইজ দিন। বইয়ের XP পাঠের XP-এর সঙ্গেই একই লিডারবোর্ডে গণনা হয় — সব শেখার জন্য একটাই র‌্যাংক।")}</p></div>`;
+  if(!BOOKS.length){
+    h+=`<div class="card center"><p>${t("No book quizzes yet. They will appear here as books are published on Our Boighar.","এখনো কোনো বইয়ের কুইজ নেই। Our Boighar-এ বই প্রকাশিত হলে এখানে আসবে।")}</p></div>`;
+    return h;
+  }
+  h+=BOOKS.map(b=>{
+    const best=S.bookBest[b.slug];
+    return `<div class="card bookcard">
+      <img class="bookcover" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="bookmeta"><h3>${esc(b.title[L()]||b.title.bn)}</h3>
+      <p class="small">${esc(b.author||"")}</p>
+      <p class="small"><b>${num(b.questions.length)}</b> ${t("questions","টি প্রশ্ন")}${best!=null?` · ${t("Best","সেরা")}: <b>${num(best)}/${num(b.questions.length)}</b>`:""}</p>
+      <div class="btnrow">
+        <button class="btn" onclick="startBookQuiz('${b.slug}')">${best!=null?t("Play again","আবার খেলুন"):t("Take the quiz","কুইজ দিন")}</button>
+        <a class="btn ghost booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
+      </div></div></div>`;
+  }).join("");
+  return h;
+}
+function startBookQuiz(slug){
+  const b=bookBySlug(slug); if(!b) return;
+  session={mode:"book", book:b, items:b.questions.map(q=>({q:adaptBookQ(b,q),lesson:null})),
+    stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false,
+    match:null, order:null, startedAt:Date.now()};
+  bookBoard=null;
+  render();
+}
+function loadBookBoard(slug){
+  if(!DB) return;
+  DB.collection("boards").doc("book-"+slug).collection("entries").orderBy("xp","desc").limit(10).get()
+    .then(snap=>{ bookBoard={slug, rows:snap.docs.map(d=>({uid:d.id,...d.data()}))};
+      if(session&&session.mode==="book"&&session.stage==="done") render(); })
+    .catch(()=>{ bookBoard={slug, rows:[]}; });
+}
+function awardBookScore(b, correct){
+  // Per-book board (best score) + combined boards via awardXP.
+  if(!USER||!DB) return;
+  const ref=DB.collection("boards").doc("book-"+b.slug).collection("entries").doc(USER.uid);
+  ref.get().then(doc=>{
+    const prev=doc.exists?(doc.data().xp||0):0;
+    if(correct>prev) ref.set({name:USER.name, photo:USER.photo, xp:correct,
+      total:b.questions.length, updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  }).catch(()=>{});
+}
+function bookBoardHTML(b){
+  if(!DB) return "";
+  if(!bookBoard||bookBoard.slug!==b.slug){ loadBookBoard(b.slug); return `<p class="center small">${t("Loading book leaderboard…","বইয়ের লিডারবোর্ড লোড হচ্ছে…")}</p>`; }
+  if(!bookBoard.rows.length) return `<p class="center small">${t("No scores on this book yet — yours will be first!","এই বইয়ে এখনো কোনো স্কোর নেই — আপনারটাই প্রথম হবে!")}</p>`;
+  return `<p style="text-align:left"><b>${t("This book's leaderboard","এই বইয়ের লিডারবোর্ড")}</b></p>`+
+    bookBoard.rows.map((e,i)=>`<div class="brow ${USER&&e.uid===USER.uid?"me":""}"><span class="rk ${i<3?"top":""}">${num(i+1)}</span>${e.photo?`<img class="avatar" src="${esc(e.photo)}" alt="">`:""}<span class="nm">${esc(e.name||"Learner")}${USER&&e.uid===USER.uid?" ("+t("you","আপনি")+")":""}</span><span class="xpv">${num(e.xp||0)}/${num(e.total||b.questions.length)}</span></div>`).join("");
+}
+
 function dailyHTML(){
   if(DB && !USER){
     return `<div class="card center"><h2>${t("Daily Challenge","দৈনিক চ্যালেঞ্জ")}</h2>
@@ -314,7 +379,11 @@ function startDaily(){
   let pool=[];
   lessons().filter(l=>S.done[l.id]).forEach(l=>l.questions.forEach(q=>pool.push({q,lesson:l})));
   if(pool.length<5) pool = lessonById("1.1").questions.map(q=>({q,lesson:lessonById("1.1")}));
-  const qs=shuffle(pool).slice(0,5);
+  // Mix in questions from books whose quiz the learner has finished (max 2 of 5).
+  let bookPool=[];
+  BOOKS.filter(b=>S.bookDone[b.slug]).forEach(b=>b.questions.forEach(q=>bookPool.push({q:adaptBookQ(b,q),lesson:null,book:b})));
+  const bookPick=shuffle(bookPool).slice(0, Math.min(2, bookPool.length));
+  const qs=shuffle(shuffle(pool).slice(0,5-bookPick.length).concat(bookPick));
   session={mode:"daily", items:qs, stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
   render();
 }
@@ -359,7 +428,7 @@ function renderSession(){
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${session.hearts===Infinity?"":`<span class="hearts">♥ ${num(session.hearts)}</span>`}</div>
     ${session.confirmQuit?`<div class="quitbar"><span>${t("Leave this lesson? Progress in it will be lost.","এই পাঠ ছেড়ে যাবেন? এখানকার অগ্রগতি হারিয়ে যাবে।")}</span><button class="qbtn leave" onclick="reallyQuit()">${t("Leave","ছেড়ে যান")}</button><button class="qbtn" onclick="staySession()">${t("Stay","থাকুন")}</button></div>`:""}
-    <p class="qmeta">${session.mode==="final"?t("Final Quiz","ফাইনাল কুইজ"):session.mode==="daily"?t("Daily Challenge","দৈনিক চ্যালেঞ্জ"):esc(session.lesson.title[L()])} · ${t("Question","প্রশ্ন")} ${num(session.idx+1)}/${num(totalQ())}</p>`;
+    <p class="qmeta">${session.mode==="final"?t("Final Quiz","ফাইনাল কুইজ"):session.mode==="daily"?t("Daily Challenge","দৈনিক চ্যালেঞ্জ"):session.mode==="book"?esc(session.book.title[L()]||session.book.title.bn):esc(session.lesson.title[L()])} · ${t("Question","প্রশ্ন")} ${num(session.idx+1)}/${num(totalQ())}</p>`;
   if(q.zone==="amber") h+=`<span class="amberbadge">${t("Scholars differ — attributed view","আলেমদের মতভেদ আছে — মতটির সূত্র উল্লেখ করা হয়েছে")}</span>`;
   h += `<div class="qtext">${esc(q.q[L()])}</div>`;
   if(q.type==="mcq"||q.type==="fill"){
@@ -473,6 +542,14 @@ function completeSession(){
     session.stars = Math.max(1, session.hearts);
     if(!S.stars[l.id] || session.stars>S.stars[l.id]) S.stars[l.id]=session.stars;
     S.done[l.id]=true; touchStreak(); save(); sfx.win(); awardXP(gained);
+  } else if(session.mode==="book"){
+    const b=session.book;
+    const first=!S.bookDone[b.slug];
+    const gained = session.correct*(first?5:1);
+    S.xp += gained; session.gained=gained;
+    if(S.bookBest[b.slug]==null || session.correct>S.bookBest[b.slug]) S.bookBest[b.slug]=session.correct;
+    S.bookDone[b.slug]=true; touchStreak(); save(); sfx.win();
+    awardXP(gained); awardBookScore(b, session.correct);
   } else if(session.mode==="daily"){
     const bonus = S.dailyDay===today() ? 0 : 30;
     S.xp += bonus; session.gained=bonus; S.dailyDay=today(); touchStreak(); save(); sfx.win(); awardXP(bonus);
@@ -508,6 +585,16 @@ function renderDone(){
       <button class="btn" onclick="startFinal()">${t("Try the Final Quiz again","ফাইনাল কুইজ আবার দিন")}</button>
       <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div></div>`;
     }
+  } else if(session.mode==="book"){
+    const b=session.book;
+    h+=`<div class="card center"><h2>${t("Book quiz complete!","বইয়ের কুইজ সম্পন্ন!")}</h2>
+    <p><b>${esc(b.title[L()]||b.title.bn)}</b></p>
+    <p><b>+${num(session.gained||0)} XP</b> · ${t("Correct","সঠিক")}: ${num(session.correct)}/${num(totalQ())} · ${t("Streak","ধারাবাহিকতা")}: ${num(S.streak)}</p>
+    <p class="small">${t("Your XP was added to the combined leaderboards (Ranks).","আপনার XP সম্মিলিত লিডারবোর্ডে (র‌্যাংক) যোগ হয়েছে।")}</p>
+    ${bookBoardHTML(b)}
+    ${session.mistakes.length?mistakesHTML():""}
+    <a class="btn gold booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read the next book on Our Boighar","Our Boighar-এ পরের বইটি পড়ুন")}</a>
+    <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;view='books';render()">${t("Back to book quizzes","বইয়ের কুইজে ফিরে যান")}</button></div></div>`;
   } else {
     const st=session.stars||0;
     h+=`<div class="card center"><h2>${session.mode==="daily"?t("Daily Challenge complete!","দৈনিক চ্যালেঞ্জ সম্পন্ন!"):t("Lesson complete!","পাঠ সম্পন্ন!")}</h2>
@@ -547,6 +634,15 @@ function doReset(){ localStorage.removeItem(LS_KEY); S=loadState(); confirmReset
 
 /* ---------- boot ---------- */
 initFirebase();
-fetch("bank.json").then(r=>r.json()).then(b=>{ BANK=b; render(); }).catch(()=>{
+Promise.all([
+  fetch("bank.json").then(r=>r.json()),
+  fetch("books.json").then(r=>r.json()).catch(()=>({books:[]}))
+]).then(([b,bk])=>{
+  BANK=b; BOOKS=(bk&&bk.books)||[];
+  const slug=new URLSearchParams(location.search).get("book");
+  if(slug && bookBySlug(slug)){ view="books"; startBookQuiz(slug); return; }
+  if(slug) view="books";
+  render();
+}).catch(()=>{
   app.innerHTML = `<div class="card"><h2>Our Deen</h2><p>The question bank could not be loaded. Please check your connection and refresh.</p></div>`;
 });
