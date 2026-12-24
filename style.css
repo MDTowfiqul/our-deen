@@ -155,3 +155,11 @@ input.namein{width:100%;padding:13px;border:2px solid var(--line);border-radius:
 .bookmeta .btnrow{margin-top:10px}
 .bookmeta .btn{padding:11px;font-size:14.5px}
 a.btn.booklink{text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
+
+/* daily goal / streak card */
+.goalcard{padding:14px 18px}
+.goalrow{display:flex;gap:14px;align-items:flex-start}
+.goalflame{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,var(--deep),var(--emerald));display:flex;align-items:center;justify-content:center}
+.goalflame svg{width:30px;height:30px}
+.goalrow b{font-size:17px}
+.goalrow p{margin:4px 0 0}

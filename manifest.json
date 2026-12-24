@@ -1,0 +1,26 @@
+{
+  "background_color": "#faf6ec",
+  "description": "A free bilingual (English/বাংলা) Duolingo-style game to learn Islam step by step — 59 lessons, book quizzes, every answer with its Quran/hadith reference.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "name": "Our Deen — Learn Islam Step by Step",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "Our Deen",
+  "start_url": ".",
+  "theme_color": "#0b3d2e"
+}

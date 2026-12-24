@@ -10,7 +10,10 @@ A free bilingual (English / বাংলা) Duolingo-style game to learn Islam 
 - Where the schools of thought differ, the question names the school/source it follows and links the other view ("Scholars differ" badge)
 - Hearts, XP, stars, daily streak, Daily Challenge, and a 20-question Final Quiz with an Our Deen Champion certificate
 - **Books tab (learning hub):** quizzes for [Our Boighar](https://mdtowfiqul.github.io/our-boighar/) books inside the same app — one Google login, book XP counts on the same leaderboards as lesson XP, Daily Challenge mixes in questions from books you have finished, deep link `?book=<slug>` opens a book's quiz directly
-- Progress is saved in your browser (localStorage); no account needed
+- **Installable PWA:** add Our Deen to your home screen; lessons and book quizzes work offline after the first load (service worker caches the app shell, `bank.json` and `books.json`)
+- **Daily goal + streak freeze:** finish one lesson, book quiz or Daily Challenge a day (Bangladesh time) to keep your streak; one missed day per week is forgiven automatically
+- **Review Mistakes:** questions you miss collect in a queue — answer one correctly in review (or anywhere) and it leaves the queue
+- Progress is saved in your browser (localStorage); no account needed. Signed in, streak and mistake queue also sync to your account
 - No human faces, no music — soft chime sounds only, with a mute toggle
 
 All questions and explanations are written in original words, grounded in the Quran and hadith references shown with each answer. IslamQA pages are linked as sources for deeper reading; no fatwa text is copied. This game is for learning, not a fatwa — for rulings about your own situation, ask qualified scholars.
@@ -36,3 +39,7 @@ Book quizzes live in `books.json`. To add a newly published Boighar book, append
 ```
 
 Questions come from the book's summary only, in simple Bengali, each with an explanation and a Quran/hadith reference. The Boighar book page links here with `https://mdtowfiqul.github.io/our-deen/?book=<slug>`. Per-book best scores are stored in Firestore under `boards/book-<slug>/entries/<uid>`; combined XP uses the existing period boards.
+
+## Deploying updates (PWA cache)
+
+The service worker (`sw.js`) is network-first for the page and stale-while-revalidate for `app.js`, `style.css`, `bank.json` and `books.json`, so updates roll out on the next visit or two without anyone being stuck on an old version. When you change cached files, bump `CACHE_VERSION` in `sw.js` so old caches are dropped on activate.
