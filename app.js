@@ -13,8 +13,8 @@ function loadState(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
     return Object.assign({xp:0, stars:{}, done:{}, streak:0, best:0, lastDay:null, dailyDay:null,
-      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:"", bookBest:{}, bookDone:{}}, s);
-  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:"",bookBest:{},bookDone:{}}; }
+      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:"", bookBest:{}, bookDone:{}, goalDay:null, freezeUsedWeek:null, mistakesQ:[]}, s);
+  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:"",bookBest:{},bookDone:{},goalDay:null,freezeUsedWeek:null,mistakesQ:[]}; }
 }
 function save(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
 function L(){ return S.lang; }
@@ -22,15 +22,86 @@ function t(en,bn){ return L()==="bn" ? bn : en; }
 function bnDigits(s){ return String(s).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[+d]); }
 function num(n){ return L()==="bn" ? bnDigits(n) : String(n); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function today(){ const {y,m,d}=dhakaDate(); return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
 function dayDiff(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+function weekKeyOf(ds){
+  const d=new Date(ds+"T00:00:00Z"), th=new Date(d);
+  th.setUTCDate(th.getUTCDate()+4-((th.getUTCDay()+6)%7));
+  const y=th.getUTCFullYear();
+  const wk=Math.ceil(((th-new Date(Date.UTC(y,0,1)))/86400000+1)/7);
+  return y+"-W"+String(wk).padStart(2,"0");
+}
+/* Pure streak step: one lesson/book quiz/Daily per Dhaka day keeps the streak;
+   one missed day per week is forgiven by an automatic streak freeze. */
+function streakStep(s, td){
+  let streak=s.streak||0, best=s.best||0, lastDay=s.lastDay||null, freezeUsedWeek=s.freezeUsedWeek||null, usedFreeze=false;
+  if(lastDay!==td){
+    const diff = lastDay ? dayDiff(lastDay, td) : null;
+    if(diff===1) streak+=1;
+    else if(diff===2 && freezeUsedWeek!==weekKeyOf(td)){ streak+=1; freezeUsedWeek=weekKeyOf(td); usedFreeze=true; }
+    else streak=1;
+    lastDay=td;
+  }
+  best=Math.max(best, streak);
+  return {streak, best, lastDay, goalDay:td, freezeUsedWeek, usedFreeze};
+}
 function touchStreak(){
-  const td = today();
-  if(S.lastDay === td) return;
-  if(S.lastDay && dayDiff(S.lastDay, td) === 1) S.streak += 1; else S.streak = 1;
-  S.lastDay = td; S.best = Math.max(S.best, S.streak);
+  const td=today();
+  const r=streakStep(S, td);
+  const {usedFreeze, ...rest}=r;
+  Object.assign(S, rest);
+  if(session && usedFreeze) session.usedFreeze=true;
   if(!S.days.includes(td)) S.days.push(td);
   save();
+}
+function freezeAvailable(){ return S.freezeUsedWeek!==weekKeyOf(today()); }
+function displayStreak(){
+  if(!S.lastDay) return 0;
+  const d=dayDiff(S.lastDay, today());
+  if(d<=1) return S.streak;
+  if(d===2 && freezeAvailable()) return S.streak;
+  return 0;
+}
+function goalDoneToday(){ return S.goalDay===today(); }
+
+/* ---------- review-mistakes queue ---------- */
+const MISTAKE_CAP=100;
+function refKey(r){ return r ? (r.k==="l" ? "l:"+r.id+":"+r.i : r.k==="b" ? "b:"+r.slug+":"+r.i : "f:"+r.i) : ""; }
+function queueAdd(ref){
+  if(!ref) return;
+  const k=refKey(ref);
+  S.mistakesQ=S.mistakesQ.filter(r=>refKey(r)!==k);
+  S.mistakesQ.push(ref);
+  if(S.mistakesQ.length>MISTAKE_CAP) S.mistakesQ=S.mistakesQ.slice(-MISTAKE_CAP);
+}
+function queueRemove(ref){
+  if(!ref) return;
+  const k=refKey(ref);
+  S.mistakesQ=S.mistakesQ.filter(r=>refKey(r)!==k);
+}
+function resolveRef(ref){
+  if(!ref||!BANK) return null;
+  if(ref.k==="l"){ const l=lessonById(ref.id); const q=l&&l.questions[ref.i]; return q?{q,lesson:l,ref}:null; }
+  if(ref.k==="b"){ const b=bookBySlug(ref.slug); const q=b&&b.questions[ref.i]; return q?{q:adaptBookQ(b,q),lesson:null,book:b,ref}:null; }
+  if(ref.k==="f"){ const q=BANK.finalQuiz[ref.i]; return q?{q,lesson:null,ref}:null; }
+  return null;
+}
+function curRef(){
+  if(!session) return null;
+  if(session.mode==="lesson") return {k:"l",id:session.lesson.id,i:session.idx};
+  if(session.mode==="book") return {k:"b",slug:session.book.slug,i:session.idx};
+  if(session.mode==="final") return {k:"f",i:session.idx};
+  const it=session.items&&session.items[session.idx];
+  return (it&&it.ref)||null;
+}
+function startReview(){
+  const items=[];
+  S.mistakesQ=S.mistakesQ.filter(ref=>resolveRef(ref));
+  for(const ref of S.mistakesQ){ if(items.length>=10) break; items.push(resolveRef(ref)); }
+  save();
+  if(!items.length){ render(); return; }
+  session={mode:"review", items, stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
+  render();
 }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
@@ -132,19 +203,45 @@ function signIn(){
 function signOut(){ firebase.auth().signOut().then(()=>{ boardData=null; render(); }); }
 function linkGuestXP(){
   const flag="ourdeen-linked-"+USER.uid;
-  if(localStorage.getItem(flag)) { syncUserDoc(0); return; }
+  if(localStorage.getItem(flag)) { pullUserDoc(); return; }
   localStorage.setItem(flag,"1");
   if(S.xp>0) awardXP(S.xp);
-  else syncUserDoc(0);
+  pullUserDoc();
+}
+let userPulled=false;
+function pullUserDoc(){
+  if(!USER||!DB||userPulled) return;
+  userPulled=true;
+  DB.collection("users").doc(USER.uid).get().then(doc=>{
+    if(!doc.exists){ syncUserDoc(0); return; }
+    const d=doc.data()||{};
+    if((d.best||0)>S.best) S.best=d.best;
+    if(d.lastDay && (!S.lastDay || d.lastDay>S.lastDay)){
+      S.lastDay=d.lastDay; S.streak=d.streak||S.streak;
+      S.goalDay=d.goalDay||S.goalDay;
+      if(d.freezeUsedWeek) S.freezeUsedWeek=d.freezeUsedWeek;
+    }
+    if(Array.isArray(d.mistakesQ)){
+      const have=new Set(S.mistakesQ.map(refKey));
+      d.mistakesQ.forEach(r=>{ if(r&&!have.has(refKey(r))) S.mistakesQ.push(r); });
+      S.mistakesQ=S.mistakesQ.slice(-MISTAKE_CAP);
+    }
+    save(); syncUserDoc(0);
+    if(!session&&BANK) render();
+  }).catch(()=>{});
 }
 function syncUserDoc(add){
   if(!USER||!DB) return;
-  DB.collection("users").doc(USER.uid).set({
+  const doc={
     name:USER.name, photo:USER.photo,
     totalXP: firebase.firestore.FieldValue.increment(add||0),
     lessons: doneCount(), champion: !!S.champion,
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true}).catch(()=>{});
+  };
+  if(S.lastDay){ doc.streak=S.streak; doc.best=S.best; doc.lastDay=S.lastDay;
+    doc.goalDay=S.goalDay; doc.freezeUsedWeek=S.freezeUsedWeek; }
+  if(S.mistakesQ.length||userPulled) doc.mistakesQ=S.mistakesQ.slice(-MISTAKE_CAP);
+  DB.collection("users").doc(USER.uid).set(doc,{merge:true}).catch(()=>{});
 }
 function awardXP(n){
   if(!USER||!DB||!n||n<=0) return;
@@ -197,7 +294,7 @@ function headerHTML(){
     <div class="logo"><svg width="30" height="38" viewBox="0 0 64 84"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/></svg>
     <div>Our Deen<small>${t("LEARN ISLAM STEP BY STEP","ধাপে ধাপে ইসলাম শিখুন")}</small></div></div>
     <div class="topstats">
-      <span class="pill">${ICON.flame} ${num(S.streak)}</span>
+      <span class="pill">${ICON.flame} ${num(displayStreak())}</span>
       <span class="pill">${ICON.star} ${num(S.xp)} XP</span>
       <button class="iconbtn" onclick="toggleLang()">${L()==="bn"?"EN":"বাংলা"}</button>
       <button class="iconbtn" onclick="toggleSound()" aria-label="sound">${S.sound?"♪":"—"}</button>
@@ -228,6 +325,7 @@ function pathHTML(){
     <p>${t(`Walk the path through ${num(total)} lessons in ${num(BANK.units.length)} units. Every answer comes with its reference from the Quran or hadith.`,"১০টি ইউনিটে ৫৯টি পাঠের পথ ধরে এগিয়ে যান। প্রতিটি উত্তরের সঙ্গে থাকবে কুরআন বা হাদিসের তথ্যসূত্র।")}</p>
     <p style="margin-top:6px"><b>${num(dc)}/${num(total)}</b> ${t("lessons complete","পাঠ সম্পন্ন")}</p></div></div>
     <p class="note">${t("A beginner learning game. For deeper study, learn from qualified teachers and books.","এটি নতুনদের শেখার খেলা। গভীর পড়াশোনার জন্য যোগ্য শিক্ষক ও বই থেকে শিখুন।")}</p>`;
+  h += goalCardHTML() + reviewCardHTML() + installCardHTML();
   BANK.units.forEach(u=>{
     const ul = lessons().filter(l=>l.unit===u.id);
     const ud = ul.filter(l=>S.done[l.id]).length;
@@ -312,6 +410,34 @@ function bookBoardHTML(b){
     bookBoard.rows.map((e,i)=>`<div class="brow ${USER&&e.uid===USER.uid?"me":""}"><span class="rk ${i<3?"top":""}">${num(i+1)}</span>${e.photo?`<img class="avatar" src="${esc(e.photo)}" alt="">`:""}<span class="nm">${esc(e.name||"Learner")}${USER&&e.uid===USER.uid?" ("+t("you","আপনি")+")":""}</span><span class="xpv">${num(e.xp||0)}/${num(e.total||b.questions.length)}</span></div>`).join("");
 }
 
+function goalCardHTML(){
+  const done=goalDoneToday(), st=displayStreak();
+  return `<div class="card goalcard"><div class="goalrow"><span class="goalflame">${ICON.flame}</span><div>
+  <b>${num(st)} ${t("day streak","দিনের ধারাবাহিকতা")}</b>
+  <p class="small">${done
+    ? t("Today's goal done — Alhamdulillah! One lesson, book quiz or Daily Challenge a day keeps it alive.","আজকের লক্ষ্য পূরণ হয়েছে — আলহামদুলিল্লাহ! প্রতিদিন একটি পাঠ, বইয়ের কুইজ বা দৈনিক চ্যালেঞ্জই ধারাবাহিকতা ধরে রাখে।")
+    : t("Today's goal: finish one lesson, book quiz or the Daily Challenge.","আজকের লক্ষ্য: একটি পাঠ, বইয়ের কুইজ বা দৈনিক চ্যালেঞ্জ শেষ করুন।")}</p>
+  <p class="small">${freezeAvailable()
+    ? t("Streak freeze ready: one missed day this week will not break your streak.","ধারাবাহিকতা-রক্ষা প্রস্তুত: এই সপ্তাহে একদিন বাদ গেলেও ধারাবাহিকতা ভাঙবে না।")
+    : t("Streak freeze used this week — it returns next week.","এই সপ্তাহের ধারাবাহিকতা-রক্ষা ব্যবহার হয়েছে — আগামী সপ্তাহে আবার পাবেন।")}</p>
+  </div></div></div>`;
+}
+function reviewCardHTML(){
+  const n=S.mistakesQ.length;
+  if(!n) return "";
+  return `<div class="card"><h2>${t("Review Mistakes","ভুল সংশোধন")}</h2>
+  <p>${t(`You have ${num(n)} question(s) waiting for review. Answer one correctly and it leaves the queue.`,"আপনার "+num(n)+"টি প্রশ্ন সংশোধনের অপেক্ষায় আছে। সঠিক উত্তর দিলেই তা তালিকা থেকে চলে যাবে।")}</p>
+  <button class="btn gold" onclick="startReview()">${t("Review now","এখনই সংশোধন করুন")} (${num(Math.min(n,10))})</button></div>`;
+}
+function installCardHTML(){
+  if(isStandalone()) return "";
+  if(deferredPrompt) return `<div class="card"><h2>${t("Install Our Deen","Our Deen ইনস্টল করুন")}</h2>
+  <p>${t("Add Our Deen to your home screen and study offline — lessons and book quizzes work without internet after the first load.","হোম স্ক্রিনে Our Deen যোগ করুন এবং অফলাইনে পড়ুন — প্রথমবার লোডের পর পাঠ ও বইয়ের কুইজ ইন্টারনেট ছাড়াই চলবে।")}</p>
+  <button class="btn" onclick="installApp()">${t("Install app","অ্যাপ ইনস্টল করুন")}</button></div>`;
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return `<div class="card"><h2>${t("Install Our Deen","Our Deen ইনস্টল করুন")}</h2>
+  <p>${t("Tap Share, then 'Add to Home Screen' to install Our Deen and study offline.","Share চাপুন, তারপর ‘Add to Home Screen’ বেছে নিলেই Our Deen ইনস্টল হবে এবং অফলাইনে পড়া যাবে।")}</p></div>`;
+  return "";
+}
 function dailyHTML(){
   if(DB && !USER){
     return `<div class="card center"><h2>${t("Daily Challenge","দৈনিক চ্যালেঞ্জ")}</h2>
@@ -323,7 +449,8 @@ function dailyHTML(){
   const doneToday = S.dailyDay===today();
   return `<div class="card center"><h2>${t("Daily Challenge","দৈনিক চ্যালেঞ্জ")}</h2>
   <p>${t("Five questions from lessons you have completed. Finish today to earn +30 XP and keep your streak alive.","সম্পন্ন পাঠগুলো থেকে পাঁচটি প্রশ্ন। আজ শেষ করলে +৩০ XP পাবেন এবং ধারাবাহিকতা বজায় থাকবে।")}</p>
-  <p><b>${t("Current streak","বর্তমান ধারাবাহিকতা")}: ${num(S.streak)} ${t("day(s)","দিন")}</b></p>
+  <p><b>${t("Current streak","বর্তমান ধারাবাহিকতা")}: ${num(displayStreak())} ${t("day(s)","দিন")}</b></p>
+  <p class="small">${goalDoneToday()?t("Today's goal is done.","আজকের লক্ষ্য পূরণ হয়েছে।"):t("Finishing today's challenge completes today's goal.","আজকের চ্যালেঞ্জ শেষ করলেই আজকের লক্ষ্য পূরণ হবে।")} ${freezeAvailable()?t("Streak freeze ready this week.","এই সপ্তাহে ধারাবাহিকতা-রক্ষা প্রস্তুত।"):t("Streak freeze used this week.","এই সপ্তাহের ধারাবাহিকতা-রক্ষা ব্যবহার হয়েছে।")}</p>
   ${doneToday?`<p class="refline">${t("Today's bonus is collected. You can practise again for fun.","আজকের বোনাস নেওয়া হয়েছে। চাইলে অনুশীলন আবার করতে পারেন।")}</p>`:""}
   <button class="btn gold" onclick="startDaily()">${doneToday?t("Practise again","আবার অনুশীলন করুন"):t("Start today's challenge","আজকের চ্যালেঞ্জ শুরু করুন")}</button></div>`;
 }
@@ -339,13 +466,13 @@ function accountHTML(){
 }
 function progressHTML(){
   const total=lessons().length, dc=doneCount();
-  const last7=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); last7.push({k,on:S.days.includes(k),n:d.getDate()}); }
+  const last7=[]; const baseDay=dhakaDate().date; for(let i=6;i>=0;i--){ const d=new Date(baseDay); d.setUTCDate(d.getUTCDate()-i); const k=d.toISOString().slice(0,10); last7.push({k,on:S.days.includes(k),n:d.getUTCDate()}); }
   let h=`<div class="card"><h2>${t("Your progress","আপনার অগ্রগতি")}</h2>
   <div class="statgrid">
     <div class="stat"><b>${num(S.xp)}</b><span>XP</span></div>
     <div class="stat"><b>${num(dc)}/${num(total)}</b><span>${t("Lessons","পাঠ")}</span></div>
     <div class="stat"><b>${num(starTotal())}/${num(total*3)}</b><span>${t("Stars","তারা")}</span></div>
-    <div class="stat"><b>${num(S.streak)} · ${num(S.best)}</b><span>${t("Streak · Best","ধারাবাহিকতা · সেরা")}</span></div>
+    <div class="stat"><b>${num(displayStreak())} · ${num(S.best)}</b><span>${t("Streak · Best","ধারাবাহিকতা · সেরা")}</span></div>
   </div>
   <p class="center"><b>${t("Last 7 days","গত ৭ দিন")}</b></p>
   <div class="dots">${last7.map(d=>`<span class="dot ${d.on?"on":""}">${num(d.n)}</span>`).join("")}</div>
@@ -357,7 +484,7 @@ function progressHTML(){
   h+=`<div style="margin-top:18px">${confirmReset
     ? `<button class="btn" style="background:var(--bad);box-shadow:0 4px 0 #a52f2f" onclick="doReset()">${t("Tap again to erase all progress","সব অগ্রগতি মুছতে আবার চাপুন")}</button>`
     : `<button class="btn ghost" onclick="confirmReset=true;render()">${t("Reset all progress","সব অগ্রগতি রিসেট করুন")}</button>`}</div></div>`;
-  return h + accountHTML();
+  return h + reviewCardHTML() + accountHTML();
 }
 function aboutHTML(){
   return `<div class="card"><h2>${t("Sources and method","তথ্যসূত্র ও পদ্ধতি")}</h2>
@@ -377,11 +504,11 @@ function openStudy(){ session.showStudy=true; render(); }
 function startDaily(){
   if(DB && !USER){ view="daily"; render(); return; }
   let pool=[];
-  lessons().filter(l=>S.done[l.id]).forEach(l=>l.questions.forEach(q=>pool.push({q,lesson:l})));
-  if(pool.length<5) pool = lessonById("1.1").questions.map(q=>({q,lesson:lessonById("1.1")}));
+  lessons().filter(l=>S.done[l.id]).forEach(l=>l.questions.forEach((q,qi)=>pool.push({q,lesson:l,ref:{k:"l",id:l.id,i:qi}})));
+  if(pool.length<5) pool = lessonById("1.1").questions.map((q,qi)=>({q,lesson:lessonById("1.1"),ref:{k:"l",id:"1.1",i:qi}}));
   // Mix in questions from books whose quiz the learner has finished (max 2 of 5).
   let bookPool=[];
-  BOOKS.filter(b=>S.bookDone[b.slug]).forEach(b=>b.questions.forEach(q=>bookPool.push({q:adaptBookQ(b,q),lesson:null,book:b})));
+  BOOKS.filter(b=>S.bookDone[b.slug]).forEach(b=>b.questions.forEach((q,qi)=>bookPool.push({q:adaptBookQ(b,q),lesson:null,book:b,ref:{k:"b",slug:b.slug,i:qi}})));
   const bookPick=shuffle(bookPool).slice(0, Math.min(2, bookPool.length));
   const qs=shuffle(shuffle(pool).slice(0,5-bookPick.length).concat(bookPick));
   session={mode:"daily", items:qs, stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
@@ -428,7 +555,7 @@ function renderSession(){
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${session.hearts===Infinity?"":`<span class="hearts">♥ ${num(session.hearts)}</span>`}</div>
     ${session.confirmQuit?`<div class="quitbar"><span>${t("Leave this lesson? Progress in it will be lost.","এই পাঠ ছেড়ে যাবেন? এখানকার অগ্রগতি হারিয়ে যাবে।")}</span><button class="qbtn leave" onclick="reallyQuit()">${t("Leave","ছেড়ে যান")}</button><button class="qbtn" onclick="staySession()">${t("Stay","থাকুন")}</button></div>`:""}
-    <p class="qmeta">${session.mode==="final"?t("Final Quiz","ফাইনাল কুইজ"):session.mode==="daily"?t("Daily Challenge","দৈনিক চ্যালেঞ্জ"):session.mode==="book"?esc(session.book.title[L()]||session.book.title.bn):esc(session.lesson.title[L()])} · ${t("Question","প্রশ্ন")} ${num(session.idx+1)}/${num(totalQ())}</p>`;
+    <p class="qmeta">${session.mode==="final"?t("Final Quiz","ফাইনাল কুইজ"):session.mode==="review"?t("Review Mistakes","ভুল সংশোধন"):session.mode==="daily"?t("Daily Challenge","দৈনিক চ্যালেঞ্জ"):session.mode==="book"?esc(session.book.title[L()]||session.book.title.bn):esc(session.lesson.title[L()])} · ${t("Question","প্রশ্ন")} ${num(session.idx+1)}/${num(totalQ())}</p>`;
   if(q.zone==="amber") h+=`<span class="amberbadge">${t("Scholars differ — attributed view","আলেমদের মতভেদ আছে — মতটির সূত্র উল্লেখ করা হয়েছে")}</span>`;
   h += `<div class="qtext">${esc(q.q[L()])}</div>`;
   if(q.type==="mcq"||q.type==="fill"){
@@ -520,10 +647,11 @@ function check(){
 function finishCheck(ok){
   const {q}=curQ();
   session.checked=true; session.lastOk=ok;
-  if(ok){ session.correct++; sfx.good(); }
+  if(ok){ session.correct++; sfx.good(); queueRemove(curRef()); save(); }
   else{
     sfx.bad();
     session.mistakes.push(q);
+    queueAdd(curRef()); save();
     if(session.hearts!==Infinity){ session.hearts--; }
   }
   render();
@@ -550,6 +678,9 @@ function completeSession(){
     if(S.bookBest[b.slug]==null || session.correct>S.bookBest[b.slug]) S.bookBest[b.slug]=session.correct;
     S.bookDone[b.slug]=true; touchStreak(); save(); sfx.win();
     awardXP(gained); awardBookScore(b, session.correct);
+  } else if(session.mode==="review"){
+    const gained=session.correct*2;
+    S.xp += gained; session.gained=gained; save(); sfx.win(); awardXP(gained);
   } else if(session.mode==="daily"){
     const bonus = S.dailyDay===today() ? 0 : 30;
     S.xp += bonus; session.gained=bonus; S.dailyDay=today(); touchStreak(); save(); sfx.win(); awardXP(bonus);
@@ -585,12 +716,21 @@ function renderDone(){
       <button class="btn" onclick="startFinal()">${t("Try the Final Quiz again","ফাইনাল কুইজ আবার দিন")}</button>
       <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div></div>`;
     }
+  } else if(session.mode==="review"){
+    h+=`<div class="card center"><h2>${t("Review complete!","সংশোধন সম্পন্ন!")}</h2>
+    <p><b>+${num(session.gained||0)} XP</b> · ${t("Cleared","সংশোধিত")}: ${num(session.correct)}/${num(totalQ())}</p>
+    <p class="small">${S.mistakesQ.length
+      ? t(`${num(S.mistakesQ.length)} question(s) still waiting — answer them correctly to clear the queue.`,"আরও "+num(S.mistakesQ.length)+"টি প্রশ্ন অপেক্ষায় আছে — সঠিক উত্তর দিয়ে তালিকা শেষ করুন।")
+      : t("Queue clear — Alhamdulillah!","তালিকা খালি — আলহামদুলিল্লাহ!")}</p>
+    ${S.mistakesQ.length?`<button class="btn gold" onclick="startReview()">${t("Review more","আরও সংশোধন করুন")}</button><div style="margin-top:10px"></div>`:""}
+    <button class="btn ghost" onclick="session=null;render()">${t("Back to path","পথে ফিরে যান")}</button></div>`;
   } else if(session.mode==="book"){
     const b=session.book;
     h+=`<div class="card center"><h2>${t("Book quiz complete!","বইয়ের কুইজ সম্পন্ন!")}</h2>
     <p><b>${esc(b.title[L()]||b.title.bn)}</b></p>
     <p><b>+${num(session.gained||0)} XP</b> · ${t("Correct","সঠিক")}: ${num(session.correct)}/${num(totalQ())} · ${t("Streak","ধারাবাহিকতা")}: ${num(S.streak)}</p>
     <p class="small">${t("Your XP was added to the combined leaderboards (Ranks).","আপনার XP সম্মিলিত লিডারবোর্ডে (র‌্যাংক) যোগ হয়েছে।")}</p>
+    ${session.usedFreeze?`<p class="refline">${t("Your streak freeze saved your streak today.","আজ আপনার ধারাবাহিকতা-রক্ষা ধারাবাহিকতা বাঁচিয়ে দিয়েছে।")}</p>`:""}
     ${bookBoardHTML(b)}
     ${session.mistakes.length?mistakesHTML():""}
     <a class="btn gold booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read the next book on Our Boighar","Our Boighar-এ পরের বইটি পড়ুন")}</a>
@@ -599,7 +739,8 @@ function renderDone(){
     const st=session.stars||0;
     h+=`<div class="card center"><h2>${session.mode==="daily"?t("Daily Challenge complete!","দৈনিক চ্যালেঞ্জ সম্পন্ন!"):t("Lesson complete!","পাঠ সম্পন্ন!")}</h2>
     ${session.mode==="lesson"?`<div class="bigstars">${"★".repeat(st)}${"☆".repeat(3-st)}</div>`:""}
-    <p><b>+${num(session.gained||0)} XP</b> · ${t("Correct","সঠিক")}: ${num(session.correct)}/${num(totalQ())} · ${t("Streak","ধারাবাহিকতা")}: ${num(S.streak)}</p>
+    <p><b>+${num(session.gained||0)} XP</b> · ${t("Correct","সঠিক")}: ${num(session.correct)}/${num(totalQ())} · ${t("Streak","ধারাবাহিকতা")}: ${num(displayStreak())}</p>
+    ${session.usedFreeze?`<p class="refline">${t("Your streak freeze saved your streak today.","আজ আপনার ধারাবাহিকতা-রক্ষা ধারাবাহিকতা বাঁচিয়ে দিয়েছে।")}</p>`:""}
     ${session.mistakes.length?mistakesHTML():""}
     <button class="btn" onclick="session=null;render()">${t("Continue","চালিয়ে যান")}</button></div>`;
   }
@@ -631,6 +772,25 @@ function go(v){ view=v; confirmReset=false; render(); }
 function toggleLang(){ S.lang = S.lang==="bn"?"en":"bn"; save(); render(); }
 function toggleSound(){ S.sound=!S.sound; save(); render(); }
 function doReset(){ localStorage.removeItem(LS_KEY); S=loadState(); confirmReset=false; session=null; render(); }
+
+/* ---------- PWA install + offline ---------- */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferredPrompt=e;
+  if(!session&&BANK) render();
+});
+window.addEventListener("appinstalled",()=>{ deferredPrompt=null; if(!session&&BANK) render(); });
+function isStandalone(){
+  return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone===true;
+}
+function installApp(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; if(BANK) render(); }).catch(()=>{});
+}
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
 
 /* ---------- boot ---------- */
 initFirebase();
