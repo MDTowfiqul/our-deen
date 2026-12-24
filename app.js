@@ -268,8 +268,8 @@ function loadBoard(){
 function authHTML(){
   if(!DB) return "";
   if(USER){
-    const first=esc((USER.name||"").split(" ")[0]);
-    return `<span class="userchip">${USER.photo?`<img class="avatar" src="${esc(USER.photo)}" alt="">`:""}<span class="nm2">${first}</span><button onclick="signOut()">${t("Sign out","সাইন আউট")}</button></span>`;
+    const initial=esc(((USER.name||"").trim().charAt(0)||"U").toUpperCase());
+    return `<button class="avatarbtn" onclick="go('progress')" aria-label="${t("Your account","আপনার অ্যাকাউন্ট")}" title="${esc(USER.name||"")}">${USER.photo?`<img class="avatar" src="${esc(USER.photo)}" alt="">`:`<span class="avatarinit">${initial}</span>`}</button>`;
   }
   return `<button class="authbtn" onclick="signIn()">${G_SVG}${t("Sign in","সাইন ইন")}</button>`;
 }
@@ -290,14 +290,13 @@ function boardsHTML(){
 /* ---------- rendering ---------- */
 const app = document.getElementById("app");
 function headerHTML(){
-  return `<header class="top"><div class="toprow">
-    <div class="logo"><svg width="30" height="38" viewBox="0 0 64 84"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/></svg>
+  return `<header class="top ${!DB?"noauth":USER?"signed":"guest"}"><div class="toprow">
+    <div class="logo"><svg width="25" height="33" viewBox="0 0 64 84"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/></svg>
     <span class="wordmark">Our Deen</span></div>
     <div class="topstats">
-      <span class="pill">${ICON.flame} ${num(displayStreak())}</span>
-      <span class="pill">${ICON.star} ${num(S.xp)} XP</span>
+      <span class="pill streak" aria-label="${t("Day streak","দিনের ধারাবাহিকতা")}">${ICON.flame}${num(displayStreak())}</span>
+      <span class="pill xp" aria-label="XP">${ICON.star}${num(S.xp)}</span>
       <button class="iconbtn" onclick="toggleLang()">${L()==="bn"?"EN":"বাংলা"}</button>
-      <button class="iconbtn" onclick="toggleSound()" aria-label="sound">${S.sound?"♪":"—"}</button>
       ${authHTML()}
     </div></div></header>`;
 }
@@ -486,6 +485,7 @@ function progressHTML(){
   h+=`<div style="margin-top:18px">${confirmReset
     ? `<button class="btn" style="background:var(--bad);box-shadow:0 4px 0 #a52f2f" onclick="doReset()">${t("Tap again to erase all progress","সব অগ্রগতি মুছতে আবার চাপুন")}</button>`
     : `<button class="btn ghost" onclick="confirmReset=true;render()">${t("Reset all progress","সব অগ্রগতি রিসেট করুন")}</button>`}</div></div>`;
+  h+=`<div class="card"><h2>${t("Settings","সেটিংস")}</h2><div class="setrow"><span>${t("Sound effects","শব্দ")}</span><button class="iconbtn wide" onclick="toggleSound()" aria-label="${t("Toggle sound","শব্দ চালু/বন্ধ")}">${S.sound?t("On ♪","চালু ♪"):t("Off —","বন্ধ —")}</button></div></div>`;
   h+=`<div class="card srccard"><h2>${t("Sources and method","তথ্যসূত্র ও পদ্ধতি")}</h2><p class="small">${t("Where every answer comes from, and how questions where scholars differ are handled.","প্রতিটি উত্তরের সূত্র কোথা থেকে, আর আলেমদের মতভেদের প্রশ্নগুলো কীভাবে সাজানো।")}</p><button class="btn ghost" onclick="go('about')">${t("Read sources","তথ্যসূত্র পড়ুন")}</button></div>`;
   return h + reviewCardHTML() + accountHTML();
 }
