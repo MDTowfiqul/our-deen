@@ -147,3 +147,11 @@ input.namein{width:100%;padding:13px;border:2px solid var(--line);border-radius:
 .studypoint p{margin:0}
 .spnum{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#0e7a5f;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:2px}
 .refline{font-size:.82rem;color:#6b6250;margin-top:4px!important}
+/* books */
+.bookcard{display:flex;gap:14px;align-items:flex-start}
+.bookcover{width:76px;height:108px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:0 0 auto;background:var(--cream)}
+.bookmeta{flex:1;min-width:0}
+.bookmeta h3{margin:0 0 4px;font-size:16.5px;line-height:1.4}
+.bookmeta .btnrow{margin-top:10px}
+.bookmeta .btn{padding:11px;font-size:14.5px}
+a.btn.booklink{text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
