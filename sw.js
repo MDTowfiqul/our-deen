@@ -15,10 +15,8 @@ const PRECACHE = [
   "bank.json",
   "books.json",
   "manifest.json",
-  "icon-192.png",
-  "icon-512.png",
-  "icon-maskable-512.png",
-  "icon-180.png"
+  "icon.svg",
+  "icon-maskable.svg"
 ];
 
 self.addEventListener("install", event => {
