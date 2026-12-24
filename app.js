@@ -128,14 +128,14 @@ const sfx = {
 /* ---------- icons ---------- */
 const LANTERN = `<svg class="noor" width="72" height="92" viewBox="0 0 64 84" aria-hidden="true"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><path d="M32 28c3 4 3 8 0 12-3-4-3-8 0-12z" fill="#fff3c4"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/><path d="M18 78h28" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/></svg>`;
 const ICON = {
-  path:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20c6 0 4-6 8-6s2-6 8-6"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="8" r="1.6" fill="currentColor"/></svg>`,
-  daily:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
-  prog:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>`,
-  about:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>`,
+  path:`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20c6 0 4-6 8-6s2-6 8-6"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="8" r="1.6" fill="currentColor"/></svg>`,
+  daily:`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+  prog:`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>`,
+  about:`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>`,
   flame:`<svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd968"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-3 2 1 4 3.5 4 7a6 6 0 0 1-12 0c0-5 5-7 6-13z"/></svg>`,
   star:`<svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd968"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>`,
-  check:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`,
-  cross:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>`,
+  check:`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`,
+  cross:`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>`,
   lock:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
   book:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>`
 };
@@ -292,7 +292,7 @@ const app = document.getElementById("app");
 function headerHTML(){
   return `<header class="top"><div class="toprow">
     <div class="logo"><svg width="30" height="38" viewBox="0 0 64 84"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/></svg>
-    <div>Our Deen<small>${t("LEARN ISLAM STEP BY STEP","ধাপে ধাপে ইসলাম শিখুন")}</small></div></div>
+    <span class="wordmark">Our Deen</span></div>
     <div class="topstats">
       <span class="pill">${ICON.flame} ${num(displayStreak())}</span>
       <span class="pill">${ICON.star} ${num(S.xp)} XP</span>
@@ -302,8 +302,8 @@ function headerHTML(){
     </div></div></header>`;
 }
 function navHTML(){
-  const items=[["path",ICON.path,t("Path","পথ")],["books",ICON.book,t("Books","বই")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")],["about",ICON.about,t("Sources","তথ্যসূত্র")]];
-  return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${ic}${lb}</button>`).join("")}</div></nav>`;
+  const items=[["path",ICON.path,t("Path","পথ")],["books",ICON.book,t("Books","বই")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")]];
+  return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v||(v==="progress"&&view==="about")?"on":""}" onclick="go('${v}')"><span class="navic">${ic}</span><span class="navlb">${lb}</span></button>`).join("")}</div></nav>`;
 }
 function render(){
   if(session){ renderSession(); return; }
@@ -329,13 +329,15 @@ function pathHTML(){
   BANK.units.forEach(u=>{
     const ul = lessons().filter(l=>l.unit===u.id);
     const ud = ul.filter(l=>S.done[l.id]).length;
-    h += `<div class="unit"><div class="unithead"><span class="num">${t("Unit","ইউনিট")} ${num(u.id)}</span><h2>${esc(u.title[L()])}</h2><span class="cnt">${num(ud)}/${num(ul.length)}</span></div><div class="path">`;
+    h += `<div class="unit"><div class="unithead u${((u.id-1)%5)+1}"><div class="utext"><span class="unum">${t("Unit","ইউনিট")} ${num(u.id)}</span><h2>${esc(u.title[L()])}</h2></div><span class="cnt">${num(ud)}/${num(ul.length)}</span><div class="ubar2"><i style="width:${ul.length?ud/ul.length*100:0}%"></i></div></div><div class="path">`;
     ul.forEach(l=>{
       const idx = lessons().indexOf(l);
       const done = !!S.done[l.id], un = isUnlocked(idx);
       const st = S.stars[l.id]||0;
-      h += `<div class="node ${done?"done":un?"":"locked"}">
-        <button ${un?`onclick="startLesson('${l.id}')"`:"disabled"}>${done?ICON.check:un?num(l.id.split(".")[1]):ICON.lock}</button>
+      const cur = un && !done && !lessons().slice(0,idx).some(x=>!S.done[x.id]);
+      h += `<div class="node ${done?"done":un?"":"locked"} ${cur?"current":""}">
+        ${cur?`<span class="startbubble">${t("START","শুরু")}</span>`:""}
+        <button ${un?`onclick="startLesson('${l.id}')"`:"disabled"} aria-label="${esc(l.title[L()])}">${done?ICON.check:un?num(l.id.split(".")[1]):ICON.lock}</button>
         <div class="stars">${done?"★".repeat(st)+"☆".repeat(3-st):""}</div>
         <div class="lbl">${esc(l.title[L()])}</div></div>`;
     });
@@ -484,6 +486,7 @@ function progressHTML(){
   h+=`<div style="margin-top:18px">${confirmReset
     ? `<button class="btn" style="background:var(--bad);box-shadow:0 4px 0 #a52f2f" onclick="doReset()">${t("Tap again to erase all progress","সব অগ্রগতি মুছতে আবার চাপুন")}</button>`
     : `<button class="btn ghost" onclick="confirmReset=true;render()">${t("Reset all progress","সব অগ্রগতি রিসেট করুন")}</button>`}</div></div>`;
+  h+=`<div class="card srccard"><h2>${t("Sources and method","তথ্যসূত্র ও পদ্ধতি")}</h2><p class="small">${t("Where every answer comes from, and how questions where scholars differ are handled.","প্রতিটি উত্তরের সূত্র কোথা থেকে, আর আলেমদের মতভেদের প্রশ্নগুলো কীভাবে সাজানো।")}</p><button class="btn ghost" onclick="go('about')">${t("Read sources","তথ্যসূত্র পড়ুন")}</button></div>`;
   return h + reviewCardHTML() + accountHTML();
 }
 function aboutHTML(){
@@ -551,7 +554,7 @@ function renderSession(){
   if(session.stage==="failed"){ renderFailed(); return; }
   const {q} = curQ();
   const pct = Math.round(session.idx/totalQ()*100);
-  let h = `<div class="ltop"><button class="xbtn" onclick="quitSession()">✕</button>
+  let h = `<div class="lessonwrap"><div class="ltop"><button class="xbtn" onclick="quitSession()">✕</button>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${session.hearts===Infinity?"":`<span class="hearts">♥ ${num(session.hearts)}</span>`}</div>
     ${session.confirmQuit?`<div class="quitbar"><span>${t("Leave this lesson? Progress in it will be lost.","এই পাঠ ছেড়ে যাবেন? এখানকার অগ্রগতি হারিয়ে যাবে।")}</span><button class="qbtn leave" onclick="reallyQuit()">${t("Leave","ছেড়ে যান")}</button><button class="qbtn" onclick="staySession()">${t("Stay","থাকুন")}</button></div>`:""}
@@ -576,9 +579,10 @@ function renderSession(){
   }
   if(!session.checked && q.type!=="match"){
     const canCheck = q.type==="order" ? (session.order && session.order.placed.length===q.items.en.length) : session.sel!==null;
-    h += `<div style="margin-top:18px"><button class="btn" ${canCheck?"":"disabled"} onclick="check()">${t("Check","যাচাই করুন")}</button></div>`;
+    h += `<div class="checkbar"><div class="inner"><button class="btn ${canCheck?"":"btn-disabled"}" ${canCheck?"":"disabled"} onclick="check()">${t("Check","যাচাই করুন")}</button></div></div>`;
   }
   if(session.checked) h += feedbackHTML(q);
+  h += `</div>`;
   app.innerHTML = h;
 }
 function matchHTML(q){
