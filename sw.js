@@ -20,7 +20,7 @@
    messages any waiting worker to skip, and reloads once on
    controllerchange — so a merge auto-applies without clearing site data. */
 "use strict";
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v8";
 const CACHE = "our-deen-" + CACHE_VERSION;
 const PRECACHE = [
   "./",
