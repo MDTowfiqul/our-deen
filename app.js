@@ -293,12 +293,11 @@ function headerHTML(){
   return `<header class="top ${!DB?"noauth":USER?"signed":"guest"}"><div class="toprow">
     <div class="logo"><svg width="25" height="33" viewBox="0 0 64 84"><rect x="24" y="2" width="16" height="6" rx="2" fill="#c9a227"/><path d="M20 10h24l5 40c0 8-9 13-17 13S15 58 15 50z" fill="#0e7a5f" stroke="#c9a227" stroke-width="2"/><circle cx="32" cy="36" r="10" fill="#ffd968"/><rect x="22" y="66" width="20" height="5" rx="2" fill="#c9a227"/></svg>
     <span class="wordmark"><span>Our</span><span>Deen</span></span></div>
-    <div class="topstats">
-      <span class="pill streak" aria-label="${t("Day streak","দিনের ধারাবাহিকতা")}">${ICON.flame}${num(displayStreak())}</span>
+    <span class="pill streak" aria-label="${t("Day streak","দিনের ধারাবাহিকতা")}">${ICON.flame}${num(displayStreak())}</span>
       <span class="pill xp" aria-label="XP">${ICON.star}${num(S.xp)}</span>
       <button class="iconbtn" onclick="toggleLang()">${L()==="bn"?"EN":"বাংলা"}</button>
-      ${authHTML()}
-    </div></div></header>`;
+    ${authHTML()}
+    </div></header>`;
 }
 function navHTML(){
   const items=[["path",ICON.path,t("Path","পথ")],["books",ICON.book,t("Books","বই")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")]];

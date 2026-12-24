@@ -33,7 +33,7 @@ header.top{
   padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
   background:var(--cream);border-bottom:2px solid var(--line);
 }
-.toprow{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;flex-wrap:nowrap}
 .logo{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}
 .logo svg{width:25px;height:33px;flex:0 0 auto}
 /* stacked lockup beside the lantern: balanced left block at phone widths
@@ -41,7 +41,7 @@ header.top{
 .wordmark{display:flex;flex-direction:column;font-weight:900;font-size:13.5px;line-height:1.08;
   color:var(--deep);letter-spacing:.1px;white-space:nowrap}
 header.top.guest .wordmark{display:none}
-.topstats{margin-left:auto;display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
+.topstats{margin-left:0;display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
 .pill{display:flex;align-items:center;gap:3px;font-weight:900;font-size:13.5px;color:var(--ink);flex:0 0 auto;
   background:#fff;border:2px solid var(--line);border-bottom-width:3px;border-radius:999px;padding:3px 9px;white-space:nowrap;min-height:40px}
 .pill svg{width:17px;height:17px;flex:0 0 auto}
@@ -76,14 +76,9 @@ header.top.guest .wordmark{display:none}
   .wordmark{display:none}
 }
 @media (max-width:400px){
-  header.top{padding-left:calc(9px + env(safe-area-inset-left));padding-right:calc(9px + env(safe-area-inset-right))}
-  .logo svg{width:22px;height:29px}
-  .pill{padding:3px 6px}
   .pill svg{width:16px;height:16px}
   .iconbtn{min-width:40px}
-  .authbtn{padding:6px 8px}
   .authbtn svg{display:none}
-  .topstats{gap:4px}
 }
 @media (max-width:340px){
   header.top{padding-left:calc(6px + env(safe-area-inset-left));padding-right:calc(6px + env(safe-area-inset-right))}
@@ -207,7 +202,6 @@ header.top.guest .wordmark{display:none}
   .logo svg{width:23px;height:30px}
   .pill{padding:3px 7px}
   .authbtn{padding:6px 9px}
-  .topstats{gap:5px}
 }
 @media (max-width:340px){
   .authbtn svg{display:none}
@@ -303,7 +297,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;
 /* symmetric 8px wrap inset: first/last active pills sit equally inside
    both screen edges (2px read as flush/past the left edge in device QA);
    button side padding removed so labels keep (and gain) room */
-nav.bottom .wrap{display:flex;width:100%;min-width:0;max-width:560px;padding:6px 8px 4px}
+nav.bottom .wrap{display:flex;width:100%;min-width:0;max-width:560px;margin:0 auto;padding:6px 8px 4px}
 nav.bottom button{flex:1 1 0;min-width:0;max-width:20%;background:none;border:2px solid transparent;border-radius:16px;
   padding:7px 0 6px;font-size:clamp(9.5px,2.8vw,11.5px);font-weight:800;color:#a39a80;line-height:1.35;
   letter-spacing:-.3px;
