@@ -269,7 +269,7 @@ function authHTML(){
   if(!DB) return "";
   if(USER){
     const first=esc((USER.name||"").split(" ")[0]);
-    return `<span class="userchip">${USER.photo?`<img class="avatar" src="${esc(USER.photo)}" alt="">`:""}${first}<button onclick="signOut()">${t("Sign out","সাইন আউট")}</button></span>`;
+    return `<span class="userchip">${USER.photo?`<img class="avatar" src="${esc(USER.photo)}" alt="">`:""}<span class="nm2">${first}</span><button onclick="signOut()">${t("Sign out","সাইন আউট")}</button></span>`;
   }
   return `<button class="authbtn" onclick="signIn()">${G_SVG}${t("Sign in","সাইন ইন")}</button>`;
 }
