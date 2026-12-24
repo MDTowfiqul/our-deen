@@ -26,57 +26,80 @@ button{font-family:inherit;cursor:pointer}
 a{color:var(--green)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 
-/* ---------- top bar (single row, never overlaps) ---------- */
+/* ---------- top bar (ONE row at every phone width, never wraps) ---------- */
 header.top{
   position:sticky;top:0;z-index:30;
   margin:0 calc(-16px - env(safe-area-inset-right)) 0 calc(-16px - env(safe-area-inset-left));
-  padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left));
+  padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
   background:var(--cream);border-bottom:2px solid var(--line);
 }
-.toprow{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.wordmark{font-weight:900;font-size:20px;color:var(--deep);letter-spacing:.2px;white-space:nowrap}
-.topstats{margin-left:auto;display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
-.pill{display:flex;align-items:center;gap:4px;font-weight:900;font-size:14px;color:var(--ink);
-  background:#fff;border:2px solid var(--line);border-bottom-width:3px;border-radius:999px;padding:4px 10px;white-space:nowrap;min-height:40px}
-.iconbtn{background:#fff;border:2px solid var(--line);border-bottom-width:3px;color:var(--green);
-  border-radius:999px;padding:5px 10px;font-weight:900;font-size:13px;white-space:nowrap;min-height:40px;min-width:40px}
+.toprow{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:7px;flex:0 0 auto;min-width:0}
+.logo svg{width:25px;height:33px;flex:0 0 auto}
+.wordmark{display:none;font-weight:900;font-size:18px;color:var(--deep);letter-spacing:.2px;white-space:nowrap}
+.topstats{margin-left:auto;display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
+.pill{display:flex;align-items:center;gap:3px;font-weight:900;font-size:13.5px;color:var(--ink);flex:0 0 auto;
+  background:#fff;border:2px solid var(--line);border-bottom-width:3px;border-radius:999px;padding:3px 9px;white-space:nowrap;min-height:40px}
+.pill svg{width:17px;height:17px;flex:0 0 auto}
+.pill.streak svg{fill:#f07f13}
+.pill.xp svg{fill:var(--gold-d)}
+.iconbtn{background:#fff;border:2px solid var(--line);border-bottom-width:3px;color:var(--green);flex:0 0 auto;
+  border-radius:999px;padding:4px 8px;font-weight:900;font-size:13px;white-space:nowrap;min-height:40px;min-width:42px}
+.iconbtn.wide{min-width:86px}
 .iconbtn:active,.pill:active{transform:translateY(1px)}
-.authbtn{display:flex;align-items:center;gap:6px;background:var(--green);color:#fff;border:none;
-  border-radius:999px;padding:7px 13px;font-weight:900;font-size:13px;box-shadow:0 3px 0 var(--green-d);white-space:nowrap;min-height:40px}
+.authbtn{display:flex;align-items:center;gap:5px;background:var(--green);color:#fff;border:none;flex:0 0 auto;
+  border-radius:999px;padding:6px 10px;font-weight:900;font-size:13px;box-shadow:0 3px 0 var(--green-d);white-space:nowrap;min-height:40px}
+.authbtn svg{width:16px;height:16px;flex:0 0 auto}
 .authbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--green-d)}
-.avatar{width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#fff;flex:0 0 auto}
-.userchip{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);
-  border-radius:999px;padding:2px 4px 2px 2px;font-weight:800;font-size:13px;max-width:150px;min-height:40px}
-.userchip .nm2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.userchip button{background:none;border:none;color:var(--muted);font-weight:900;font-size:11px;padding:8px 5px;white-space:nowrap;flex:0 0 auto}
-@media (max-width:430px){
-  .wordmark{display:none}
-  .pill{padding:4px 7px;font-size:13px}
-  .iconbtn{padding:5px 7px}
-  .authbtn{padding:7px 10px}
-  .userchip{max-width:118px}
+.avatar{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#fff;flex:0 0 auto}
+.avatarbtn{flex:0 0 auto;width:40px;height:40px;padding:2px;border:2px solid var(--line);border-bottom-width:3px;
+  border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.avatarbtn:active{transform:translateY(1px)}
+.avatarbtn .avatar{width:30px;height:30px;border:none}
+.avatarinit{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:15px}
+@media (min-width:440px){
+  header.top.signed .wordmark,header.top.noauth .wordmark{display:inline}
+}
+@media (min-width:480px){
+  header.top.guest .wordmark{display:inline}
+}
+@media (max-width:400px){
+  header.top{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+  .logo svg{width:23px;height:30px}
+  .pill{padding:3px 7px}
+  .authbtn{padding:6px 9px}
+  .topstats{gap:5px}
+}
+@media (max-width:340px){
+  .authbtn svg{display:none}
+  header.top{padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}
+  .logo svg{width:22px;height:29px}
+  .pill{padding:3px 6px;font-size:13px}
+  .iconbtn{padding:4px 7px;min-width:38px;font-size:12.5px}
+  .authbtn{padding:6px 8px;font-size:12.5px;gap:4px}
   .topstats{gap:5px}
 }
 
 /* ---------- hero ---------- */
-.hero{margin:18px 0 4px;background:linear-gradient(150deg,var(--deep),var(--green));
-  border-radius:24px;padding:20px;color:#fff;box-shadow:0 5px 0 var(--green-d),var(--shadow);
-  display:flex;gap:16px;align-items:center}
+.hero{margin:14px 0 2px;background:linear-gradient(150deg,var(--deep),var(--green));
+  border-radius:24px;padding:16px;color:#fff;box-shadow:0 5px 0 var(--green-d),var(--shadow);
+  display:flex;gap:13px;align-items:center}
 .hero>div{min-width:0}
-.hero h1{margin:0 0 6px;font-size:clamp(18px,5.4vw,21px);line-height:1.4;font-weight:900;overflow-wrap:break-word}
-.hero p{margin:0;color:#d9f3e8;font-size:14.5px;line-height:1.6;overflow-wrap:break-word}
+.hero h1{margin:0 0 5px;font-size:clamp(17px,5vw,20px);line-height:1.38;font-weight:900;overflow-wrap:break-word}
+.hero p{margin:0;color:#d9f3e8;font-size:14px;line-height:1.55;overflow-wrap:break-word}
+.hero .noor{flex:0 0 auto;width:62px;height:auto;animation:glow 2.6s ease-in-out infinite}
 @media (max-width:400px){
-  .hero{padding:16px;gap:12px}
-  .hero .noor{width:54px;height:auto}
+  .hero{padding:14px;gap:11px}
+  .hero .noor{width:52px}
 }
-.hero .noor{flex:0 0 auto;animation:glow 2.6s ease-in-out infinite}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,217,104,.5))}50%{filter:drop-shadow(0 0 15px rgba(255,217,104,.95))}}
-.note{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 8px 0;line-height:1.55}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:8px 6px 0;line-height:1.5}
 
 /* ---------- cards & chunky buttons ---------- */
 .card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:20px;margin:16px 0}
+  box-shadow:var(--shadow);padding:18px;margin:14px 0}
 .card h2{margin:0 0 8px;font-size:clamp(18px,5vw,20px);font-weight:900;line-height:1.4;overflow-wrap:break-word}
 .card p{line-height:1.65;margin:8px 0;font-size:15.5px;overflow-wrap:break-word}
 .btn{display:block;width:100%;border:none;border-radius:16px;padding:15px 14px;
@@ -102,19 +125,19 @@ header.top{
 .refline{font-size:13.5px;color:var(--deep);font-weight:800}
 
 /* ---------- streak / goal / install / review cards ---------- */
-.goalcard{padding:18px 20px}
-.goalrow{display:flex;gap:14px;align-items:center;min-width:0}
-.goalflame{flex:0 0 auto;width:58px;height:58px;border-radius:50%;
+.goalcard{padding:15px 16px}
+.goalrow{display:flex;gap:12px;align-items:center;min-width:0}
+.goalflame{flex:0 0 auto;width:50px;height:50px;border-radius:50%;
   background:linear-gradient(160deg,#ffb03a,#f07f13);box-shadow:0 4px 0 #c25e08;
   display:flex;align-items:center;justify-content:center}
-.goalflame svg{width:32px;height:32px}
+.goalflame svg{width:28px;height:28px}
 .goalrow>div{min-width:0}
-.goalrow b{font-size:18px;font-weight:900;line-height:1.35;display:block}
+.goalrow b{font-size:17px;font-weight:900;line-height:1.35;display:block}
 .goalrow p{margin:3px 0 0;overflow-wrap:break-word}
 
 /* ---------- units & winding path ---------- */
-.unit{margin:26px 0 6px}
-.unithead{border-radius:var(--r);padding:16px 18px 14px;color:#fff;
+.unit{margin:20px 0 4px}
+.unithead{border-radius:var(--r);padding:14px 16px 12px;color:#fff;
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .unithead.u1{background:var(--green);box-shadow:0 5px 0 var(--green-d)}
 .unithead.u2{background:#12808a;box-shadow:0 5px 0 #0b5a61}
@@ -128,8 +151,8 @@ header.top{
   border-radius:999px;padding:4px 12px;white-space:nowrap}
 .ubar2{flex-basis:100%;height:10px;background:rgba(0,0,0,.22);border-radius:999px;overflow:hidden}
 .ubar2 i{display:block;height:100%;background:var(--gold2);border-radius:999px;transition:width .4s}
-.path{position:relative;padding:18px 0 6px}
-.node{position:relative;display:flex;flex-direction:column;align-items:center;margin:10px 0 18px}
+.path{position:relative;padding:14px 0 4px}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;margin:8px 0 14px}
 .node:nth-child(4n+1){transform:translateX(-64px)}
 .node:nth-child(4n+2){transform:translateX(0)}
 .node:nth-child(4n+3){transform:translateX(64px)}
@@ -166,7 +189,15 @@ header.top{
   .node:nth-child(4n+3){transform:translateX(44px)}
   .node button{width:72px;height:72px}
 }
+@media (max-width:400px){
+  header.top{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+  .logo svg{width:23px;height:30px}
+  .pill{padding:3px 7px}
+  .authbtn{padding:6px 9px}
+  .topstats{gap:5px}
+}
 @media (max-width:340px){
+  .authbtn svg{display:none}
   .node:nth-child(4n+1){transform:translateX(-36px)}
   .node:nth-child(4n+3){transform:translateX(36px)}
   .node button{width:68px;height:68px}
