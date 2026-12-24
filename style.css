@@ -300,14 +300,14 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;
   border-top:2px solid var(--line);display:flex;justify-content:center;
   padding-bottom:env(safe-area-inset-bottom);
   padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-nav.bottom .wrap{display:flex;width:100%;max-width:560px;padding:6px 4px 4px}
-nav.bottom button{flex:1;min-width:0;background:none;border:2px solid transparent;border-radius:16px;
-  padding:7px 0 6px;font-size:clamp(10px,3vw,12px);font-weight:900;color:#a39a80;line-height:1.35;
-  letter-spacing:-.2px;
+nav.bottom .wrap{display:flex;width:100%;min-width:0;max-width:560px;padding:6px 2px 4px}
+nav.bottom button{flex:1 1 0;min-width:0;max-width:20%;background:none;border:2px solid transparent;border-radius:16px;
+  padding:7px 2px 6px;font-size:clamp(9.5px,2.8vw,11.5px);font-weight:800;color:#a39a80;line-height:1.35;
+  letter-spacing:-.3px;
   display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;justify-content:center}
-nav.bottom .navic{display:flex;line-height:0}
-nav.bottom .navic svg{width:25px;height:25px}
-nav.bottom .navlb{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav.bottom .navic{display:flex;line-height:0;max-width:100%}
+nav.bottom .navic svg{width:24px;height:24px;max-width:100%}
+nav.bottom .navlb{display:block;width:100%;max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.bottom button.on{color:var(--green);background:#e7f5ee;border-color:#bfe6d4}
 nav.bottom button:active{transform:translateY(1px)}
 
