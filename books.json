@@ -1595,6 +1595,314 @@
      "ref": "সূরা ত্বোয়া-হা, আয়াত: ২৫-২৮"
     }
    ]
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-1",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ১ম খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 1"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-1/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-1/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 1,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 150,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-2",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ২য় খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 2"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-2/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-2/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 2,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-3",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৩য় খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 3"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-3/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-3/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 3,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-4",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৪র্থ খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 4"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-4/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-4/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 4,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-5",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৫ম খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 5"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-5/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-5/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 5,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-6",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৬ষ্ঠ খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 6"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-6/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-6/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 6,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-7",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৭ম খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 7"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-7/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-7/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 7,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-8",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৮ম খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 8"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-8/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-8/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 8,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-9",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ৯ম খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 9"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-9/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-9/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 9,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-10",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ১০ম খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 10"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-10/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-10/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 10,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-11",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ১১শ খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 11"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-11/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-11/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 11,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-12",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ১২শ খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 12"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-12/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-12/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 12,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-13",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ১৩শ খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 13"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-13/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-13/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 13,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
+  },
+  {
+   "slug": "al-bidayah-wan-nihayah-vol-14",
+   "title": {
+    "bn": "আল বিদায়া ওয়ান নিহায়া ১৪শ খণ্ড",
+    "en": "Al-Bidayah wan-Nihayah Vol 14"
+   },
+   "author": "ইবনে কাসীর",
+   "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-14/cover.jpg",
+   "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-14/",
+   "series": {
+    "slug": "al-bidayah-wan-nihayah",
+    "title": {
+     "bn": "আল-বিদায়া ওয়ান নিহায়া",
+     "en": "Al-Bidayah wan-Nihayah"
+    },
+    "order": 14,
+    "boigharUrl": "https://mdtowfiqul.github.io/our-boighar/series/al-bidayah-wan-nihayah/"
+   },
+   "remoteQuiz": true,
+   "questionCount": 120,
+   "questions": []
   }
  ]
 }
