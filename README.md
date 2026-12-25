@@ -40,6 +40,10 @@ Book quizzes live in `books.json`. To add a newly published Boighar book, append
 
 Questions come from the book's summary only, in simple Bengali, each with an explanation and a Quran/hadith reference. The Boighar book page links here with `https://mdtowfiqul.github.io/our-deen/?book=<slug>`. Per-book best scores are stored in Firestore under `boards/book-<slug>/entries/<uid>`; combined XP uses the existing period boards.
 
+### Remote (series) book quizzes
+
+Large multi-volume series are not seeded question-by-question. Add a metadata-only entry with `"remoteQuiz": true`, `"questionCount": <n>`, `"questions": []` and an optional `"series": {"slug", "title": {"bn","en"}, "order", "boigharUrl"}` (volumes sharing a series slug are grouped under one expandable series card on the Books tab). Questions are fetched at runtime from the Our Boighar API (`GET /api/quiz/<slug>`), answers are checked server-side (`POST /api/quiz/<slug>/check`, answers never ship to the browser), a stripped copy is kept in the Cache API for offline browsing/Daily, and the learner picks সব প্রশ্ন or one section — per-section boards live under `boards/book-<slug>--s<sectionIndex>/entries/<uid>`. XP is +5 per correct answer the first time a section is finished, +1 on replays. The 14-volume আল-বিদায়া ওয়ান নিহায়া series (1,710 questions) works this way.
+
 ## Deploying updates (PWA cache)
 
 The service worker (`sw.js`) is network-first for the page and stale-while-revalidate for `app.js`, `style.css`, `bank.json` and `books.json`, so updates roll out on the next visit or two without anyone being stuck on an old version. When you change cached files, bump `CACHE_VERSION` in `sw.js` so old caches are dropped on activate.

@@ -4,6 +4,9 @@ const LS_KEY = "ourdeen-v2";
 let BANK = null;
 let BOOKS = [];           // Boighar book quizzes (books.json)
 let bookBoard = null;     // per-book leaderboard cache {slug, rows}
+let openSeries = {};      // expanded series groups on the Books tab
+let remoteQuizCache = {}; // slug -> {sections, questions} fetched from Boighar API
+const BOIGHAR_API = "https://our-boighar-api.towfiqulislam1010.workers.dev";
 let S = loadState();
 let view = "path";           // path | daily | progress | about
 let session = null;          // active lesson/daily/final session
@@ -13,8 +16,8 @@ function loadState(){
   try{
     const s = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
     return Object.assign({xp:0, stars:{}, done:{}, streak:0, best:0, lastDay:null, dailyDay:null,
-      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:"", bookBest:{}, bookDone:{}, goalDay:null, freezeUsedWeek:null, mistakesQ:[]}, s);
-  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:"",bookBest:{},bookDone:{},goalDay:null,freezeUsedWeek:null,mistakesQ:[]}; }
+      days:[], lang:"en", sound:true, finalBest:0, champion:false, name:"", bookBest:{}, bookDone:{}, bookSectionDone:{}, goalDay:null, freezeUsedWeek:null, mistakesQ:[]}, s);
+  }catch(e){ return {xp:0,stars:{},done:{},streak:0,best:0,lastDay:null,dailyDay:null,days:[],lang:"en",sound:true,finalBest:0,champion:false,name:"",bookBest:{},bookDone:{},bookSectionDone:{},goalDay:null,freezeUsedWeek:null,mistakesQ:[]}; }
 }
 function save(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
 function L(){ return S.lang; }
@@ -82,22 +85,26 @@ function queueRemove(ref){
 function resolveRef(ref){
   if(!ref||!BANK) return null;
   if(ref.k==="l"){ const l=lessonById(ref.id); const q=l&&l.questions[ref.i]; return q?{q,lesson:l,ref}:null; }
-  if(ref.k==="b"){ const b=bookBySlug(ref.slug); const q=b&&b.questions[ref.i]; return q?{q:adaptBookQ(b,q),lesson:null,book:b,ref}:null; }
+  if(ref.k==="b"){ const b=bookBySlug(ref.slug); if(!b) return null;
+    const rq=b.remoteQuiz && remoteQuizCache[b.slug];
+    const q=b.remoteQuiz ? (rq&&rq.questions.find(x=>x.index===ref.i)) : b.questions[ref.i];
+    return q?{q:adaptBookQ(b,q),lesson:null,book:b,ref}:null; }
   if(ref.k==="f"){ const q=BANK.finalQuiz[ref.i]; return q?{q,lesson:null,ref}:null; }
   return null;
 }
 function curRef(){
   if(!session) return null;
   if(session.mode==="lesson") return {k:"l",id:session.lesson.id,i:session.idx};
-  if(session.mode==="book") return {k:"b",slug:session.book.slug,i:session.idx};
+  if(session.mode==="book"){ const it=session.items&&session.items[session.idx]; return (it&&it.ref)||{k:"b",slug:session.book.slug,i:session.idx}; }
   if(session.mode==="final") return {k:"f",i:session.idx};
   const it=session.items&&session.items[session.idx];
   return (it&&it.ref)||null;
 }
 function startReview(){
   const items=[];
-  S.mistakesQ=S.mistakesQ.filter(ref=>resolveRef(ref));
-  for(const ref of S.mistakesQ){ if(items.length>=10) break; items.push(resolveRef(ref)); }
+  // Keep refs we cannot resolve yet (remote book quiz not fetched this
+  // session) — dropping them would erase the learner's queue.
+  for(const ref of S.mistakesQ){ if(items.length>=10) break; const r=resolveRef(ref); if(r) items.push(r); }
   save();
   if(!items.length){ render(); return; }
   session={mode:"review", items, stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
@@ -351,11 +358,56 @@ function pathHTML(){
 
 /* ---------- Books (Our Boighar quizzes in the learning hub) ---------- */
 function bookBySlug(slug){ return BOOKS.find(b=>b.slug===slug); }
+function bookQCount(b){ return b.questionCount || (b.questions||[]).length; }
 function adaptBookQ(b,q){
   const bi={en:q.q,bn:q.q};
   return {type:"mcq", q:bi, options:{en:q.options,bn:q.options}, answer:q.answer,
-    explain:{en:q.explain,bn:q.explain}, ref:{en:q.ref,bn:q.ref}, src:b.boigharUrl};
+    explain:{en:q.explain||"",bn:q.explain||""}, ref:{en:q.ref||"",bn:q.ref||""}, src:b.boigharUrl,
+    remote:b.remoteQuiz?{slug:b.slug,index:(q.index!=null?q.index:null),section:q.section||""}:null};
 }
+/* Remote book quizzes (e.g. the 14-volume Al-Bidayah series) are NOT
+   seeded into books.json: questions are fetched from the Our Boighar API
+   at runtime (GET /api/quiz/<slug>), answers never ship to the browser
+   and each answer is checked server-side (POST /api/quiz/<slug>/check),
+   exactly like the Boighar quiz page. A stripped copy (sections +
+   questions, no chapter summaries) is kept in the Cache API so a volume
+   opened once stays available offline for browsing/Daily; checking an
+   answer still needs the network, same as on Boighar. */
+function fetchRemoteQuiz(b, cacheFirst){
+  if(remoteQuizCache[b.slug]) return Promise.resolve(remoteQuizCache[b.slug]);
+  const url = BOIGHAR_API + "/api/quiz/" + encodeURIComponent(b.slug);
+  const fromCache = () => ("caches" in window)
+    ? caches.open("our-deen-bookquiz-v1").then(c=>c.match(url)).then(r=>r?r.json():null).catch(()=>null)
+    : Promise.resolve(null);
+  const fromNetwork = () => fetch(url).then(r=>{
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(d=>{
+      const slim = {sections:d.sections||[], questions:d.questions||[]};
+      if("caches" in window){
+        caches.open("our-deen-bookquiz-v1")
+          .then(c=>c.put(url, new Response(JSON.stringify(slim),{headers:{"Content-Type":"application/json"}})))
+          .catch(()=>{});
+      }
+      return slim;
+    });
+  const first = cacheFirst ? fromCache().then(c=>c||fromNetwork())
+                           : fromNetwork().catch(()=>fromCache().then(c=>{ if(c) return c; throw new Error("offline"); }));
+  return first.then(d=>{ remoteQuizCache[b.slug]=d; return d; });
+}
+function bookCardHTML(b){
+  const best=S.bookBest[b.slug];
+  return `<div class="card bookcard">
+      <img class="bookcover" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="bookmeta"><h3>${esc(b.title[L()]||b.title.bn)}</h3>
+      <p class="small">${esc(b.author||"")}</p>
+      <p class="small"><b>${num(bookQCount(b))}</b> ${t("questions","টি প্রশ্ন")}${best!=null?` · ${t("Best","সেরা")}: <b>${num(best)}/${num(bookQCount(b))}</b>`:""}</p>
+      <div class="btnrow">
+        <button class="btn" onclick="startBookQuiz('${b.slug}')">${best!=null||S.bookDone[b.slug]?t("Play again","আবার খেলুন"):t("Take the quiz","কুইজ দিন")}</button>
+        <a class="btn ghost booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
+      </div></div></div>`;
+}
+function toggleSeries(key){ openSeries[key]=!openSeries[key]; render(); }
 function booksHTML(){
   let h=`<div class="card"><h2>${t("Book quizzes","বইয়ের কুইজ")}</h2>
   <p>${t("Read a book on Our Boighar, then take its quiz here. Book XP counts on the same leaderboards as lesson XP — one rank for all your learning.","Our Boighar-এ বই পড়ুন, তারপর এখানে তার কুইজ দিন। বইয়ের XP পাঠের XP-এর সঙ্গেই একই লিডারবোর্ডে গণনা হয় — সব শেখার জন্য একটাই র‌্যাংক।")}</p></div>`;
@@ -363,51 +415,119 @@ function booksHTML(){
     h+=`<div class="card center"><p>${t("No book quizzes yet. They will appear here as books are published on Our Boighar.","এখনো কোনো বইয়ের কুইজ নেই। Our Boighar-এ বই প্রকাশিত হলে এখানে আসবে।")}</p></div>`;
     return h;
   }
-  h+=BOOKS.map(b=>{
-    const best=S.bookBest[b.slug];
-    return `<div class="card bookcard">
-      <img class="bookcover" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
-      <div class="bookmeta"><h3>${esc(b.title[L()]||b.title.bn)}</h3>
+  const seenSeries = new Set();
+  BOOKS.forEach(b=>{
+    if(!b.series){ h+=bookCardHTML(b); return; }
+    const key=b.series.slug;
+    if(seenSeries.has(key)) return;
+    seenSeries.add(key);
+    const vols=BOOKS.filter(x=>x.series&&x.series.slug===key)
+      .sort((a,c)=>(a.series.order||0)-(c.series.order||0));
+    const totalQ=vols.reduce((n,x)=>n+bookQCount(x),0);
+    const doneVols=vols.filter(x=>S.bookDone[x.slug]).length;
+    const open=!!openSeries[key];
+    h+=`<div class="card bookcard seriescard">
+      <img class="bookcover" src="${esc(vols[0].cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="bookmeta"><h3>${esc(b.series.title[L()]||b.series.title.bn)}</h3>
       <p class="small">${esc(b.author||"")}</p>
-      <p class="small"><b>${num(b.questions.length)}</b> ${t("questions","টি প্রশ্ন")}${best!=null?` · ${t("Best","সেরা")}: <b>${num(best)}/${num(b.questions.length)}</b>`:""}</p>
+      <p class="small"><b>${num(vols.length)}</b> ${t("volumes","টি খণ্ড")} · <b>${num(totalQ)}</b> ${t("questions","টি প্রশ্ন")}${doneVols?` · ${t("started","শুরু করেছেন")} ${num(doneVols)}/${num(vols.length)}`:""}</p>
       <div class="btnrow">
-        <button class="btn" onclick="startBookQuiz('${b.slug}')">${best!=null?t("Play again","আবার খেলুন"):t("Take the quiz","কুইজ দিন")}</button>
-        <a class="btn ghost booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
+        <button class="btn" onclick="toggleSeries('${key}')" aria-expanded="${open}">${open?t("Hide volumes","খণ্ডগুলো লুকান"):t("Show volumes","খণ্ডগুলো দেখুন")}</button>
+        <a class="btn ghost booklink" href="${esc(b.series.boigharUrl||b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
       </div></div></div>`;
-  }).join("");
+    if(open) h+=vols.map(bookCardHTML).join("");
+  });
   return h;
 }
 function startBookQuiz(slug){
   const b=bookBySlug(slug); if(!b) return;
-  session={mode:"book", book:b, items:b.questions.map(q=>({q:adaptBookQ(b,q),lesson:null})),
-    stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false,
+  bookBoard=null;
+  if(b.remoteQuiz){
+    session={mode:"book", book:b, stage:"sections", loading:true, error:null, remote:null,
+      items:[], idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false,
+      match:null, order:null, startedAt:Date.now()};
+    render();
+    fetchRemoteQuiz(b).then(d=>{
+      if(session&&session.mode==="book"&&session.book.slug===slug&&session.stage==="sections"){
+        session.remote=d; session.loading=false; render();
+      }
+    }).catch(()=>{
+      if(session&&session.mode==="book"&&session.book.slug===slug&&session.stage==="sections"){
+        session.loading=false; session.error=true; render();
+      }
+    });
+    return;
+  }
+  session={mode:"book", book:b, section:"", sectionIdx:-1, boardKey:slug,
+    items:b.questions.map((q,qi)=>({q:adaptBookQ(b,q),lesson:null,book:b,ref:{k:"b",slug:b.slug,i:qi}})),
+    stage:"q", idx:0, hearts:Infinity, correct:0, correctBySection:{}, mistakes:[], sel:null, checked:false,
     match:null, order:null, startedAt:Date.now()};
+  render();
+}
+function startRemoteSection(sectionIdx){
+  const b=session.book, d=session.remote;
+  if(!b||!d) return;
+  const secs=d.sections||[];
+  const name=sectionIdx>=0&&secs[sectionIdx]?secs[sectionIdx].name:"";
+  const qs=d.questions.filter(q=>!name||q.section===name);
+  session.section=name; session.sectionIdx=sectionIdx;
+  session.boardKey=sectionIdx>=0?b.slug+"--s"+sectionIdx:b.slug;
+  session.items=qs.map(q=>({q:adaptBookQ(b,q),lesson:null,book:b,ref:{k:"b",slug:b.slug,i:q.index}}));
+  session.stage="q"; session.idx=0; session.correct=0; session.correctBySection={};
+  session.mistakes=[]; session.sel=null; session.checked=false; session.optOrder=null;
+  session.startedAt=Date.now();
   bookBoard=null;
   render();
 }
-function loadBookBoard(slug){
-  if(!DB) return;
-  DB.collection("boards").doc("book-"+slug).collection("entries").orderBy("xp","desc").limit(10).get()
-    .then(snap=>{ bookBoard={slug, rows:snap.docs.map(d=>({uid:d.id,...d.data()}))};
-      if(session&&session.mode==="book"&&session.stage==="done") render(); })
-    .catch(()=>{ bookBoard={slug, rows:[]}; });
+function renderBookSections(){
+  const b=session.book;
+  let h=headerHTML()+`<div class="card bookcard">
+    <img class="bookcover" src="${esc(b.cover)}" alt="" onerror="this.style.display='none'">
+    <div class="bookmeta"><h3>${esc(b.title[L()]||b.title.bn)}</h3>
+    <p class="small">${esc(b.author||"")}</p>
+    <p class="small"><b>${num(bookQCount(b))}</b> ${t("questions","টি প্রশ্ন")}</p></div></div>`;
+  if(session.loading){
+    h+=`<div class="card center"><p>${t("Loading quiz…","কুইজ লোড হচ্ছে…")}</p></div>`;
+  } else if(session.error||!session.remote){
+    h+=`<div class="card center"><p>${t("The quiz could not be loaded. Check your connection and try again.","কুইজ লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।")}</p>
+    <button class="btn" onclick="startBookQuiz('${b.slug}')">${t("Try again","আবার চেষ্টা করুন")}</button></div>`;
+  } else {
+    const secs=session.remote.sections||[];
+    h+=`<div class="card"><h2>${t("Choose a section","অধ্যায় / বিষয় বেছে কুইজ খেলুন")}</h2>
+    <p class="small">${t("Play the whole book, or just one chapter/topic. Leaderboards are separate for each section.","পুরো বই একসঙ্গে, অথবা শুধু একটি অধ্যায়/বিষয়ের প্রশ্ন। লিডারবোর্ড প্রতিটি অংশের জন্য আলাদা।")}</p>
+    <button class="btn secpick" onclick="startRemoteSection(-1)"><span>${t("All questions","সব প্রশ্ন")}</span><span class="seccount">${num(bookQCount(b))} ${t("questions","টি প্রশ্ন")}</span></button>`+
+    secs.map((s,i)=>`<button class="btn ghost secpick" onclick="startRemoteSection(${i})"><span>${esc(s.name)}</span><span class="seccount">${num(s.count)} ${t("questions","টি প্রশ্ন")}</span></button>`).join("")+
+    `</div>`;
+  }
+  h+=`<div class="card center"><a class="btn ghost booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;view='books';render()">${t("Back to book quizzes","বইয়ের কুইজে ফিরে যান")}</button></div></div>`;
+  app.innerHTML=h+navHTML(); window.scrollTo(0,0);
 }
-function awardBookScore(b, correct){
-  // Per-book board (best score) + combined boards via awardXP.
+function loadBookBoard(key){
+  if(!DB) return;
+  DB.collection("boards").doc("book-"+key).collection("entries").orderBy("xp","desc").limit(10).get()
+    .then(snap=>{ bookBoard={slug:key, rows:snap.docs.map(d=>({uid:d.id,...d.data()}))};
+      if(session&&session.mode==="book"&&session.stage==="done") render(); })
+    .catch(()=>{ bookBoard={slug:key, rows:[]}; });
+}
+function awardBookScore(b, correct, total, boardKey){
+  // Per-book (or per-section) board best score + combined via awardXP.
   if(!USER||!DB) return;
-  const ref=DB.collection("boards").doc("book-"+b.slug).collection("entries").doc(USER.uid);
+  const ref=DB.collection("boards").doc("book-"+(boardKey||b.slug)).collection("entries").doc(USER.uid);
   ref.get().then(doc=>{
     const prev=doc.exists?(doc.data().xp||0):0;
     if(correct>prev) ref.set({name:USER.name, photo:USER.photo, xp:correct,
-      total:b.questions.length, updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      total:total||bookQCount(b), updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
   }).catch(()=>{});
 }
 function bookBoardHTML(b){
   if(!DB) return "";
-  if(!bookBoard||bookBoard.slug!==b.slug){ loadBookBoard(b.slug); return `<p class="center small">${t("Loading book leaderboard…","বইয়ের লিডারবোর্ড লোড হচ্ছে…")}</p>`; }
+  const key=session.boardKey||b.slug;
+  if(!bookBoard||bookBoard.slug!==key){ loadBookBoard(key); return `<p class="center small">${t("Loading book leaderboard…","বইয়ের লিডারবোর্ড লোড হচ্ছে…")}</p>`; }
   if(!bookBoard.rows.length) return `<p class="center small">${t("No scores on this book yet — yours will be first!","এই বইয়ে এখনো কোনো স্কোর নেই — আপনারটাই প্রথম হবে!")}</p>`;
-  return `<p style="text-align:left"><b>${t("This book's leaderboard","এই বইয়ের লিডারবোর্ড")}</b></p>`+
-    bookBoard.rows.map((e,i)=>`<div class="brow ${USER&&e.uid===USER.uid?"me":""}"><span class="rk ${i<3?"top":""}">${num(i+1)}</span>${e.photo?`<img class="avatar" src="${esc(e.photo)}" alt="">`:""}<span class="nm">${esc(e.name||"Learner")}${USER&&e.uid===USER.uid?" ("+t("you","আপনি")+")":""}</span><span class="xpv">${num(e.xp||0)}/${num(e.total||b.questions.length)}</span></div>`).join("");
+  const label=session.section?session.section:t("This book's leaderboard","এই বইয়ের লিডারবোর্ড");
+  return `<p style="text-align:left"><b>${esc(label)} — ${t("leaderboard","লিডারবোর্ড")}</b></p>`+
+    bookBoard.rows.map((e,i)=>`<div class="brow ${USER&&e.uid===USER.uid?"me":""}"><span class="rk ${i<3?"top":""}">${num(i+1)}</span>${e.photo?`<img class="avatar" src="${esc(e.photo)}" alt="">`:""}<span class="nm">${esc(e.name||"Learner")}${USER&&e.uid===USER.uid?" ("+t("you","আপনি")+")":""}</span><span class="xpv">${num(e.xp||0)}/${num(e.total||totalQ())}</span></div>`).join("");
 }
 
 function goalCardHTML(){
@@ -510,7 +630,14 @@ function startDaily(){
   if(pool.length<5) pool = lessonById("1.1").questions.map((q,qi)=>({q,lesson:lessonById("1.1"),ref:{k:"l",id:"1.1",i:qi}}));
   // Mix in questions from books whose quiz the learner has finished (max 2 of 5).
   let bookPool=[];
-  BOOKS.filter(b=>S.bookDone[b.slug]).forEach(b=>b.questions.forEach((q,qi)=>bookPool.push({q:adaptBookQ(b,q),lesson:null,book:b,ref:{k:"b",slug:b.slug,i:qi}})));
+  BOOKS.filter(b=>S.bookDone[b.slug]).forEach(b=>{
+    if(b.remoteQuiz){
+      const d=remoteQuizCache[b.slug];
+      if(d) d.questions.forEach(q=>bookPool.push({q:adaptBookQ(b,q),lesson:null,book:b,ref:{k:"b",slug:b.slug,i:q.index}}));
+    } else {
+      b.questions.forEach((q,qi)=>bookPool.push({q:adaptBookQ(b,q),lesson:null,book:b,ref:{k:"b",slug:b.slug,i:qi}}));
+    }
+  });
   const bookPick=shuffle(bookPool).slice(0, Math.min(2, bookPool.length));
   const qs=shuffle(shuffle(pool).slice(0,5-bookPick.length).concat(bookPick));
   session={mode:"daily", items:qs, stage:"q", idx:0, hearts:Infinity, correct:0, mistakes:[], sel:null, checked:false, match:null, order:null};
@@ -549,6 +676,7 @@ function renderSession(){
       <button class="btn" onclick="beginQuestions()">${t("Start the questions","প্রশ্ন শুরু করুন")}</button>${back}</div>`;
     window.scrollTo(0,0); return;
   }
+  if(session.stage==="sections"){ renderBookSections(); return; }
   if(session.stage==="done"){ renderDone(); return; }
   if(session.stage==="failed"){ renderFailed(); return; }
   const {q} = curQ();
@@ -578,7 +706,7 @@ function renderSession(){
   }
   if(!session.checked && q.type!=="match"){
     const canCheck = q.type==="order" ? (session.order && session.order.placed.length===q.items.en.length) : session.sel!==null;
-    h += `<div class="checkbar"><div class="inner"><button class="btn ${canCheck?"":"btn-disabled"}" ${canCheck?"":"disabled"} onclick="check()">${t("Check","যাচাই করুন")}</button></div></div>`;
+    h += `<div class="checkbar"><div class="inner">${session.checkError?`<p class="small center">${t("Could not verify — check your connection and tap Check again.","যাচাই করা যায়নি — সংযোগ দেখে আবার যাচাই করুন চাপুন।")}</p>`:""}<button class="btn ${canCheck&&!session.checking?"":"btn-disabled"}" ${canCheck&&!session.checking?"":"disabled"} onclick="check()">${session.checking?t("Checking…","যাচাই হচ্ছে…"):t("Check","যাচাই করুন")}</button></div></div>`;
   }
   if(session.checked) h += feedbackHTML(q);
   h += `</div>`;
@@ -626,7 +754,7 @@ function feedbackHTML(q){
   return h;
 }
 function beginQuestions(){ session.stage="q"; render(); }
-function pick(v){ if(session.checked) return; session.sel=v; render(); }
+function pick(v){ if(session.checked||session.checking) return; session.sel=v; session.checkError=false; render(); }
 function matchTap(side,i){
   const m=session.match; if(!m||session.checked) return;
   if(!m.sel){ m.sel={side,i}; m.shake=null; render(); return; }
@@ -641,6 +769,26 @@ function orderAdd(i){ const o=session.order; o.pool=o.pool.filter(x=>x!==i); o.p
 function orderRemove(pos){ const o=session.order; const [i]=o.placed.splice(pos,1); o.pool.push(i); render(); }
 function check(){
   const {q}=curQ();
+  if(q.remote && q.answer==null){
+    if(session.checking) return;
+    session.checking=true; render();
+    fetch(BOIGHAR_API+"/api/quiz/"+encodeURIComponent(q.remote.slug)+"/check",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({index:q.remote.index, answer:session.sel})
+    }).then(r=>r.json().then(d=>{ if(!r.ok) throw new Error(d.error||("HTTP "+r.status)); return d; }))
+    .then(d=>{
+      session.checking=false;
+      q.answer=d.correct_index;
+      q.explain={en:d.explain||"",bn:d.explain||""};
+      if(d.ref) q.ref={en:d.ref,bn:d.ref};
+      finishCheck(!!d.correct);
+    }).catch(()=>{
+      session.checking=false;
+      session.checkError=true;
+      render();
+    });
+    return;
+  }
   let ok=false;
   if(q.type==="mcq"||q.type==="fill") ok = session.sel===q.answer;
   else if(q.type==="tf") ok = session.sel===q.answer;
@@ -650,7 +798,11 @@ function check(){
 function finishCheck(ok){
   const {q}=curQ();
   session.checked=true; session.lastOk=ok;
-  if(ok){ session.correct++; sfx.good(); queueRemove(curRef()); save(); }
+  if(ok){ session.correct++;
+    if(session.mode==="book"){ const sec=(q.remote&&q.remote.section)||session.section||"";
+      session.correctBySection=session.correctBySection||{};
+      session.correctBySection[sec]=(session.correctBySection[sec]||0)+1; }
+    sfx.good(); queueRemove(curRef()); save(); }
   else{
     sfx.bad();
     session.mistakes.push(q);
@@ -675,12 +827,24 @@ function completeSession(){
     S.done[l.id]=true; touchStreak(); save(); sfx.win(); awardXP(gained);
   } else if(session.mode==="book"){
     const b=session.book;
-    const first=!S.bookDone[b.slug];
-    const gained = session.correct*(first?5:1);
+    // +5 XP per correct answer the first time a section is finished,
+    // +1 on replays (whole-book runs included, section by section).
+    S.bookSectionDone=S.bookSectionDone||{};
+    const bySec=session.correctBySection||{"":session.correct};
+    let gained=0;
+    Object.keys(bySec).forEach(sec=>{
+      const key=b.slug+"|"+sec;
+      const doneBefore=S.bookSectionDone[key]||(sec===""&&S.bookDone[b.slug]);
+      gained += bySec[sec]*(doneBefore?1:5);
+    });
+    // Mark every section covered by this run as done.
+    const covered=new Set(session.items.map(it=>(it.q.remote&&it.q.remote.section)||session.section||""));
+    covered.forEach(sec=>{ S.bookSectionDone[b.slug+"|"+sec]=true; });
     S.xp += gained; session.gained=gained;
-    if(S.bookBest[b.slug]==null || session.correct>S.bookBest[b.slug]) S.bookBest[b.slug]=session.correct;
+    if(totalQ()>=bookQCount(b) && (S.bookBest[b.slug]==null || session.correct>S.bookBest[b.slug]))
+      S.bookBest[b.slug]=session.correct;
     S.bookDone[b.slug]=true; touchStreak(); save(); sfx.win();
-    awardXP(gained); awardBookScore(b, session.correct);
+    awardXP(gained); awardBookScore(b, session.correct, totalQ(), session.boardKey);
   } else if(session.mode==="review"){
     const gained=session.correct*2;
     S.xp += gained; session.gained=gained; save(); sfx.win(); awardXP(gained);
@@ -835,6 +999,7 @@ Promise.all([
   fetch("books.json").then(r=>r.json()).catch(()=>({books:[]}))
 ]).then(([b,bk])=>{
   BANK=b; BOOKS=(bk&&bk.books)||[];
+  BOOKS.filter(x=>x.remoteQuiz&&S.bookDone[x.slug]).forEach(x=>fetchRemoteQuiz(x,true).catch(()=>{}));
   const slug=new URLSearchParams(location.search).get("book");
   if(slug && bookBySlug(slug)){ view="books"; startBookQuiz(slug); return; }
   if(slug) view="books";
