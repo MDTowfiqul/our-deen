@@ -4,7 +4,7 @@ const LS_KEY = "ourdeen-v2";
 let BANK = null;
 let BOOKS = [];           // Boighar book quizzes (books.json)
 let bookBoard = null;     // per-book leaderboard cache {slug, rows}
-let openSeries = {};      // expanded series groups on the Books tab
+let currentSeries = null; // series slug shown on the series page (view="series")
 let remoteQuizCache = {}; // slug -> {sections, questions} fetched from Boighar API
 const BOIGHAR_API = "https://our-boighar-api.towfiqulislam1010.workers.dev";
 let S = loadState();
@@ -308,13 +308,14 @@ function headerHTML(){
 }
 function navHTML(){
   const items=[["path",ICON.path,t("Path","পথ")],["books",ICON.book,t("Books","বই")],["daily",ICON.daily,t("Daily","দৈনিক")],["boards",ICON.prog,t("Ranks","র‌্যাংক")],["progress",ICON.star,t("Progress","অগ্রগতি")]];
-  return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v||(v==="progress"&&view==="about")?"on":""}" onclick="go('${v}')"><span class="navic">${ic}</span><span class="navlb">${lb}</span></button>`).join("")}</div></nav>`;
+  return `<nav class="bottom"><div class="wrap">${items.map(([v,ic,lb])=>`<button class="${view===v||(v==="books"&&view==="series")||(v==="progress"&&view==="about")?"on":""}" onclick="go('${v}')"><span class="navic">${ic}</span><span class="navlb">${lb}</span></button>`).join("")}</div></nav>`;
 }
 function render(){
   if(session){ renderSession(); return; }
   let h = headerHTML();
   if(view==="path") h += pathHTML();
   else if(view==="books") h += booksHTML();
+  else if(view==="series") h += seriesHTML();
   else if(view==="daily") h += dailyHTML();
   else if(view==="boards"){ h += boardsHTML(); if(boardData===null) loadBoard(); }
   else if(view==="progress") h += progressHTML();
@@ -407,7 +408,34 @@ function bookCardHTML(b){
         <a class="btn ghost booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
       </div></div></div>`;
 }
-function toggleSeries(key){ openSeries[key]=!openSeries[key]; render(); }
+function seriesVols(key){ return BOOKS.filter(x=>x.series&&x.series.slug===key)
+  .sort((a,c)=>(a.series.order||0)-(c.series.order||0)); }
+function openSeriesPage(key){
+  currentSeries=key; view="series"; session=null;
+  try{ history.pushState(null,"","?series="+encodeURIComponent(key)); }catch(e){}
+  render();
+}
+function closeSeriesPage(){
+  currentSeries=null; view="books";
+  try{ history.pushState(null,"",location.pathname); }catch(e){}
+  render();
+}
+function seriesHTML(){
+  const vols=seriesVols(currentSeries);
+  if(!vols.length) return booksHTML();
+  const b=vols[0], totalQ=vols.reduce((n,x)=>n+bookQCount(x),0);
+  const doneVols=vols.filter(x=>S.bookDone[x.slug]).length;
+  let h=`<div style="margin:4px 0 12px"><button class="btn ghost" onclick="closeSeriesPage()">← ${t("Back to Books","বইয়ে ফিরে যান")}</button></div>
+  <div class="card bookcard seriescard">
+    <img class="bookcover" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
+    <div class="bookmeta"><h2 style="margin:0 0 4px">${esc(b.series.title[L()]||b.series.title.bn)}</h2>
+    <p class="small">${esc(b.author||"")}</p>
+    <p class="small"><b>${num(vols.length)}</b> ${t("volumes","টি খণ্ড")} · <b>${num(totalQ)}</b> ${t("questions","টি প্রশ্ন")}${doneVols?` · ${t("started","শুরু করেছেন")} ${num(doneVols)}/${num(vols.length)}`:""}</p>
+    <div class="btnrow"><a class="btn ghost booklink" href="${esc(b.series.boigharUrl||b.boigharUrl)}" target="_blank" rel="noopener">${t("Series profile on Boighar","Boighar-এ সিরিজ প্রোফাইল")}</a></div>
+    </div></div>`;
+  h+=vols.map(bookCardHTML).join("");
+  return h;
+}
 function booksHTML(){
   let h=`<div class="card"><h2>${t("Book quizzes","বইয়ের কুইজ")}</h2>
   <p>${t("Read a book on Our Boighar, then take its quiz here. Book XP counts on the same leaderboards as lesson XP — one rank for all your learning.","Our Boighar-এ বই পড়ুন, তারপর এখানে তার কুইজ দিন। বইয়ের XP পাঠের XP-এর সঙ্গেই একই লিডারবোর্ডে গণনা হয় — সব শেখার জন্য একটাই র‌্যাংক।")}</p></div>`;
@@ -425,17 +453,15 @@ function booksHTML(){
       .sort((a,c)=>(a.series.order||0)-(c.series.order||0));
     const totalQ=vols.reduce((n,x)=>n+bookQCount(x),0);
     const doneVols=vols.filter(x=>S.bookDone[x.slug]).length;
-    const open=!!openSeries[key];
     h+=`<div class="card bookcard seriescard">
       <img class="bookcover" src="${esc(vols[0].cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
       <div class="bookmeta"><h3>${esc(b.series.title[L()]||b.series.title.bn)}</h3>
       <p class="small">${esc(b.author||"")}</p>
       <p class="small"><b>${num(vols.length)}</b> ${t("volumes","টি খণ্ড")} · <b>${num(totalQ)}</b> ${t("questions","টি প্রশ্ন")}${doneVols?` · ${t("started","শুরু করেছেন")} ${num(doneVols)}/${num(vols.length)}`:""}</p>
       <div class="btnrow">
-        <button class="btn" onclick="toggleSeries('${key}')" aria-expanded="${open}">${open?t("Hide volumes","খণ্ডগুলো লুকান"):t("Show volumes","খণ্ডগুলো দেখুন")}</button>
+        <button class="btn" onclick="openSeriesPage('${key}')">${t("Show volumes","খণ্ডগুলো দেখুন")}</button>
         <a class="btn ghost booklink" href="${esc(b.series.boigharUrl||b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
       </div></div></div>`;
-    if(open) h+=vols.map(bookCardHTML).join("");
   });
   return h;
 }
@@ -500,7 +526,7 @@ function renderBookSections(){
     `</div>`;
   }
   h+=`<div class="card center"><a class="btn ghost booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
-  <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;view='books';render()">${t("Back to book quizzes","বইয়ের কুইজে ফিরে যান")}</button></div></div>`;
+  <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;view=(currentSeries&&seriesVols(currentSeries).length)?'series':'books';render()">${t("Back to book quizzes","বইয়ের কুইজে ফিরে যান")}</button></div></div>`;
   app.innerHTML=h+navHTML(); window.scrollTo(0,0);
 }
 function loadBookBoard(key){
@@ -901,7 +927,7 @@ function renderDone(){
     ${bookBoardHTML(b)}
     ${session.mistakes.length?mistakesHTML():""}
     <a class="btn gold booklink" href="${esc(b.boigharUrl)}" target="_blank" rel="noopener">${t("Read the next book on Our Boighar","Our Boighar-এ পরের বইটি পড়ুন")}</a>
-    <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;view='books';render()">${t("Back to book quizzes","বইয়ের কুইজে ফিরে যান")}</button></div></div>`;
+    <div style="margin-top:10px"><button class="btn ghost" onclick="session=null;view=(currentSeries&&seriesVols(currentSeries).length)?'series':'books';render()">${t("Back to book quizzes","বইয়ের কুইজে ফিরে যান")}</button></div></div>`;
   } else {
     const st=session.stars||0;
     h+=`<div class="card center"><h2>${session.mode==="daily"?t("Daily Challenge complete!","দৈনিক চ্যালেঞ্জ সম্পন্ন!"):t("Lesson complete!","পাঠ সম্পন্ন!")}</h2>
@@ -1000,6 +1026,8 @@ Promise.all([
 ]).then(([b,bk])=>{
   BANK=b; BOOKS=(bk&&bk.books)||[];
   BOOKS.filter(x=>x.remoteQuiz&&S.bookDone[x.slug]).forEach(x=>fetchRemoteQuiz(x,true).catch(()=>{}));
+  const seriesSlug=new URLSearchParams(location.search).get("series");
+  if(seriesSlug && seriesVols(seriesSlug).length){ currentSeries=seriesSlug; view="series"; render(); return; }
   const slug=new URLSearchParams(location.search).get("book");
   if(slug && bookBySlug(slug)){ view="books"; startBookQuiz(slug); return; }
   if(slug) view="books";
