@@ -381,3 +381,9 @@ input.namein{width:100%;padding:14px;border:2px solid var(--line2);border-radius
   .hero .noor,.node.current button,.startbubble,.feedback{animation:none}
   *{transition:none!important}
 }
+
+.bookfilters .booksearch{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:inherit}
+.filterrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.filterrow select{flex:1 1 100px;min-width:0;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:inherit}
+.skeleton .sk,.skline{background:var(--line);border-radius:8px;opacity:.55}
+.skline{height:18px;margin:6px 0}.skline.short{width:55%}
