@@ -6,6 +6,8 @@ let BOOKS = [];           // Boighar book quizzes (books.json)
 let bookBoard = null;     // per-book leaderboard cache {slug, rows}
 let currentSeries = null; // series slug shown on the series page (view="series")
 let remoteQuizCache = {}; // slug -> {sections, questions} fetched from Boighar API
+let booksLoading = true;  // dynamic catalogue fetch pending (skeleton, no stale list)
+let bookSearch = "", bookSort = "new", bookPublisher = "", bookWriter = "";
 const BOIGHAR_API = "https://our-boighar-api.towfiqulislam1010.workers.dev";
 let S = loadState();
 let view = "path";           // path | daily | progress | about
@@ -401,7 +403,7 @@ function bookCardHTML(b){
   return `<div class="card bookcard">
       <img class="bookcover" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
       <div class="bookmeta"><h3>${esc(b.title[L()]||b.title.bn)}</h3>
-      <p class="small">${esc(b.author||"")}</p>
+      <p class="small">${esc(b.author||"")}${b.publisher?` · ${esc(b.publisher)}`:""}</p>
       <p class="small"><b>${num(bookQCount(b))}</b> ${t("questions","টি প্রশ্ন")}${best!=null?` · ${t("Best","সেরা")}: <b>${num(best)}/${num(bookQCount(b))}</b>`:""}</p>
       <div class="btnrow">
         <button class="btn" onclick="startBookQuiz('${b.slug}')">${best!=null||S.bookDone[b.slug]?t("Play again","আবার খেলুন"):t("Take the quiz","কুইজ দিন")}</button>
@@ -436,33 +438,124 @@ function seriesHTML(){
   h+=vols.map(bookCardHTML).join("");
   return h;
 }
+
+/* Dynamic Books: merge seed books.json with Boighar dynamic catalogue.
+   Every published book with a quiz appears automatically; removed books
+   disappear. Publisher/writer from catalogue fields, else Boighar maps. */
+const BOIGHAR_SITE = "https://mdtowfiqul.github.io/our-boighar";
+function mergeDynamicBooks(seed, dynamic, pubMap, writerMap){
+  const removed = new Set((dynamic&&dynamic.removed_slugs)||[]);
+  const bySlug = new Map();
+  (seed||[]).forEach(b=>{ if(!removed.has(b.slug)) bySlug.set(b.slug, Object.assign({addedAt:0}, b)); });
+  ((dynamic&&dynamic.books)||[]).forEach(b=>{
+    if(!b.slug) return;
+    if(b.removed || removed.has(b.slug)){ bySlug.delete(b.slug); return; }
+    if(!(b.quiz_count>0)) { bySlug.delete(b.slug); return; }
+    const prev = bySlug.get(b.slug)||{};
+    let publisher = b.publisher || prev.publisher || "";
+    if(!publisher && pubMap){
+      if(typeof pubMap[b.slug]==="string") publisher=pubMap[b.slug];
+      else if(pubMap[b.slug]&&pubMap[b.slug].publisher) publisher=pubMap[b.slug].publisher;
+      else for(const name in pubMap){ const v=pubMap[name];
+        if(Array.isArray(v)&&v.includes(b.slug)) publisher=name;
+        else if(v&&typeof v==="object"&&(v.slugs||[]).includes(b.slug)) publisher=name; }
+    }
+    let writer = b.author || prev.author || "";
+    if(writerMap){
+      if(typeof writerMap[b.slug]==="string") writer=writerMap[b.slug];
+      else if(writerMap[b.slug]&&writerMap[b.slug].author) writer=writerMap[b.slug].author;
+      else for(const canon in writerMap){ const v=writerMap[canon];
+        if(Array.isArray(v)&&v.includes(b.slug)) writer=canon;
+        else if(v&&typeof v==="object"&&(v.slugs||[]).includes(b.slug)) writer=canon; }
+    }
+    bySlug.set(b.slug, {
+      slug:b.slug,
+      title:{bn:b.title||prev.title?.bn||b.slug, en:b.title_en||prev.title?.en||b.title||b.slug},
+      author:writer, publisher,
+      cover:b.cover_url||prev.cover||"",
+      boigharUrl:BOIGHAR_SITE+"/books/"+b.slug+"/",
+      questionCount:b.quiz_count, remoteQuiz:true,
+      addedAt:b.updated_at||b.created_at||prev.addedAt||0,
+      series:(b.series||b.series_en)?{slug:(b.series_en||b.series).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||b.series,
+        title:{bn:b.series||b.series_en, en:b.series_en||b.series}, order:b.series_order||0,
+        boigharUrl:BOIGHAR_SITE+"/series/"+((b.series_en||b.series).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))+"/"}
+        :(prev.series||null)
+    });
+  });
+  return [...bySlug.values()];
+}
+function loadDynamicBooks(seed){
+  const get=(u)=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  return Promise.all([
+    get(BOIGHAR_API+"/api/catalogue/dynamic"),
+    get(BOIGHAR_SITE+"/assets/data/publisher-map.json"),
+    get(BOIGHAR_SITE+"/assets/data/writer-map.json")
+  ]).then(([dyn,pub,wr])=>{
+    booksLoading=false;
+    if(dyn) BOOKS=mergeDynamicBooks(seed,dyn,pub,wr);
+    BOOKS.filter(x=>x.remoteQuiz&&S.bookDone[x.slug]).forEach(x=>fetchRemoteQuiz(x,true).catch(()=>{}));
+    if(view==="books"||view==="series") render();
+  }).catch(()=>{ booksLoading=false; });
+}
+function bookMatches(b){
+  if(bookPublisher && (b.publisher||"")!==bookPublisher) return false;
+  if(bookWriter && (b.author||"")!==bookWriter) return false;
+  if(bookSearch){
+    const q=bookSearch.toLowerCase();
+    const hay=[b.title.bn,b.title.en,b.author,b.publisher,b.series&&b.series.title.bn,b.series&&b.series.title.en].join(" ").toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+function bookListHTML(){
+  if(booksLoading) return `<div class="card bookcard skeleton"><div class="bookcover sk"></div><div class="bookmeta"><div class="skline"></div><div class="skline short"></div><p class="small">${t("Loading books…","বই লোড হচ্ছে…")}</p></div></div>`.repeat(3);
+  const matched=BOOKS.filter(bookMatches);
+  if(!matched.length) return `<div class="card center"><p>${t("No books match. Try another search or filter.","কোনো বই মিলল না। অন্য খোঁজ বা ফিল্টার চেষ্টা করুন।")}</p></div>`;
+  // group series into one card; sort entries by time
+  const entries=[], seen=new Set();
+  matched.forEach(b=>{
+    if(!b.series){ entries.push({book:b,at:b.addedAt||0}); return; }
+    if(seen.has(b.series.slug)) return; seen.add(b.series.slug);
+    const vols=seriesVols(b.series.slug);
+    entries.push({series:b.series,vols,at:Math.max(...vols.map(v=>v.addedAt||0))});
+  });
+  entries.sort((a,c)=>bookSort==="old"?(a.at-c.at):(c.at-a.at));
+  return entries.map(e=>{
+    if(e.book) return bookCardHTML(e.book);
+    const vols=e.vols,totalQ=vols.reduce((n,x)=>n+bookQCount(x),0);
+    const doneVols=vols.filter(x=>S.bookDone[x.slug]).length;
+    return `<div class="card bookcard seriescard">
+      <img class="bookcover" src="${esc(vols[0].cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="bookmeta"><h3>${esc(e.series.title[L()]||e.series.title.bn)}</h3>
+      <p class="small">${esc(vols[0].author||"")}${vols[0].publisher?` · ${esc(vols[0].publisher)}`:""}</p>
+      <p class="small"><b>${num(vols.length)}</b> ${t("volumes","টি খণ্ড")} · <b>${num(totalQ)}</b> ${t("questions","টি প্রশ্ন")}${doneVols?` · ${t("started","শুরু করেছেন")} ${num(doneVols)}/${num(vols.length)}`:""}</p>
+      <div class="btnrow">
+        <button class="btn" onclick="openSeriesPage('${e.series.slug}')">${t("Show volumes","খণ্ডগুলো দেখুন")}</button>
+        <a class="btn ghost booklink" href="${esc(e.series.boigharUrl||vols[0].boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
+      </div></div></div>`;
+  }).join("");
+}
+function updateBookList(){ const el=document.getElementById("booklist"); if(el) el.innerHTML=bookListHTML(); }
 function booksHTML(){
   let h=`<div class="card"><h2>${t("Book quizzes","বইয়ের কুইজ")}</h2>
   <p>${t("Read a book on Our Boighar, then take its quiz here. Book XP counts on the same leaderboards as lesson XP — one rank for all your learning.","Our Boighar-এ বই পড়ুন, তারপর এখানে তার কুইজ দিন। বইয়ের XP পাঠের XP-এর সঙ্গেই একই লিডারবোর্ডে গণনা হয় — সব শেখার জন্য একটাই র‌্যাংক।")}</p></div>`;
-  if(!BOOKS.length){
-    h+=`<div class="card center"><p>${t("No book quizzes yet. They will appear here as books are published on Our Boighar.","এখনো কোনো বইয়ের কুইজ নেই। Our Boighar-এ বই প্রকাশিত হলে এখানে আসবে।")}</p></div>`;
-    return h;
-  }
-  const seenSeries = new Set();
-  BOOKS.forEach(b=>{
-    if(!b.series){ h+=bookCardHTML(b); return; }
-    const key=b.series.slug;
-    if(seenSeries.has(key)) return;
-    seenSeries.add(key);
-    const vols=BOOKS.filter(x=>x.series&&x.series.slug===key)
-      .sort((a,c)=>(a.series.order||0)-(c.series.order||0));
-    const totalQ=vols.reduce((n,x)=>n+bookQCount(x),0);
-    const doneVols=vols.filter(x=>S.bookDone[x.slug]).length;
-    h+=`<div class="card bookcard seriescard">
-      <img class="bookcover" src="${esc(vols[0].cover)}" alt="" loading="lazy" onerror="this.style.display='none'">
-      <div class="bookmeta"><h3>${esc(b.series.title[L()]||b.series.title.bn)}</h3>
-      <p class="small">${esc(b.author||"")}</p>
-      <p class="small"><b>${num(vols.length)}</b> ${t("volumes","টি খণ্ড")} · <b>${num(totalQ)}</b> ${t("questions","টি প্রশ্ন")}${doneVols?` · ${t("started","শুরু করেছেন")} ${num(doneVols)}/${num(vols.length)}`:""}</p>
-      <div class="btnrow">
-        <button class="btn" onclick="openSeriesPage('${key}')">${t("Show volumes","খণ্ডগুলো দেখুন")}</button>
-        <a class="btn ghost booklink" href="${esc(b.series.boigharUrl||b.boigharUrl)}" target="_blank" rel="noopener">${t("Read on Boighar","Boighar-এ পড়ুন")}</a>
-      </div></div></div>`;
-  });
+  const pubs=[...new Set(BOOKS.map(b=>b.publisher).filter(Boolean))].sort();
+  const writers=[...new Set(BOOKS.map(b=>b.author).filter(Boolean))].sort();
+  const opt=(v,cur,label)=>`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(label||v)}</option>`;
+  h+=`<div class="card bookfilters">
+    <input type="search" class="booksearch" placeholder="${t("Search title, writer or publisher…","বই, লেখক বা প্রকাশক খুঁজুন…")}" value="${esc(bookSearch)}" oninput="bookSearch=this.value;updateBookList()">
+    <div class="filterrow">
+      <select aria-label="${t("Sort by time","সময় অনুযায়ী")}" onchange="bookSort=this.value;updateBookList()">
+        ${opt("new",bookSort,t("Newest first","নতুন আগে"))}${opt("old",bookSort,t("Oldest first","পুরনো আগে"))}
+      </select>
+      <select aria-label="${t("Publisher","প্রকাশক")}" onchange="bookPublisher=this.value;updateBookList()">
+        ${opt("",bookPublisher,t("All publishers","সব প্রকাশক"))}${pubs.map(x=>opt(x,bookPublisher)).join("")}
+      </select>
+      <select aria-label="${t("Writer","লেখক")}" onchange="bookWriter=this.value;updateBookList()">
+        ${opt("",bookWriter,t("All writers","সব লেখক"))}${writers.map(x=>opt(x,bookWriter)).join("")}
+      </select>
+    </div></div>
+  <div id="booklist">${bookListHTML()}</div>`;
   return h;
 }
 function startBookQuiz(slug){
@@ -1025,7 +1118,7 @@ Promise.all([
   fetch("books.json").then(r=>r.json()).catch(()=>({books:[]}))
 ]).then(([b,bk])=>{
   BANK=b; BOOKS=(bk&&bk.books)||[];
-  BOOKS.filter(x=>x.remoteQuiz&&S.bookDone[x.slug]).forEach(x=>fetchRemoteQuiz(x,true).catch(()=>{}));
+  loadDynamicBooks(BOOKS);
   const seriesSlug=new URLSearchParams(location.search).get("series");
   if(seriesSlug && seriesVols(seriesSlug).length){ currentSeries=seriesSlug; view="series"; render(); return; }
   const slug=new URLSearchParams(location.search).get("book");
